@@ -116,4 +116,4 @@ The code in this repository is released under the MIT License (see `LICENSE`). P
 
 ## Contact
 
-Alejandro Feged-Rivadeneira, Tecnologico de Monterrey — alejandro.feged@urosario.edu.co
+Alejandro Feged-Rivadeneira, Tecnologico de Monterrey — alejandrofeged@tec.mx
