@@ -1,0 +1,89 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{natbib}
+\usepackage{xcolor}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{remark}{Remark}[section]
+\newtheorem{example}{Example}[section]
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\title{Supplementary Information\\
+\Large The shape of evolution: topological data analysis\\ reveals the geometry of reticulate processes in pathogen genomes}
+
+\author{
+Alejandro Feged-Rivadeneira \quad
+Felipe Gonz\'alez-Casabianca \\[3pt]
+Pablo C\'ardenas Ram\'irez \quad
+Andr\'es \'Angel \quad
+Vladimir Corredor
+}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\tableofcontents
+\vspace{1em}
+
+This Supplementary Information accompanies the main manuscript. It contains four self-contained developments that support but do not belong in the main text: an analytical scaffold connecting coalescent-with-recombination dynamics to the expected Betti numbers of the Vietoris--Rips filtration (Section~\ref{si:analytical}); a dictionary of topological objects that appear in evolutionary genomic data, with their simplicial-complex realizations and biological interpretations (Section~\ref{si:dictionary}); a wavelet-like Mapper$\times$persistent-homology heatmap together with a Bayesian-optimisation procedure for Mapper parameter selection (Section~\ref{si:mapper_bo}); and an extension of the topological framework to cultural transmission through the Feldman--Cavalli-Sforza dynamics, including a Price-equation cochain identity and a topological typology of evolutionary forces (Section~\ref{si:fcs}).
+
+
+% ============================================================
+% The four SI sections below are \input from si_body.tex, which
+% is shared with the combined main+SI PDF.
+% ============================================================
+\input{si_body}
+
+% ============================================================
+\bibliographystyle{plain}
+\begin{thebibliography}{10}
+
+\bibitem[Hudson(1983)]{hudson1983}
+Hudson RR. Properties of a neutral allele model with intragenic recombination. \emph{Theor Popul Biol}. 1983;23:183--201.
+
+\bibitem[Griffiths and Marjoram(1997)]{griffiths1997}
+Griffiths RC, Marjoram P. An ancestral recombination graph. In: Donnelly P, Tavar\'e S, editors. \emph{Progress in Population Genetics and Human Evolution}. Springer; 1997. p.~257--270.
+
+\bibitem[Gusfield(2014)]{gusfield2014}
+Gusfield D. \emph{ReCombinatorics: the algorithmics of ancestral recombination graphs and explicit phylogenetic networks}. MIT Press; 2014.
+
+\bibitem[Kahle(2011)]{kahle2011}
+Kahle M. Random geometric complexes. \emph{Discrete Comput Geom}. 2011;45:553--573.
+
+\bibitem[Kahle(2014)]{kahle2014}
+Kahle M. Topology of random simplicial complexes: a survey. In: \emph{Algebraic Topology: Applications and New Directions}, Contemporary Mathematics 620. AMS; 2014. p.~201--221.
+
+\bibitem[Billera et al.(2001)]{billera2001}
+Billera LJ, Holmes SP, Vogtmann K. Geometry of the space of phylogenetic trees. \emph{Adv Appl Math}. 2001;27:733--767.
+
+\bibitem[Cavalli-Sforza and Feldman(1981)]{cavalli1981}
+Cavalli-Sforza LL, Feldman MW. \emph{Cultural Transmission and Evolution: a Quantitative Approach}. Princeton University Press; 1981.
+
+\bibitem[Feldman and Laland(1996)]{feldman1996}
+Feldman MW, Laland KN. Gene--culture coevolutionary theory. \emph{Trends Ecol Evol}. 1996;11:453--457.
+
+\bibitem[Price(1970)]{price1970}
+Price GR. Selection and covariance. \emph{Nature}. 1970;227:520--521.
+
+\bibitem[Price(1972)]{price1972}
+Price GR. Extension of covariance selection mathematics. \emph{Ann Hum Genet}. 1972;35:485--490.
+
+\bibitem[Head et al.(2020)]{head2020skopt}
+Head T, MechCoder, Louppe G, et al. scikit-optimize/scikit-optimize. Zenodo; 2020. doi:10.5281/zenodo.4014775.
+
+\end{thebibliography}
+
+\end{document}

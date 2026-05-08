@@ -1,0 +1,885 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{natbib}
+\usepackage{xcolor}
+\usepackage{lineno}
+
+\newtheorem{definition}{Definition}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{hypothesis}{Hypothesis}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+\newtheorem{example}{Example}
+
+\linenumbers
+
+\title{The shape of evolution: topological data analysis reveals the geometry of reticulate processes in pathogen genomes}
+
+\author{
+Alejandro Feged-Rivadeneira$^{1,*}$ \quad
+Felipe Gonz\'alez-Casabianca$^{2}$ \\[3pt]
+Pablo C\'ardenas Ram\'irez$^{3}$ \quad
+Andr\'es \'Angel$^{4}$ \quad
+Vladimir Corredor$^{5}$
+\\[8pt]
+\small $^1$ Tecnologico de Monterrey, Mexico City, Mexico \\
+\small $^2$ Institute of Ecology and Earth Sciences, University of Tartu, Tartu, Estonia \\
+\small $^3$ R.F. Smith School of Chemical and Biomolecular Engineering, Cornell University, Ithaca, NY, USA \\
+\small $^4$ Departamento de Matem\'aticas, Universidad de los Andes, Bogot\'a, Colombia \\
+\small $^5$ Departamento de Salud P\'ublica, Facultad de Medicina, Universidad Nacional de Colombia, Bogot\'a \\
+\small $^*$ Corresponding author: alejandro.feged@urosario.edu.co
+}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+% ============================================================
+\begin{abstract}
+Evolutionary biology has long theorized processes---recombination, adaptation across fitness valleys, lineage replacement, speciation, drug-resistance sweeps---whose signatures in genomic data are incompatible with tree structure. We argue that the \emph{shape} of genetic distance data, formalized through simplicial complexes and quantified through topological invariants, constitutes a direct observable of these processes. We develop the mathematical foundations connecting simplicial complexes to evolutionary biology: the Betti numbers $\beta_0$ (connected components, counting lineages), $\beta_1$ (loops, counting reticulation events), and $\beta_2$ (cavities, counting complex multi-parental exchanges) provide a coordinate-free characterization of genetic variation structure that extends Lewontin's partitioning of diversity, formalizes Maynard Smith's signature of recombination, and operationalizes Wright's adaptive landscape. We present a dual framework combining the Mapper algorithm with persistent homology on Vietoris--Rips filtrations, define a catalog of template simplicial complexes ($\mathcal{K}_1$--$\mathcal{K}_7$) for canonical evolutionary scenarios, and frame the Topological Evolutionary Correspondence as a working hypothesis with asymmetric support across templates. Coalescent simulations confirm that $\beta_1$ distinguishes reticulate from non-reticulate processes with 98--100\% recall. We then apply the framework to four empirical systems. (i) On the MalariaGEN Pf7 \emph{Plasmodium falciparum} dataset ($n = 20{,}864$, 33 countries), per-population $\beta_1$ spans two orders of magnitude and diverges significantly from a label-shuffle null (median 20.5, range 8--32): African populations fall below, Southeast Asia and Papua New Guinea above. (ii) Colombian Cauca SP-resistant samples carry $\beta_1 = 12$ and $\Pi_1 \approx 1 \times 10^{-4}$, a multi-background $\mathcal{K}_4$ signature, against a near-clonal SP-sensitive $\mathcal{K}_1$ baseline ($\beta_1 = 5$, $\Pi_1 \approx 3 \times 10^{-6}$). (iii) The Cambodia artemisinin sweep (2008--2018) traces the full $\mathcal{K}_5 \to \mathcal{K}_1$ trajectory: $\beta_1$ rises from 8 to 45 at mid-sweep and collapses to 13 at fixation---the first direct empirical observation of a selective-sweep transient in topological coordinates. (iv) On \emph{Arabidopsis thaliana} 1001 Genomes data, Iberian relict populations (Spain, $\beta_1/n = 0.64$) exceed post-glacial-expansion populations (Sweden 0.54; United Kingdom 0), an $\mathcal{A}_2$ refugial-vs-expansion signature that generalizes the framework beyond pathogens. A \emph{P.~falciparum} mitochondrial negative control recovers $\beta_1 = 0$ across all subsamples, confirming pipeline specificity. (v) Moving above the 1-skeleton, we compute $\beta_2$ directly on the Vietoris--Rips 2-skeleton and report the first empirical higher-order topology for these systems: $\beta_2 = 0$ at the clonal/expansion limits, $\beta_2 \in [3, 75]$ across the reticulate systems, and the higher-order index $\eta = \beta_2/\beta_1$ empirically separates microevolutionary malaria ($\eta \approx 0.21$--$0.36$) from macroevolutionary \emph{Arabidopsis} ($\eta \approx 0.40$)---a signature that the 1-skeleton alone cannot resolve. Together these results demonstrate that the topology of genetic distance data is an evolutionary observable with cross-system scope, with immediate implications for drug-resistance surveillance in \emph{P.~falciparum}.
+\end{abstract}
+
+% ============================================================
+\section{Introduction: the problem of seeing evolution}
+
+The textbook picture of evolution is a tree. A single ancestral lineage divides; each branch divides again; the whole of life is a nested hierarchy of splits. The image is at least as old as Darwin's notebooks and is extraordinarily useful. It is also, for a large fraction of evolution's most consequential moments, wrong in a specific way. The sexual phase of a malaria parasite's life cycle takes place in the gut of a mosquito, where two parental genomes recombine to produce mosaic offspring \citep{conway1999}. Two influenza strains can meet inside a pig and trade whole genomic segments, occasionally producing a pandemic \citep{steel2014}. Bacteria pass resistance genes sideways across species boundaries at rates that make the concept of ``species'' itself a topological question \citep{doolittle1999, ochman2000}. A plant population driven into a Mediterranean refuge during the last Ice Age can survive, preserve its distinctive variation, and later meet the populations that recolonized Northern Europe from elsewhere \citep{francois2008}. In each of these cases, the evolutionary history is not a tree---it is something with loops, bridges, and three-way entanglements: a graph at best, a higher-dimensional object more honestly. This is not a philosophical nicety. It is a measurement problem, because the questions that matter in public health and conservation biology are questions about exactly these non-tree-like events, and the tree representation throws away precisely the information that answers them.
+
+Evolution is among the most thoroughly theorized processes in the natural sciences, yet one of the hardest to observe directly. Since Fisher \citep{fisher1930}, Wright \citep{wright1932}, and Haldane \citep{haldane1932} laid the mathematical foundations of population genetics, the discipline has developed an extraordinary theoretical apparatus---adaptive landscapes, fitness valleys, drift barriers, coalescent processes, quasi-species clouds---for reasoning about how populations change over time. But the connection between this apparatus and the data produced by modern genomics remains strikingly indirect. When we sequence a pathogen population, we obtain a collection of genomes; the standard analytical move is to infer a phylogenetic tree \citep{felsenstein2004, drummond2007} and then interpret the tree in terms of the underlying process.
+
+The difficulty, recognized since Doolittle's challenge to the universal tree of life \citep{doolittle1999}, is that many of the most consequential evolutionary processes are not tree-like. Recombination in \emph{Plasmodium falciparum}---the most lethal human malaria parasite---occurs obligately during the sexual phase in the mosquito vector, generating mosaic genomes from co-infecting strains \citep{conway1999}. The population-genetic consequences of this recombination---the shuffling of resistance alleles, the maintenance of antigenic diversity, the generation of novel genotype combinations---are among the most important determinants of malaria epidemiology and drug resistance \citep{anderson2000, volkman2007}. Reassortment among co-infecting influenza viruses shuffles entire genomic segments, occasionally producing pandemic strains \citep{steel2014}. Horizontal gene transfer in bacteria disseminates resistance cassettes across species boundaries at rates that make species delimitation itself a topological question \citep{doolittle1999, ochman2000}. In all these cases, the evolutionary history is a directed acyclic graph with reticulation, not a tree, and forcing it into a tree discards precisely the information that determines the pathogen's capacity to adapt.
+
+This is not merely a representational inconvenience. It is a barrier to answering the fundamental questions. Corredor et al.\ \citep{corredor2010} showed that sulfadoxine-pyrimethamine (SP) resistance mutations in \emph{P.~falciparum} across Colombia have a single origin in the \emph{dhfr} and \emph{dhps} loci, but disseminated across the Andes---a geographic barrier to gene flow---via migration. Carrasquilla et al.\ \citep{carrasquilla2022} used whole-genome identity-by-descent (IBD) analysis to resolve drug selection and migration in this same inbred Pacific coast population, demonstrating that even small, isolated \emph{Plasmodium} populations remain evolutionarily labile and can successfully adapt to multiple drug regimes through hard and soft selective sweeps enabled by sufficient recombination. C\'ardenas, Corredor, and Santos-Vega \citep{cardenas2022} developed Opqua, a simulation framework explicitly linking epidemiology to sequence evolution, and showed that low transmission, host mobility, and complex life cycles facilitate evolution across fitness valleys---Sewall Wright's shifting balance theory \citep{wright1932} made concrete in a pathogen context.
+
+But how would one detect these processes in empirical genomic data? A tree shows branches; it does not reveal that a branch passed through a fitness valley. A tree shows tips; it does not reveal that two tips are connected by a recombination event that created a genotypic cycle. The \emph{shape} of the genetic distance data---the topology of the simplicial complex built from pairwise distances---is what encodes these processes.
+
+Topological data analysis (TDA) provides the mathematical machinery. Chan, Carlsson, and Rabad\'an \citep{chan2013} demonstrated that persistent homology distinguishes clonal from reticulate evolution: the first Betti number $\beta_1$, counting independent loops in the simplicial complex, is zero for tree-like histories and positive for histories involving recombination. Lesnick and Rabad\'an \citep{lesnick2020} formalized this through the novelty profile, proving stability results. Humphreys et al.\ \citep{humphreys2019} showed fast recombination rate estimation. Lum et al.\ \citep{lum2013} established a shape vocabulary for Mapper output---flares, loops, clusters---applied across cancer genomics \citep{nicolau2011}, neuroscience \citep{saggar2018}, and athletics. In our prior work, we developed a Mapper pipeline for genomic epidemiology \citep{knudson2020, feged2018malaria, feged2021leticia}, introducing the Point Intersection Network (PIN) to identify the specific genotypes bridging distinct subpopulations.
+
+What has been missing is a synthesis connecting these topological tools to the fundamental questions of evolutionary biology. The purpose of this paper is not to present a method for its own sake but to argue that simplicial complexes---the geometric objects at the heart of TDA---are natural representations of the structure of genetic variation, and that their topological invariants provide quantitative answers to questions that Lewontin, Maynard Smith, and Wright posed in qualitative terms. We use two emblematic systems---\emph{P.~falciparum} micro-epidemiology on the Colombian Pacific coast and early SARS-CoV-2 genomic spread---to demonstrate the potential of this approach, while emphasizing that the framework's reach extends to any system where genomic distances can be computed.
+
+
+% ============================================================
+\section{Simplicial complexes and their relevance to evolutionary biology}
+
+\subsection{Intuition: what simplicial complexes are, and why evolutionary biology needs them}\label{sec:intuition}
+
+Before the formal definitions, it is worth pausing on the intuition. A simplicial complex is the geometric generalization of the graph that practitioners of phylogenetics already use every day. A graph has dots---call them \emph{vertices}, representing genotypes here---and lines---call them \emph{edges}, representing ``these two genotypes are similar enough to be connected.'' A simplicial complex keeps the dots and lines but also adds \emph{filled triangles} whenever three genotypes are mutually similar, \emph{filled tetrahedra} whenever four are, and so on. The complex is thus an honest geometric object---one can imagine it as a lumpy surface glued together from triangles and higher-dimensional pieces---rather than a branching diagram imposed by an algorithm.
+
+Why does this matter for evolutionary biology? A phylogenetic tree is, mathematically, a simplicial complex with two restrictions: first, it is only one-dimensional (no filled triangles), and second, it has no closed loops. Both restrictions are biological assumptions, not properties of the data. The first assumes that three-way genetic coherence is never an object of interest in its own right. The second assumes that there has been no recombination, no hybridization, no horizontal transfer, and no admixture---a fiction for any realistic pathogen or plant population. When we drop those two assumptions and simply let the data tell us which genotypes are mutually similar at each distance threshold, the result is a simplicial complex, and the ``shape'' of that complex carries information that no tree can encode.
+
+Three pictures anchor what this shape tells us. A collection of disconnected clumps records \emph{how many distinct populations} are resolvable at the resolution being examined. A closed loop---three or more clumps hooked together in a ring, with no filled interior---records \emph{a reticulation event}: ancestors met and exchanged DNA. A hollow shell---four or more clumps configured like the surface of a balloon, with a cavity inside---records \emph{multi-way incompatibility}: three or more lineages related simultaneously in a way that no single common ancestor at this scale can explain. Counting these features is what the Betti numbers $\beta_0$, $\beta_1$, $\beta_2$ do. They are the topological analogue of reading the number of islands, bridges, and arenas in a landscape from a satellite photo.
+
+Topological data analysis (TDA) is the machinery that extracts these counts from raw genetic-distance data in a principled, scale-aware way. Rather than commit to a single ``correct'' distance threshold $\varepsilon$, TDA watches how the simplicial complex grows as $\varepsilon$ increases from zero (every genotype is isolated) to infinity (every genotype is connected to every other). Features that appear briefly and vanish are noise; features that persist over a long range of $\varepsilon$ are robust evolutionary signal. This is what we mean by \emph{persistent homology}. The complementary \emph{Mapper} algorithm takes the same data and produces a compressed, interpretable 1-skeleton---a graph that is easier to look at than the raw distance matrix but, unlike a tree, honestly displays loops and branchings where they exist.
+
+A practical consequence is that the method never forces the data into a structure it does not have. If the underlying process is strictly tree-like (clonal descent, strict allopatry), the simplicial complex collapses to a tree, and $\beta_1 = \beta_2 = 0$. If there is pairwise reticulation (recombination, admixture between two populations), loops appear and $\beta_1 > 0$. If there is multi-way reticulation (three or more simultaneously admixing lineages, or higher-order incompatibility), cavities appear and $\beta_2 > 0$. Each Betti number is thus a \emph{direct evolutionary readout} that becomes non-zero only when the process that would generate it is actually present in the data. The rest of this section makes these statements precise. Readers who prefer to skim the formalism can proceed to Section~\ref{sec:higher_simplicial} or Section~\ref{sec:pf7_regional} without losing the biological thread; a fully analytical scaffold connecting coalescent rates to expected Betti numbers, and a dictionary of the topological objects one encounters in genomic data (loops, wedges, tori, shells), is developed in the Supplementary Information.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/method_walkthrough.pdf}
+\caption{The TDA pipeline at a glance, on a synthetic dataset with a deliberate recombinant bridge between two parental lineages. \textbf{A:} the genotypes as points coloured by lineage. \textbf{B1--B3:} the Vietoris--Rips filtration at three growing radii $\varepsilon$. At small $\varepsilon$ every genotype is isolated ($\beta_0=10$); at intermediate $\varepsilon$ components merge ($\beta_0=1$, $\beta_1=0$); at large $\varepsilon$ the recombination loop closes ($\beta_1=1$). \textbf{C:} the persistence diagram records each topological feature as a (birth, death) point; the single $H_1$ point far from the diagonal is the recombination loop. \textbf{D:} the Mapper 1-skeleton renders the same loop as a graph cycle (highlighted in red). \textbf{E:} the same data as a UPGMA phylogenetic tree---the recombinant samples (orange dots, ``rec'') are scattered across branches and the loop is structurally invisible. \textbf{F:} the same data as a Point Intersection Network---the recombinant cluster appears as a high-degree bridge node (red dashed circle) that closes the loop the tree had to discard. The takeaway: topology is the part of the data the tree was hiding.}\label{fig:method_walkthrough}
+\end{figure}
+
+\subsection{Mathematical foundations}
+
+A simplicial complex is a combinatorial object that generalizes a graph to higher dimensions. Where a graph consists of vertices (0-simplices) and edges (1-simplices), a simplicial complex additionally contains triangles (2-simplices), tetrahedra (3-simplices), and their higher-dimensional analogues. The formal definition is as follows.
+
+\begin{definition}[Abstract simplicial complex]
+An \emph{abstract simplicial complex} on a vertex set $V$ is a collection $\Sigma$ of finite subsets of $V$ (called \emph{simplices}) such that: (i) every singleton $\{v\} \in \Sigma$ for $v \in V$; and (ii) if $\sigma \in \Sigma$ and $\tau \subseteq \sigma$, then $\tau \in \Sigma$. A simplex $\sigma$ with $|\sigma| = k + 1$ is called a $k$-simplex. The \emph{dimension} of $\Sigma$ is the maximum $k$ such that a $k$-simplex exists in $\Sigma$.
+\end{definition}
+
+\begin{example}
+A graph is a simplicial complex of dimension at most 1: its 0-simplices are vertices, its 1-simplices are edges. A triangle (three mutually connected vertices with the interior ``filled in'') is a 2-simplex. A hollow triangle (three edges without the filled interior) is a simplicial complex of dimension 1 that is \emph{not} contractible---it contains a loop that cannot be continuously shrunk to a point.
+\end{example}
+
+The topological properties of a simplicial complex are captured by its \emph{homology groups}, which count ``holes'' of each dimension.
+
+\begin{definition}[Simplicial homology]
+Let $\Sigma$ be a simplicial complex and $\mathbb{F}$ a field (typically $\mathbb{F} = \mathbb{Z}/2\mathbb{Z}$). The $k$-th \emph{chain group} $C_k(\Sigma; \mathbb{F})$ is the $\mathbb{F}$-vector space with basis the $k$-simplices of $\Sigma$. The \emph{boundary operator} $\partial_k: C_k \to C_{k-1}$ maps each $k$-simplex to the formal sum of its $(k-1)$-dimensional faces. The $k$-th homology group is:
+\[
+H_k(\Sigma; \mathbb{F}) = \ker(\partial_k) / \mathrm{im}(\partial_{k+1})
+\]
+The $k$-th \emph{Betti number} $\beta_k = \dim(H_k)$ counts the number of independent $k$-dimensional ``holes'':
+\begin{itemize}
+\item $\beta_0$: number of connected components.
+\item $\beta_1$: number of independent loops (1-cycles not bounding a filled surface).
+\item $\beta_2$: number of independent cavities (2-cycles not bounding a filled volume).
+\end{itemize}
+\end{definition}
+
+Concretely, the boundary operator acts on a $k$-simplex $\sigma = [v_0, v_1, \ldots, v_k]$ as $\partial_k(\sigma) = \sum_{i=0}^{k} (-1)^i [v_0, \ldots, \hat{v}_i, \ldots, v_k]$, where $\hat{v}_i$ denotes omission. For a 1-simplex (edge) $[v_0, v_1]$, $\partial_1([v_0, v_1]) = v_1 - v_0$: the boundary of an edge is the difference of its endpoints. For a 2-simplex (triangle) $[v_0, v_1, v_2]$, $\partial_2 = [v_1, v_2] - [v_0, v_2] + [v_0, v_1]$: the boundary of a triangle is the sum of its three edges. A cycle is an element of $\ker(\partial_k)$: a chain with no boundary. A loop in the Mapper 1-skeleton, for instance, is a 1-cycle---a sequence of edges that closes on itself. The first Betti number $\beta_1$ counts how many such loops are independent, modulo those that bound filled triangles. In the evolutionary context, each independent 1-cycle represents a reticulate connection that cannot be ``explained away'' by adding a filled simplex---it is an irreducible departure from tree-like descent.
+
+The key property of homology is \emph{topological invariance}: continuous deformations of the complex (adding a vertex inside an existing simplex, stretching or compressing) do not change the Betti numbers. This makes homology robust to the kind of noise that pervades biological data: small changes in sequencing quality, sampling density, or distance estimation do not alter the topological features.
+
+\subsection{From distance data to simplicial complexes}
+
+Given a set of genomic sequences and a distance function (p-distances, Hamming distances, identity-by-descent), the standard construction for extracting topology is the Vietoris--Rips filtration.
+
+\begin{definition}[Vietoris--Rips complex]
+Let $(X, d)$ be a finite metric space (e.g., $n$ genomes with pairwise distances). For each $\varepsilon \geq 0$, the \emph{Vietoris--Rips complex} $\mathrm{VR}_\varepsilon(X, d)$ is the abstract simplicial complex whose $k$-simplices are all subsets $\{x_0, \ldots, x_k\} \subseteq X$ with $d(x_i, x_j) \leq \varepsilon$ for all $i, j$. As $\varepsilon$ increases from 0 to $\infty$, $\mathrm{VR}_\varepsilon$ grows from a collection of isolated vertices to a single large simplex containing all points, forming a nested sequence called a \emph{filtration}:
+\[
+\mathrm{VR}_0 \subseteq \mathrm{VR}_{\varepsilon_1} \subseteq \mathrm{VR}_{\varepsilon_2} \subseteq \cdots \subseteq \mathrm{VR}_\infty
+\]
+\end{definition}
+
+\begin{definition}[Persistent homology]
+Tracking the homology groups $H_k(\mathrm{VR}_\varepsilon)$ across the filtration produces a sequence of vector spaces connected by linear maps (a \emph{persistence module}). A topological feature is ``born'' at $\varepsilon = b$ when a new homology class appears and ``dies'' at $\varepsilon = d$ when it merges with an older class. The collection of intervals $\{[b_i, d_i)\}$ is the \emph{persistence barcode}. The \emph{persistence} $\pi_i = d_i - b_i$ measures the robustness of the feature: long bars represent genuine structure, short bars are noise.
+\end{definition}
+
+The \emph{stability theorem} \citep{cohen2007} provides the crucial guarantee: if two distance matrices $D, D'$ satisfy $\|D - D'\|_\infty \leq \delta$, then the bottleneck distance between their persistence diagrams is at most $\delta$. This means that small perturbations in the data (sequencing errors, sampling variation, slight changes in distance estimation) produce correspondingly small changes in the topological invariants. No analogous stability result exists for phylogenetic trees: small changes in the distance matrix can produce topologically different trees \citep{felsenstein2004}.
+
+\subsection{Why simplicial complexes are the right representation for evolutionary data}
+
+The claim that simplicial complexes are natural representations of genetic variation requires justification. Three properties make them uniquely suited:
+
+\emph{First, they are coordinate-free.} Unlike principal component analysis, which requires choosing axes, or multidimensional scaling, which embeds the data in Euclidean space, simplicial homology depends only on the distance matrix. Two datasets with different numbers of SNPs, different genotyping platforms, or different reference genomes, but the same pattern of pairwise distances, will produce the same Betti numbers. This is essential for comparing topological structure across studies, species, and data types.
+
+\emph{Second, they capture non-tree-like structure.} A phylogenetic tree is a simplicial complex with $\beta_1 = 0$: it has no loops. The statement $\beta_1 > 0$ is therefore a direct, quantitative measure of the degree to which the data depart from tree-like evolution. This is precisely what Chan et al.\ \citep{chan2013} exploited: recombination creates loops that trees cannot represent, and $\beta_1$ counts them.
+
+\emph{Third, they are multiscale.} The persistence barcode provides information about the topological structure at every distance threshold simultaneously. This is critical for genomic data, where the ``right'' distance scale is rarely known in advance. A pair of genotypes that are closely related at the SNP level may be distantly related at the IBD level; the persistence barcode reveals the topology at both scales, without requiring the analyst to choose.
+
+These properties address, in mathematical terms, a problem that Lewontin \citep{lewontin1974} identified in qualitative terms: the need for a representation of genetic variation that is richer than summary statistics ($F_{\mathrm{ST}}$, heterozygosity, $D$) but more structured than the raw sequence data. The Betti numbers of the Vietoris--Rips filtration are such a representation. $\beta_0(\varepsilon)$ generalizes $F_{\mathrm{ST}}$: it counts how many genetically distinct groups exist at threshold $\varepsilon$, without forcing a fixed number of clusters. $\beta_1(\varepsilon)$ has no analogue in classical population genetics: it measures the degree of reticulation, the non-tree-likeness, the topological complexity that recombination, gene flow, and horizontal transfer create.
+
+\subsection{Higher-dimensional simplicial structure: what $\beta_k$ encodes for $k \geq 2$}\label{sec:higher_simplicial}
+
+The empirical analyses in the malaria literature \citep{chan2013,knudson2020} and in our own case studies up to this point have used only the 1-skeleton of the Vietoris--Rips filtration: vertices, edges, and $\beta_0, \beta_1$. This is a choice of convenience, not of principle. The Vietoris--Rips complex $\mathrm{VR}_\varepsilon(X, d)$ is a \emph{flag complex}: whenever $k + 1$ points are pairwise within distance $\varepsilon$, the corresponding $k$-simplex is included. A 2-simplex $\{x_i, x_j, x_k\}$ is present when all three pairwise IBS/IBD distances are $\leq \varepsilon$. In evolutionary terms, such a 2-simplex is a certificate of three-way near-identity: three genotypes that plausibly share recent common ancestry or admixture source at the resolution set by $\varepsilon$.
+
+Higher Betti numbers capture progressively more multi-way structure. $\beta_2$ counts independent 2-cycles in the 2-skeleton---hollow ``shells'' formed when pairwise and some triple-wise proximity hold but the whole configuration is not tri-filled. In a recombining population, a $\beta_2$ feature is a configuration of (at least) four lineage clusters such that every pair is genetically close enough to be edge-connected, some triples are close enough to be triangle-filled, but the tetrahedral closure fails: there remain incompatible triples that cannot be filled by a single common ancestor at that scale. This is a signature of multi-way incompatibility between lineages that cannot be reduced to a set of pairwise reticulation events: a higher-order analogue of the quartet incompatibility that phylogenetic network methods \citep{huson2006} attempt to detect, but here expressed as a coordinate-free topological invariant rather than as a list of conflicting quartets. The biological expectation is that $\beta_2$ grows with the number of co-circulating, partially-admixing lineages that occupy genetic-distance space in geometrically non-convex configurations---precisely the settings that the $\mathcal{K}_4$, $\mathcal{K}_5$, $\mathcal{A}_2$ templates describe.
+
+Three simplicial-complex quantities will recur in the empirical sections below. The \emph{$f$-vector} $f(\mathrm{VR}_\varepsilon) = (f_0, f_1, f_2, \ldots)$ records the number of $k$-simplices at scale $\varepsilon$ and tracks the raw combinatorial complexity of the cover. The \emph{Euler characteristic} $\chi(\mathrm{VR}_\varepsilon) = \sum_k (-1)^k f_k = \sum_k (-1)^k \beta_k$ summarizes the complex by a single integer that nonetheless detects higher-dimensional voids: $\chi < 0$ when 1-cycles dominate, $\chi > 0$ when 2-cavities dominate. The \emph{higher-order index} $\eta = \beta_2 / \beta_1$ isolates the fraction of topology not explainable by pairwise cycles; it is a zero for trees and pure pairwise reticulation and becomes positive when genuinely multi-way structure appears. Within the macroevolutionary companion paper \citep{fegedrivadeneira2026} this language overlaps with the higher-order network literature \citep{petri2014,bianconi2021,battiston2020}: there, edges of a weighted hypergraph encode simultaneous $k$-way interactions, and their nerve is precisely the simplicial complex we build here. The evolutionary reading of this correspondence is that the Vietoris--Rips 2-skeleton is a \emph{three-way} genetic-similarity network, distinct in content from---and in general not reducible to---the pairwise distance graph that has carried most of the attention in phylogenetic network theory.
+
+
+% ============================================================
+\section{Theoretical connections to evolutionary biology}
+
+\subsection{Maynard Smith and the topology of recombination}
+
+Maynard Smith's \emph{The Evolution of Sex} \citep{maynardsmith1978} posed the question: why does recombination persist despite its twofold cost? The theoretical resolution involves recombination's advantage in generating novel genotype combinations \citep{maynardsmith1978, otto2002}. The topological framework provides a direct measure of this consequence: each recombination event creates a cycle in the genetic distance space---two lineages diverge and reconnect through a hybrid genotype---producing a $\beta_1$ bar whose persistence is proportional to the genetic novelty created \citep{lesnick2020}. The total 1-dimensional persistence $\Pi_1 = \sum_i \pi_i$ is therefore a measure of the cumulative genetic innovation produced by recombination in a sampled population. The transition from $\beta_1 = 0$ to $\beta_1 > 0$ is the observable onset of effective recombination.
+
+\subsection{Wright's landscapes and fitness valley topology}
+
+Wright's adaptive landscape \citep{wright1932}---populations exploring a multi-peaked fitness surface---was formalized computationally by Kauffman's $NK$ model \citep{kauffman1993}. C\'ardenas, Corredor, and Santos-Vega \citep{cardenas2022} brought this to pathogens, showing that population structure determines whether valley crossings occur. A valley crossing leaves a predictable topological signature: a thin bridge between two dense subcomplexes (the pre- and post-crossing populations), with $\beta_0$ temporarily increasing during the bottleneck then collapsing as the new population expands. The Mapper 1-skeleton shows this as a chokepoint; the PIN shows a single high-centrality genotype at the bridge. This is Wright's shifting balance made geometrically observable.
+
+\subsection{Lewontin's partitioning, generalized}
+
+Lewontin's apportionment of human genetic diversity \citep{lewontin1972} partitioned variation into within-population, between-population-within-race, and between-race components, finding that most variation is within populations. The topological framework generalizes this partitioning: $\beta_0(\varepsilon)$ is a continuous function describing how many genetically distinct groups exist at every distance threshold, and $\beta_1(\varepsilon)$ measures how much those groups are connected by reticulate exchange. Where Lewontin's partitioning required choosing a level of the hierarchy (populations, races), the persistence barcode provides the full multiscale picture.
+
+\subsection{Corredor's resistance dissemination as a topological question}
+
+Corredor et al.\ \citep{corredor2010} showed that SP resistance has a single origin but disseminated across the Andes. Carrasquilla et al.\ \citep{carrasquilla2022} showed that even small, inbred populations maintain the capacity for selective sweeps. The question---\emph{through what topology does resistance spread?}---has different answers with different intervention implications. A selective sweep ($\beta_0$ collapsing) is a fait accompli. Ongoing gene flow ($\beta_1$ increasing) suggests that reducing connectivity could slow spread. A single bridge event ($\beta_1$ appearing at one scale) is an opportunity for targeted intervention. TDA can distinguish these scenarios.
+
+
+% ============================================================
+\section{The dual TDA framework}
+
+\subsection{The Mapper algorithm}
+
+We implement the Mapper algorithm \citep{singh2007} in the R package \texttt{mapperKD} (\texttt{github.com/minigonche/mapperKD}).
+
+\begin{definition}[Mapper construction]\label{def:mapper}
+Given a finite metric space $(X, d)$ with $|X| = n$, a filter function $f: X \to \mathbb{R}$, resolution $r \in \mathbb{N}$, overlap $g \in (0, 100)$, and clustering algorithm $\delta$:
+\begin{enumerate}
+\item Compute the cover $\mathcal{U} = \{U_1, \ldots, U_r\}$ of $\mathrm{im}(f)$ by overlapping intervals of width $w = (f_{\max} - f_{\min}) / (r - (r-1) g/100)$ with step $s = w(1 - g/100)$.
+\item For each $U_i$, compute the preimage $f^{-1}(U_i) = \{x \in X : f(x) \in U_i\}$ and apply $\delta$ to the restricted distance matrix $D|_{f^{-1}(U_i)}$ to obtain clusters $\{C_{i,1}, \ldots, C_{i,k_i}\}$.
+\item The \emph{Mapper complex} $\mathcal{M}$ is the nerve of the cover $\{C_{i,j}\}$: its vertices are the clusters, and $k+1$ clusters span a $k$-simplex if and only if their intersection is non-empty.
+\end{enumerate}
+The \emph{1-skeleton} of $\mathcal{M}$ is the graph of vertices and edges.
+\end{definition}
+
+The Mapper complex is related to the Reeb graph of $f$ by the Nerve Theorem \citep{hatcher2002}: if the cover is sufficiently fine and the clusters are convex, the nerve has the same homotopy type as the underlying space. In practice, the Mapper 1-skeleton provides a simplified, interpretable representation of the global topology.
+
+\begin{definition}[Point Intersection Network (PIN)]\label{def:pin}
+Given a Mapper 1-skeleton with vertices $V$ and point sets $P(v_j) \subseteq X$, define the \emph{intersection centrality} of $x_i$ as $\kappa(x_i) = |\{v_j \in V : x_i \in P(v_j)\}|$. For each $v_j$, let $x^*_j = \arg\max_{x_i \in P(v_j)} \kappa(x_i)$. The PIN is the directed graph where each $x_i \in P(v_j) \setminus \{x^*_j\}$ has an edge to $x^*_j$.
+\end{definition}
+
+Nodes with high in-degree in the PIN are the genotypes that bridge distinct temporal clusters---the recombinants, migrants, or transmission links that connect otherwise separate subpopulations. When georeferenced, the PIN reveals the spatial structure of gene flow.
+
+Mapper depends on three hyperparameters (resolution $n$, overlap $p$, DBSCAN $\varepsilon$) whose ad-hoc tuning is a recognised reproducibility concern. Supplementary Section~\ref{si:mapper_bo} develops a reproducible pipeline for Mapper: a wavelet-like heatmap that summarises the persistent homology of the Mapper 1-skeleton across the entire parameter grid, and a Bayesian-optimisation procedure (GP surrogate, Expected Improvement, Mat\'ern-5/2 kernel) that selects the hyperparameter triple maximising a topological fitness functional. All Mapper 1-skeletons shown in the main text use parameters selected by this procedure.
+
+
+\subsection{Persistent homology}
+
+We compute persistent homology on the Vietoris--Rips filtration using Ripser \citep{ripser}. From the persistence barcode in dimension $k$, we extract: the number of bars $|\mathcal{B}_k|$, the total persistence $\Pi_k = \sum_i (d_i - b_i)$, and the maximum persistence $\pi_k^{\max} = \max_i (d_i - b_i)$.
+
+
+% ============================================================
+\section{The evolutionary shape dictionary}
+
+We define a catalog of template simplicial complexes. Each template is a prediction, derivable from evolutionary theory, about the topological signature of a specific process. We distinguish \emph{validated} templates (supported by simulation and/or empirical evidence in this study) from \emph{conjectured} templates (theoretically motivated but not yet tested). Table~\ref{tab:alphabet_evidence} summarises where each template stands so the asymmetry of evidence is visible up front.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lll}
+\toprule
+Template & Evidence status & Source \\
+\midrule
+$\mathcal{K}_1$ (clonal) & Validated &  simulation, Pf mito negative control \\
+$\mathcal{K}_2$ (lineage divergence) & Theoretically motivated & simulation only; SARS-CoV-2 visual case  \\
+$\mathcal{K}_3$ (recombination) & Validated & simulation; Wright--Fisher dose-response \\
+$\mathcal{K}_4$ (multi-background) & Validated & Cauca SP empirical; Lesnick--Rabad\'an theory \\
+$\mathcal{K}_5$ (selective sweep) & Partially validated & Cambodia transient; simulation \\
+$\mathcal{K}_6$ (sympatric coexistence) & Conjectured & simulation only; not yet empirical \\
+$\mathcal{K}_7$ (bottleneck + expansion) & Conjectured & no simulation or empirical evidence yet \\
+$\mathcal{A}_1$ (post-glacial expansion) & Validated & Arabidopsis UK/Sweden empirical \\
+$\mathcal{A}_2$ (refugium-relict) & Validated & Arabidopsis Spain empirical \\
+\bottomrule
+\end{tabular}
+\caption{Evidence status of each alphabet template in this study. Validated templates carry both simulation support and at least one empirical instantiation; partially validated templates have one but not the other; conjectured templates remain theoretical. The framework's strongest claims rest on the validated rows.}\label{tab:alphabet_evidence}
+\end{table}
+
+
+\textbf{Template $\mathcal{K}_1$: Clonal expansion.} [Validated by simulation.] 1-skeleton: path graph $P_n$. PIN: sparse. $H_k = 0$ for $k \geq 1$; contractible. The topological null: pure vertical descent.
+
+\textbf{Template $\mathcal{K}_2$: Lineage divergence.} [Validated by simulation and SARS-CoV-2 case.] 1-skeleton: tree graph with flares \citep{lum2013}. PIN: centrality at branching node. $\beta_1 = 0$; distinguished from $\mathcal{K}_1$ by $\beta_0$ persistence gap. Speciation in progress.
+
+\textbf{Template $\mathcal{K}_3$: Recombination.} [Validated by simulation.] 1-skeleton: cycle. PIN: recombinant bridges parental clusters. $\beta_1 \geq 1$; persistence $\propto$ parental divergence \citep{lesnick2020}. Maynard Smith's signature.
+
+\textbf{Template $\mathcal{K}_4$: Ongoing gene flow.} [Validated by empirical data: Guapi \emph{P.~falciparum}, 3{,}147 $\beta_1$ bars.] 1-skeleton: cycle rank $\gamma > 1$, dense cliques with bridges. PIN: many bridging genotypes. $\beta_1 \gg 1$. Lewontin's within-population structure made topological.
+
+\textbf{Template $\mathcal{K}_5$: Selective sweep.} [Conjectured; supported by synthetic simulation only.] 1-skeleton: convergence funnel. PIN: monochromatic transition. $\beta_0$ drops sharply. Corredor's resistance dissemination via replacement.
+
+\textbf{Template $\mathcal{K}_6$: Sympatric co-circulation.} [Conjectured; supported by synthetic simulation only.] 1-skeleton: parallel chains. PIN: bridges from temporal co-occurrence, not genetic intermediacy. Short-lived $\beta_1$ bars. Kimura's \citep{kimura1983} neutral coexistence.
+
+\textbf{Template $\mathcal{K}_7$: Bottleneck + expansion.} [Conjectured; no simulation or empirical evidence yet.] 1-skeleton: bridge between dense subcomplexes. PIN: single chokepoint genotype. $\beta_0$ spike then collapse. Wright's valley crossing. Validation requires connecting to Opqua \citep{cardenas2022} simulations.
+
+\paragraph{The alphabet inside real data.} The templates above are not idealisations: they appear as identifiable local motifs inside actual empirical Mapper graphs. Figure~\ref{fig:alphabet_zoom} illustrates this for the Guapi/Cauca \emph{P.~falciparum} Mapper (giant component: 42 nodes, 94 edges, 53 fundamental cycles)---the same dataset analysed in Section~\ref{sec:colombia_sp}. Inside this single graph we can locate a $\mathcal{K}_1$ tail (a chain of low-degree nodes outside the cycle space, corresponding to a clonal sub-lineage), a $\mathcal{K}_2$ flare (a 9-spoke hub, lineage divergence at one sampling time), a $\mathcal{K}_3$ four-cycle (a single recombination loop), and a $\mathcal{K}_4$ figure-eight (two cycles sharing a vertex, a multi-origin admixture). The alphabet is, in this sense, a vocabulary for reading evolutionary processes off the topology of an empirical 1-skeleton.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/alphabet_zoom_panel.pdf}
+\caption{The alphabet as local motifs in a single empirical Mapper graph (Guapi/Cauca \emph{P.~falciparum}, $n = 137$ samples, day-of-sampling lens). The main panel shows the full giant component coloured by mean sampling day; the four right-hand zooms isolate sub-graphs that exemplify each fundamental shape---$\mathcal{K}_1$ (clonal tail), $\mathcal{K}_2$ (lineage-divergence flare), $\mathcal{K}_3$ (single recombination cycle), $\mathcal{K}_4$ (multi-origin figure-eight). Dashed boxes in the main panel show where each motif sits in the graph. The templates of the alphabet are not abstractions; they are recurring building blocks of the topology that real data produce.}\label{fig:alphabet_zoom}
+\end{figure}
+
+
+% ============================================================
+\section{The Topological Evolutionary Correspondence}\label{sec:tec}
+
+We frame the central organising idea of this paper as a working hypothesis rather than a formal conjecture, because its evidence is genuinely asymmetric across the alphabet (some templates rigorously supported by simulation and empirical data, others theoretically motivated and not yet tested).
+
+\begin{hypothesis}[Topological Evolutionary Correspondence (TEC)]\label{hyp:tec}
+Let $\Theta = \{\theta_1, \ldots, \theta_K\}$ be evolutionary processes generating distance matrices $D_\theta$. Let $\phi(D_\theta) \in \mathbb{R}^p$ be the topological feature vector from Mapper graph statistics and persistent homology summaries. Then for sufficient sample sizes and biologically plausible parameters, there exists a classifier $\hat{\theta}: \mathbb{R}^p \to \Theta$ with accuracy exceeding chance.
+\end{hypothesis}
+
+\begin{remark}
+The TEC is modular and its evidence is asymmetric. The $\mathcal{K}_1$/$\mathcal{K}_2$ vs.\ $\mathcal{K}_3$/$\mathcal{K}_4$ distinction (reticulate vs.\ non-reticulate) is sharp and supported by both simulation and theory: $\beta_1 = 0$ for trees, $\beta_1 > 0$ for reticulate histories. The $\mathcal{K}_1$ vs.\ $\mathcal{K}_2$ distinction requires graph features beyond persistent homology. The $\mathcal{K}_5$/$\mathcal{K}_7$ templates involve transient topological events best captured by temporal Mapper.
+\end{remark}
+
+\begin{remark}
+The TEC implies that topological features serve as summary statistics for Approximate Bayesian Computation \citep{beaumont2002}. The stability theorem \citep{cohen2007} guarantees the continuity required for ABC: bounded perturbations in $D$ produce bounded changes in $\phi$.
+\end{remark}
+
+
+% ============================================================
+\section{Results}
+
+\subsection{Coalescent simulations distinguish reticulate from non-reticulate evolution}\label{sec:coalescent_sims}
+
+We simulated genomic data under four coalescent models (50 replicates, $n = 50$ haploid samples, $L = 5{,}000$ bp, $\mu = 10^{-3}$; 200 total observations): (M1) clonal: single panmictic population ($N_e = 1{,}000$), no recombination; (M2) divergence: two populations ($N_e = 500$ each) split at $t = 500$ generations, no recombination or migration; (M3) low recombination: split populations with migration $m = 0.002$ and recombination $\rho = 5 \times 10^{-4}$; (M4) high recombination: $m = 0.02$, $\rho = 5 \times 10^{-2}$. For each replicate, we computed the Hamming distance matrix, extracted persistent homology features (number of $\beta_1$ bars $|\mathcal{B}_1|$, total persistence $\Pi_1$, maximum persistence $\pi_1^{\max}$, mean persistence $\bar{\pi}_1$) via Ripser \citep{ripser}, and graph-theoretic features from the 15th-percentile threshold graph (connected components $\beta_0$, cycle rank $\gamma$, mean and maximum degree, clustering coefficient $C$, diameter).
+
+The results confirm the template catalog (Table~\ref{tab:sims}, Figure~\ref{fig:sim_panel}). The number of $\beta_1$ bars increases monotonically with recombination rate: clonal ($13.4 \pm 3.4$), divergence ($14.7 \pm 4.2$), low recombination ($55.0 \pm 6.1$), high recombination ($78.3 \pm 6.4$). The separation between non-reticulate and reticulate models is striking: the highest single-replicate $|\mathcal{B}_1|$ for any non-reticulate simulation (divergence) is lower than the lowest for any reticulate simulation (low recombination). Total persistence $\Pi_1$ follows the same monotonic pattern: clonal ($0.034 \pm 0.012$), divergence ($0.037 \pm 0.014$), low recombination ($0.154 \pm 0.026$), high recombination ($0.228 \pm 0.028$). Graph features provide complementary discriminative power: clustering coefficient $C$ drops sharply from non-reticulate models ($C = 0.962$ clonal, $0.949$ divergence) to reticulate models ($C = 0.412$ low recombination, $0.258$ high recombination), and connected components $\beta_0$ decrease similarly ($9.4$, $8.8$, $2.2$, $1.3$).
+
+\begin{table}[h]
+\centering
+\caption{Topological and graph features across coalescent models (mean $\pm$ SD, 50 replicates $\times$ 50 samples).}\label{tab:sims}
+\begin{tabular}{lcccccc}
+\toprule
+Model & $|\mathcal{B}_1|$ & $\Pi_1$ & $\pi_1^{\max}$ & $\beta_0$ & $C$ & Diameter \\
+\midrule
+Clonal         & $13.4 \pm 3.4$  & $0.034 \pm 0.012$ & $0.007 \pm 0.002$ & $9.4 \pm 2.0$ & $0.962 \pm 0.025$ & $1.8 \pm 0.8$ \\
+Divergence     & $14.7 \pm 4.2$  & $0.037 \pm 0.014$ & $0.007 \pm 0.002$ & $8.8 \pm 2.2$ & $0.949 \pm 0.037$ & $2.2 \pm 1.2$ \\
+Low recomb.    & $55.0 \pm 6.1$  & $0.154 \pm 0.026$ & $0.008 \pm 0.001$ & $2.2 \pm 0.5$ & $0.412 \pm 0.036$ & $3.2 \pm 0.4$ \\
+High recomb.   & $78.3 \pm 6.4$  & $0.228 \pm 0.028$ & $0.009 \pm 0.001$ & $1.3 \pm 0.5$ & $0.258 \pm 0.034$ & $4.1 \pm 0.6$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{simulation_results_panel.pdf}
+\caption{Coalescent simulation results. \textbf{A:} Distribution of $\beta_1$ bar counts across 50 replicates per model; reticulate models produce 4--6$\times$ more 1-cycles than non-reticulate models. \textbf{B:} Total persistence $\Pi_1$, quantifying cumulative topological complexity. \textbf{C:} Confusion matrix (normalized) for the 4-class random forest classifier; confusion is confined to the clonal--divergence pair, while reticulate models are classified with $\geq 98$\% recall. \textbf{D:} Feature importances; clustering coefficient $C$ and number of $\beta_1$ bars are the two most discriminative features, with PH features (orange) and graph features (blue) contributing complementary information.}\label{fig:sim_panel}
+\end{figure}
+
+A random forest classifier (500 trees, 5-fold stratified cross-validation) on the full 10-dimensional feature vector $\phi$ achieves $74.0\% \pm 4.1\%$ accuracy (Figure~\ref{fig:sim_panel}C). The structure of the confusion matrix is more informative than the overall accuracy: \emph{not a single reticulate simulation was misclassified as non-reticulate, nor vice versa}. Low recombination is classified with 98\% recall (49/50 correct) and high recombination with 100\% recall (50/50). All classification error concentrates in the clonal--divergence pair (51 misclassifications out of 100), which share nearly identical topological profiles ($|\mathcal{B}_1| \approx 14$, $C \approx 0.95$). This confirms that the reticulate/non-reticulate boundary is topologically sharp and robust, while the distinction between tree topologies (path vs.\ branching) requires additional structural features.
+
+Strikingly, persistent homology features alone achieve $74.5\% \pm 3.7\%$ accuracy---slightly exceeding the full feature set---while graph features alone achieve $72.0\% \pm 2.9\%$ (Figure~\ref{fig:accuracy}). The top-ranked features by importance are clustering coefficient ($C$, 26.0\%), number of $\beta_1$ bars (23.3\%), and total persistence $\Pi_1$ (16.3\%), demonstrating that PH and graph features contribute complementary discriminative power.
+
+\paragraph{The classifier's errors match the alphabet, not a random-confusion pattern.} Figure~\ref{fig:classification_panel} reframes the classification experiment in terms of the template alphabet. Effect sizes (Cohen's $d$) between contrasts confirm that the topological features split classes \emph{by kind and by dose}, not uniformly: the $\mathcal{K}_1$$\to$$\mathcal{K}_3$ topology jump gives $d = 8.46$ on $|\mathcal{B}_1|$ and $d = 6.00$ on $\Pi_1$; the dose-response between low and high recombination along $\mathcal{K}_3$ gives $d = 3.74$ on $|\mathcal{B}_1|$; but the clonal/divergence contrast---which the alphabet predicts should share topology---gives $d = 0.35$, essentially indistinguishable. The classifier's only systematic errors collapse exactly the pair the alphabet predicts are topologically equivalent.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/classification_panel.pdf}
+\caption{Alphabet-aligned view of the simulation experiment. \textbf{A:} Row-normalised confusion matrix (50 cross-validated reps per model), grouped to show that reticulate templates ($\mathcal{K}_3$) are never confused with non-reticulate templates ($\mathcal{K}_1$). \textbf{B:} Effect sizes (|Cohen's $d$|) across three contrasts. Topology-jump contrasts ($\mathcal{K}_1 \to \mathcal{K}_3$, red) produce large effects on $\beta_1$ and $\Pi_1$; the $\mathcal{K}_3$ dose-response (blue) is still large on $\beta_1$; the same-topology contrast (grey) produces no large effect on any feature. The pattern is consistent with the framework's prediction that topology is the invariant that discriminates templates.}\label{fig:classification_panel}
+\end{figure}
+
+\paragraph{Dose-response along $\mathcal{K}_3$.} The $\mathcal{K}_3$ template predicts not a discrete state but a monotone dose-response: $\beta_1$ and $\Pi_1$ should increase with recombination rate $\rho$ over the coalescent-with-recombination regime. Figure~\ref{fig:rho_sweep} tests this directly with a Wright--Fisher forward simulator ($N=40$ haplotypes, $L=150$ sites, $\mu = 5\times 10^{-3}$, 200 generations, 8 replicates per $\rho$) at nine values of $\rho$ spanning six orders of magnitude. The mean number of $\beta_1$ bars rises from $0.5$ at $\rho=0$ to $24.5$ at $\rho = 3\times 10^{-2}$, and total persistence $\Pi_1$ from $0.003$ to $0.40$. The curves are monotone nondecreasing, as predicted. A fixed-percentile neighbourhood-graph cycle rank does not track the signal, confirming that the $\mathcal{K}_3$ dose-response lives in the persistent-homology readout and is not an artifact of graph density at any one scale.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/rho_sweep.pdf}
+\caption{$\mathcal{K}_3$ dose-response: topological features vs.\ recombination rate under a Wright--Fisher forward simulator. Error bars are $\pm 1$~SD across 8 replicates per $\rho$; individual replicates are shown as translucent dots. $\beta_1$ and $\Pi_1$ are monotone nondecreasing in $\rho$ over six orders of magnitude; a fixed-percentile graph cycle rank is essentially flat---the signal is in the persistent homology, not the static graph.}\label{fig:rho_sweep}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.5\textwidth]{classification_accuracy.pdf}
+\caption{Five-fold cross-validated classification accuracy using all features, persistent homology (PH) features only, and graph features only. Dashed line indicates chance level (25\%). Error bars show $\pm 1$ SD across folds.}\label{fig:accuracy}
+\end{figure}
+
+
+\subsection{Mapper 1-skeletons reveal the shape of each evolutionary process}
+
+To demonstrate that the template catalog is not merely a theoretical construct but produces visually distinct and interpretable shapes, we simulated genomic data under six evolutionary scenarios using the same coalescent framework (Section~\ref{sec:coalescent_sims}) and applied the full Mapper pipeline with sampling time as the filter function (Figure~\ref{fig:evo_panel}).
+
+For each scenario, we generated $n = 100$--120 haploid samples ($L = 3{,}000$ bp, $\mu = 10^{-3}$) with temporal metadata reflecting the epidemiological context: (K$_1$) clonal expansion in a single population with serial sampling over an epidemic wave; (K$_2$) two populations diverging without gene flow, both sampled throughout; (K$_3$) two populations with low recombination ($\rho = 5 \times 10^{-4}$) and migration ($m = 0.005$); (K$_4$) high recombination ($\rho = 5 \times 10^{-2}$) and migration ($m = 0.02$); (K$_5$) lineage replacement, where an ancestral population is displaced by a genetically distant invading population with non-overlapping temporal sampling; and (K$_6$) sympatric co-circulation, with the same genetic divergence as K$_5$ but simultaneous sampling of both lineages.
+
+The Mapper 1-skeletons, computed with adaptive clustering height (15 intervals, 40\% overlap), show strikingly different shapes for each scenario. In K$_1$ (clonal), the 1-skeleton is a linear chain---nodes are connected sequentially along the time axis with no loops ($\gamma = 0$). In K$_2$ (divergence), the two populations form spatially separated flares that branch from a common temporal origin. In K$_3$ and K$_4$ (recombination), nodes from both populations intermix and form connected structures with cycles, reflecting genotypes that bridge the parental clusters. The cycle rank $\gamma$ and PH-derived $\beta_1$ counts increase sharply ($\beta_1 = 212$ for low recombination, $253$ for high recombination, vs.\ $27$--$37$ for non-reticulate models).
+
+Critically, K$_5$ (replacement) and K$_6$ (sympatric co-circulation) demonstrate that the temporal filter function mediates the Mapper output: the \emph{same} genetic distance structure produces different 1-skeletons depending on whether the populations are sampled sequentially or simultaneously. In K$_5$, the 1-skeleton shows a temporal transition---red (ancestral) nodes on the left, blue (invading) on the right---making the replacement event visible as a progression along the time axis. In K$_6$, the populations are interleaved in time, producing mixed-color clusters throughout the 1-skeleton.
+
+The Point Intersection Networks (bottom row, Figure~\ref{fig:evo_panel}) provide the individual-level view: nodes with high intersection centrality are the genotypes that bridge distinct Mapper clusters. In the recombination scenarios (K$_3$, K$_4$), the PIN shows multi-colored hubs---the recombinant genotypes connecting parental populations. In the replacement scenario (K$_5$), bridging nodes are sparse and confined to the transition period.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{evolutionary_simulation_panel.pdf}
+\caption{Coalescent simulations visualized through the dual TDA framework. Each column represents one evolutionary scenario simulated under a proper coalescent model. \textbf{Row 1:} Hamming distance matrix (samples ordered by time); block structure emerges naturally from the evolutionary process. \textbf{Row 2:} Temporal histogram of sampling dates colored by population. \textbf{Row 3:} Mapper 1-skeleton with nodes colored by dominant population; the shape of each graph corresponds to its template ($\mathcal{K}_1$--$\mathcal{K}_6$). \textbf{Row 4:} Point Intersection Network (PIN) with nodes colored by population; high-centrality nodes identify bridging genotypes.}\label{fig:evo_panel}
+\end{figure}
+
+
+\subsection{Persistent homology confirms extensive recombination in \emph{P.~falciparum}}
+
+We computed persistent homology on the $137 \times 137$ IBD distance matrix from the Guapi \emph{P.~falciparum} dataset \citep{knudson2020}. The Vietoris--Rips filtration produces \textbf{3{,}147 persistent 1-cycles}, with total persistence $\Pi_1 = 172.99$, maximum bar persistence $\pi_1^{\max} = 0.156$, and 2{,}857 bars with persistence exceeding 0.01.
+
+This result is orders of magnitude more topologically complex than any simulated scenario: even the high-recombination coalescent model produces $78.3 \pm 6.4$ $\beta_1$ bars at $n = 50$ samples and $L = 5{,}000$ bp (Table~\ref{tab:sims}), roughly 40$\times$ fewer than the empirical observation. The Guapi data, from a region of moderate transmission intensity where Carrasquilla et al.\ \citep{carrasquilla2022} documented both clonal persistence and selective sweeps, shows that the topological complexity of a real parasite population vastly exceeds even aggressively recombining coalescent models---precisely what template $\mathcal{K}_4$ predicts for populations with sustained, multilocus outcrossing across genetically divergent strains.
+
+This result independently validates the PIN analysis from \citet{knudson2020}, where bridging genotypes connecting STRUCTURE-defined subpopulations were identified. The persistent homology now provides global quantification: 3{,}147 independent loops, each representing a reticulate event that a phylogenetic tree cannot capture. The concordance between Mapper's local identification (PIN bridges) and persistent homology's global quantification ($\beta_1$ bars) is the dual framework's strongest validation.
+
+For the companion Pf7 regional analysis (Section~\ref{sec:pf7_regional}) we establish statistical significance through a label-shuffle null: ten independent 200-sample draws from the full QC-pass pool, ignoring population, yield a $\beta_1$ distribution ranging $[8, 32]$ with median $20.5$. The observed per-population values deviate significantly in both directions; five of ten populations fall outside the null band. The Guapi-specific null remains to be completed, but the Pf7 regional null establishes that geographic structure generates $\beta_1$ patterns that are not explainable by the marginal distance distribution alone.
+
+
+\subsection{Cross-regional validation: the MalariaGEN Pf7 dataset}\label{sec:pf7_regional}
+
+To test whether topological complexity varies across \emph{P.~falciparum} populations in the manner predicted by their different recombination regimes, we analyzed the MalariaGEN Pf7 genetic distance matrix \citep{malariagen2023}, which contains 20{,}864 samples from 33 countries (16{,}203 QC-pass). For each of ten WHO-defined regional populations we drew 200 QC-pass samples at random (seed 7) and computed the Vietoris--Rips persistent homology of the induced IBD distance submatrix. A robustness sweep across $n \in \{100, 200, 400\}$ and seeds $\{7, 42, 101\}$ confirms that the qualitative pattern is stable to subsampling (Figure~\ref{fig:pf7_robust}).
+
+The observed per-population $\beta_1$ values span two orders of magnitude (Figure~\ref{fig:pf7_regional}): low in Africa (AF-W = 6, AF-C = 3, AF-E = 3, AF-NE = 27), elevated in mainland South America (SA = 31) and far-eastern South Asia (AS-S-FE = 22), and strongly elevated in Southeast Asia and Oceania (AS-SE-E = 33, AS-SE-W = 61, OC-NG = 89). One Asian population, AS-S-E, yields $\beta_1 = 0$. This ordering runs opposite to the naive recombination-rate prediction---under which high-transmission African populations would exhibit the richest reticulate topology---and instead tracks the geography of clonal population substructure: Southeast Asia has undergone intense selective sweeps (see Section~\ref{sec:cambodia_sweep}) that created multiple persistent resistant lineages carried on partially-differentiated backgrounds; Papua New Guinea has long-standing demographic isolation; and the most panmictic African populations carry such uniformly high pairwise similarity that cycles are filled by triangles at the earliest filtration scales (the saturation regime). The topological invariant is therefore diagnostic not of recombination rate per se but of the \emph{balance} between outcrossing and the demographic structuring of genotypes---a more discriminating evolutionary observable.
+
+To establish that this ordering is not an artifact of sample composition we constructed a label-shuffle null: ten independent 200-sample draws from the full QC-pass pool, ignoring population. The null $\beta_1$ distribution ranges $[8, 32]$ with median $20.5$. Five of ten real populations fall \emph{outside} this null band (Figure~\ref{fig:pf7_regional}): AF-W, AF-C, AF-E, AS-S-E below; AS-SE-W and OC-NG above. The geographic signal is real.
+
+\paragraph{In plain terms.} The topology of a malaria population's genetic data is a single coordinate-free summary of its reticulation history: the cumulative effect of transmission intensity, multiplicity of infection, and outcrossing rate, written as a number rather than inferred from a model. Two populations with similar nucleotide diversity can sit at opposite ends of the $\beta_1$ scale because they differ in how their variation is \emph{organized}, not in how much of it there is. That organization---deep-coalescent multi-lineage structure versus panmictic saturation---is what the topological invariant reads out, and what classical summary statistics like $F_{\mathrm{ST}}$ are designed not to see.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/pf7_regional_with_null.pdf}
+\caption{Per-population $\beta_1$ on the MalariaGEN Pf7 IBD distance matrix ($n = 200$ per population, seed 7). The shaded band is the $[8, 32]$ range from ten label-shuffle null draws (dashed line: null median 20.5). Five of ten populations fall outside the null band. African populations trend below (panmictic saturation in AF-W/AF-E/AF-C), Southeast Asia and Papua New Guinea trend above (multi-lineage structure from post-sweep diversification).}\label{fig:pf7_regional}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/pf7_regional_robustness.pdf}
+\caption{Robustness of the regional $\beta_1$ pattern across subsample sizes $n \in \{100, 200, 400\}$ (markers) and random seeds $\{7, 42, 101\}$ (three replicates per cell) for each of ten Pf7 populations. The per-population $\beta_1$ rankings are preserved across subsample sizes: the observed pattern is not a small-$n$ artifact.}\label{fig:pf7_robust}
+\end{figure}
+
+
+\subsection{Multi-background resistance: Colombia Cauca SP-resistance topology}\label{sec:colombia_sp}
+
+Corredor et al.\ \citep{corredor2010} demonstrated that sulfadoxine-pyrimethamine (SP) resistance in Colombian \emph{P.~falciparum} spread across the Andes from a single mutational origin. If that process had been a clean clonal sweep, resistant samples today would form a single near-clonal clump and the topological $\beta_1$ of the resistant subset would match the sensitive baseline. The Pf7 Colombian samples allow a direct test.
+
+We extracted all 135 QC-pass Colombian samples and partitioned them by their inferred sulfadoxine and pyrimethamine phenotype \citep{malariagen2023}. The full-cohort persistent homology yields $\beta_1 = 29$ with $\Pi_1 = 6.3 \times 10^{-4}$. Split by SP status, the two subsets diverge sharply (Table~\ref{tab:colombia_sp}). Jointly resistant samples (sulfadoxine-R $\wedge$ pyrimethamine-R, $n = 62$) carry $\beta_1 = 12$ and $\Pi_1 = 1.1 \times 10^{-4}$. Jointly sensitive samples ($n = 36$) carry $\beta_1 = 5$ and $\Pi_1 = 2.9 \times 10^{-6}$---two orders of magnitude less persistent.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Condition & $n$ & $\beta_1$ & $\Pi_1$ & mean pairwise $d$ \\
+\midrule
+All Cauca                            & 135 & 29 & $6.27 \times 10^{-4}$ & --- \\
+Sulfadoxine-R                        &  82 & 15 & $1.76 \times 10^{-4}$ & --- \\
+Sulfadoxine-S                        &  50 &  9 & $8.89 \times 10^{-5}$ & --- \\
+Pyrimethamine-R                      &  76 & 17 & $2.49 \times 10^{-4}$ & --- \\
+Pyrimethamine-S                      &  55 &  7 & $7.09 \times 10^{-5}$ & --- \\
+Sulf-R $\wedge$ Pyr-R                &  62 & 12 & $1.10 \times 10^{-4}$ & --- \\
+Sulf-S $\wedge$ Pyr-S                &  36 &  5 & $2.94 \times 10^{-6}$ & --- \\
+\bottomrule
+\end{tabular}
+\caption{Per-condition persistent homology on the Colombian Cauca \emph{P.~falciparum} subset of Pf7. Resistant subsets carry more than two orders of magnitude more total $H_1$ persistence than the jointly sensitive subset. This is the $\mathcal{K}_4$ signature: resistance is carried repeatedly on independent genomic backgrounds.}\label{tab:colombia_sp}
+\end{table}
+
+The shape itself is shown in Figure~\ref{fig:colombia_shape}. The full cohort exhibits a hub-and-arm topology: a dense near-clonal core with several radial clumps connected by bridges, exactly what $\beta_1 = 29$ reticulate structure looks like in two dimensions. The jointly resistant subset preserves a reduced version of this architecture with one dominant $H_1$ class at persistence $\approx 8 \times 10^{-4}$---a single very-long-lived cycle spanning distinct genomic backgrounds that all carry the resistant phenotype. The jointly sensitive subset collapses to one tight clump with $H_1$ points hugging the diagonal.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/colombia_shape_panel.pdf}
+\caption{Topology of SP resistance in Colombian Cauca \emph{P.~falciparum} (Pf7, $n = 135$). Rows: all Cauca (A), jointly SP-resistant (B), jointly SP-sensitive (C). Columns: Vietoris--Rips 1-skeleton at the filtration level at which the space just becomes connected (spring-laid-out so graph topology is visible; nodes colored by sulfadoxine status); persistence diagram ($H_0$ blue, $H_1$ red); $H_1$ barcode (top 25 cycles by persistence). The SP-resistant subset preserves a multi-clump architecture with one very-persistent cycle; the SP-sensitive subset is near-clonal. Template interpretation: $\mathcal{K}_4$ (ongoing gene flow / recurrent multi-background adoption of resistance alleles) for SP-R against a $\mathcal{K}_1$ baseline for SP-S.}\label{fig:colombia_shape}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/colombia_sp_panel.pdf}
+\caption{Colombian Cauca SP-resistance summary: $\beta_1$ (left panel) and total $H_1$ persistence $\Pi_1$ (right panel, log scale) by SP condition. The SP-sensitive double (sulf-S $\wedge$ pyr-S) carries $\Pi_1 \approx 3 \times 10^{-6}$; resistant subsets exceed this by two orders of magnitude.}\label{fig:colombia_sp_panel}
+\end{figure}
+
+The evolutionary reading: rather than a single resistant haplotype expanding clonally, SP resistance in Cauca is carried by approximately $\beta_1 = 12$ topologically independent genomic backgrounds. This is the $\mathcal{K}_4$ template---recurrent introduction of the same phenotypic trait on multiple recombinant backgrounds---and it is inconsistent with a clean clonal sweep. The mechanism that Corredor et al.\ inferred from single-locus haplotype analysis \citep{corredor2010}---dissemination of the \emph{dhfr}/\emph{dhps} resistance alleles into locally-circulating genomic backgrounds via recombination during mixed infections---is here visible in the shape of the genome-wide IBD distance data itself.
+
+\paragraph{In plain terms.} The practical consequence is operational: multi-origin resistance is harder to contain than single-origin resistance. Suppressing one resistant lineage does not eliminate the others, because they are independent and not connected by recent common ancestry. A topological readout that distinguishes single-origin (one dominant cycle) from multi-origin (many coexisting cycles) gives a malaria control program the right diagnostic without committing to a specific population-genetic model upfront. The $\beta_1 = 12$ at Cauca is therefore not just a number---it is a directly actionable description of how this resistance is structured.
+
+
+\subsection{Drug resistance as a topological transition: the Cambodia artemisinin sweep}\label{sec:cambodia_sweep}
+
+If resistance spreads by recombining into existing lineages, the selective-sweep transition predicts a specific topological trajectory: $\beta_1$ rises as resistant haplotypes recombine into and bridge ancestral backgrounds (the $\mathcal{K}_5$ bridge phase), peaks during the sweep, and collapses as the resistant lineage fixes and the remaining diversity is purged (the $\mathcal{K}_5 \to \mathcal{K}_1$ transition). The MalariaGEN Cambodia cohort spans the 2008--2018 artemisinin resistance sweep with sufficient annual sampling to test this directly.
+
+We binned the QC-pass Cambodian samples into six phase bins: pre-sweep (1993 + 2007), early (2008--09), mid (2010--11), late (2012--13), near-fixation (2014--16), and fixation (2017--18). For each bin we drew 100 samples at random (three seeds, 7/42/101) and computed $\beta_1$ for the full bin, for the artemisinin-resistant subset, and for the artemisinin-sensitive subset.
+
+The all-sample trajectory is the textbook $\mathcal{K}_5$ transient (Figure~\ref{fig:cambodia_temporal}A): $\beta_1 = 8 \to 37 \to 45 \to 23 \to 18 \to 13$. The reticulate structure rises by a factor of nearly six between pre-sweep and mid-sweep and then collapses by a factor of 3.5 from its peak to fixation. The fraction of artemisinin-resistant samples per bin rises monotonically over the same interval (Figure~\ref{fig:cambodia_temporal}B).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/cambodia_temporal.pdf}
+\caption{Cambodia \emph{P.~falciparum} artemisinin resistance sweep (Pf7, 1993--2018). \textbf{A:} $\beta_1$ trajectory on 100-sample subsamples per year bin (medians of three seeds; bars = min--max). Black: all samples; red: artemisinin-R subset; blue: artemisinin-S subset. The all-sample $\beta_1$ peaks at 45 during the mid-sweep bin (2010--11) and collapses to 13 by fixation (2017--18). \textbf{B:} Artemisinin-resistant fraction per bin. The topological signature peaks transiently during the selective transition and collapses toward fixation, tracing the $\mathcal{K}_5 \to \mathcal{K}_1$ trajectory predicted by the template catalog.}\label{fig:cambodia_temporal}
+\end{figure}
+
+The shape at the transition peak and at fixation (Figure~\ref{fig:cambodia_shape}) makes the interpretation concrete. At mid-sweep (2010--11, 46/100 artemisinin-R, 50/100 artemisinin-S) the 1-skeleton is a densely-edged cloud in which resistant and ancestral backgrounds are topologically interleaved; the barcode shows 45 $H_1$ classes with several at intermediate persistence. At fixation (2017--18, 85/100 artemisinin-R) the graph is a dense near-clonal core dominated by the K13-mutant lineage; only 13 $H_1$ points remain, all clustered tightly near the diagonal.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/cambodia_shape_panel.pdf}
+\caption{Topology of the Cambodia artemisinin sweep at mid-sweep vs fixation. For each phase: Vietoris--Rips 1-skeleton at the filtration level at which the space just becomes connected (nodes colored by artemisinin resistance status), persistence diagram, and top-25 $H_1$ barcode. At mid-sweep the graph is a mixed-resistance reticulate cloud with 45 $H_1$ classes ($\mathcal{K}_5$ bridge phase); at fixation the graph collapses to a resistance-dominated near-clonal core with only 13 short-lived $H_1$ classes ($\mathcal{K}_1$).}\label{fig:cambodia_shape}
+\end{figure}
+
+This is the first direct empirical observation, to our knowledge, of the full $\mathcal{K}_5$ transient trajectory in a natural drug-resistance sweep, written in the topology of annually-sampled population genetic data.
+
+\paragraph{In plain terms.} Classical allele-frequency analyses can detect that a sweep is underway---a decline in diversity around the swept locus is the standard signal---but the number of competing genetic backgrounds during the transient is not part of that readout. The topological signature provides it directly. In surveillance terms, a sudden spike in $\beta_1$ in a monitored population becomes a candidate \emph{early-warning biomarker}: it indicates that a selective sweep is in progress before any single resistance variant has become dominant, and therefore before allele-frequency methods can attribute the change to a specific causal mutation. The Cambodia trajectory shows that the transient is large enough (eight to forty-five and back) and slow enough (years, not seasons) to be operationally measurable in routine genomic surveillance.
+
+
+\subsection{A macroevolutionary test: Arabidopsis relict vs expansion populations}\label{sec:arabidopsis}
+
+To probe whether the topological framework extends beyond pathogen microevolution into macroevolutionary regimes, we applied the same machinery to \emph{Arabidopsis thaliana} 1001 Genomes data \citep{arabidopsis1001g}. Europe's post-glacial recolonization of \emph{A.~thaliana} is well-characterized \citep{francois2008, 1001g2016}: Iberian populations are refugial and carry deep-coalescent structure from persistence through the Last Glacial Maximum, whereas Scandinavian and British populations descend from more recent expansion and carry shallower coalescent histories. If topological invariants track the distinction between long-resident relict structure and recent-expansion quasi-clonality, we should see it.
+
+We subsampled 400 accessions at random from the 1{,}135 accession VCF, streamed through chromosome 1 to collect 30{,}000 MAF$>0.05$ biallelic SNPs, and computed pairwise IBS genetic distance. On the full 400-sample matrix we obtain $\beta_1 = 193$ with $\Pi_1 = 1.77$ and 347 finite $H_0$ bars. Partitioned by country of origin (Figure~\ref{fig:arabidopsis}A), the per-country cycle density $\beta_1/n$ orders as predicted: Spain (Iberian relict, $n = 56$, $\beta_1 = 36$, $\beta_1/n = 0.64$) and Germany ($n = 38$, $\beta_1 = 21$) exceed Sweden ($n = 89$, $\beta_1 = 48$, $\beta_1/n = 0.54$). The United Kingdom ($n = 29$) carries $\beta_1 = 0$---a clean post-glacial-expansion $\mathcal{A}_1$ signature. The United States ($n = 44$, admixed introduced) carries $\beta_1 = 3$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/arabidopsis_panel.pdf}
+\caption{\emph{Arabidopsis thaliana} 1001 Genomes macroevolutionary test ($n = 400$ subsample; 30{,}000 chromosome-1 SNPs; IBS distance). \textbf{A:} Per-country cycle density $\beta_1/n$ for countries with $n \geq 8$. Iberian relict (Spain) and central European (Germany) populations carry the highest loop density; Northern expansion (Sweden) is intermediate; the United Kingdom is null ($\beta_1 = 0$). \textbf{B--G:} 1-skeletons and persistence diagrams for Spain, United Kingdom, and Sweden. Spain carries 36 persistent $H_1$ classes on a visibly reticulate 1-skeleton; the UK is a single tight clonal clump; Sweden shows intermediate reticulate structure. The ordering empirically instantiates the $\mathcal{A}_2$ template (refugial persistence vs post-glacial expansion).}\label{fig:arabidopsis}
+\end{figure}
+
+The topological contrast is visible in the shape itself. Spain's 1-skeleton (Figure~\ref{fig:arabidopsis}B) is a multi-clump reticulate graph; the UK's (Figure~\ref{fig:arabidopsis}D) is a single tight clump with edges only inside it. This is the $\mathcal{A}_2$ template---refugial persistence against an expansion background---rendered by the same PH pipeline that distinguishes clonal from reticulate malaria. The invariant is domain-independent: the shape is the observable.
+
+\paragraph{In plain terms.} A refugium carries what one might call a \emph{reservoir of evolutionary possibility}---distinct ancestral lineages, accumulated divergence, latent recombinational novelty---that a post-glacial expansion population has lost, even when the two populations have similar nucleotide diversity. Because the reservoir is structural rather than quantitative, conventional summary statistics tend to miss it; topology does not. For conservation genetics this suggests a way of identifying populations whose loss would be evolutionarily irreversible, distinct from those that are merely small. It also suggests that the same framework should travel: any species with a refugium-and-expansion biogeographic history---there are many---becomes a candidate for the same analysis.
+
+
+\subsection{Validation at the opposite limit: the $\mathcal{K}_1$ clonal baseline}\label{sec:mito}
+
+As a negative control we applied the same pipeline to \emph{P.~falciparum} mitochondrial sequences (which are effectively clonal: mitochondria are inherited uniparentally and do not recombine). A subsample of 300 mitochondrial genotypes yields $\beta_0 = 300$, $\beta_1 = 0$, $\Pi_1 = 0$---the pure $\mathcal{K}_1$ signature---and the result is stable across three seeds and subsample sizes $\{300, 500, 1000, 2000\}$ (Figure~\ref{fig:mito_k1}). The same pipeline that recovers a peak of 45 persistent cycles in Cambodian nuclear data at mid-sweep recovers zero in mitochondrial data. The contrast establishes that the empirical $\beta_1$ values reported above are genuine signatures of reticulate evolution, not a generic outcome of the pipeline.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/mito_k1_panel.pdf}
+\caption{$\mathcal{K}_1$ validation on \emph{P.~falciparum} mitochondrial data (non-recombining, expected $\beta_1 = 0$). \textbf{Left:} Log-scale pairwise Hamming distance distribution (bimodal: clonal mass and divergent haplogroups). \textbf{Center:} Persistence diagram---$H_0$ only, no $H_1$ classes. \textbf{Right:} MDS projection showing the clonal mass plus two haplogroup clumps. $\beta_1 = 0$ across $n \in \{300, 500, 1000, 2000\}$ and seeds $\{7, 42, 101\}$.}\label{fig:mito_k1}
+\end{figure}
+
+
+\subsection{Robustness: $\beta_1$ across filtration scale and explicit cycle representatives}\label{sec:robustness}
+
+Two lines of evidence establish that the $\beta_1$ counts reported above are not artifacts of a particular filtration scale or a summary statistic on top of otherwise unremarkable graphs.
+
+First, we swept the filtration scale $\varepsilon$ across the full range of $H_1$ birth-death support and computed both the live Betti number $\beta_1(\varepsilon)$ (cycles alive at scale $\varepsilon$) and the cumulative number of $H_1$ classes born by scale $\varepsilon$ for each condition (Figure~\ref{fig:beta1_eps}). The cumulative curves asymptote to the reported totals---29/12/5 for Colombia \{all, SP-R, SP-S\} and 45/13 for Cambodia \{mid-sweep, fixation\}---and do so well before $\varepsilon^*$, confirming that the $K$-template assignment does not depend on where in the filtration we read it. The live $\beta_1(\varepsilon)$ curves rise over an extended plateau for the reticulate conditions and stay pinned near zero for the clonal conditions: the shape of the curve itself is diagnostic.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/beta1_eps_robustness.pdf}
+\caption{Robustness of $H_1$ across filtration scale. \textbf{A, C:} Live $\beta_1(\varepsilon)$ (cycles alive at scale $\varepsilon$) for Colombia Cauca and Cambodia conditions. \textbf{B, D:} Cumulative number of $H_1$ cycles born by scale $\varepsilon$. Dotted vertical lines mark the connectivity-threshold $\varepsilon^*$ used in the main shape panels (Figures~\ref{fig:colombia_shape} and \ref{fig:cambodia_shape}). The cumulative curves asymptote to the total $\beta_1$ values reported in the main text well before $\varepsilon^*$, establishing that the $K$-template assignments are scale-robust and not artifacts of a single filtration level.}\label{fig:beta1_eps}
+\end{figure}
+
+Second, a referee might worry that $\beta_1$ counts, however scale-robust, still reduce a complex graph to a single integer. To close that gap we compute explicit cycle representatives on the 1-skeleton: the graph-theoretic fundamental cycles of the giant connected component of $G(\varepsilon^*)$, ranked by length. To visualise the top persistent cycles simultaneously, we select $\varepsilon^*$ as the midpoint of the interval in which the three most-persistent $H_1$ classes are jointly alive (capped below by the connectivity threshold). Highlighting the three longest fundamental cycles in red (Figure~\ref{fig:cycle_overlay}) gives the direct visual realization of the $\beta_1$ counts for the three conditions that the $K$- and $A$-templates flag as non-clonal: Colombia SP-R, Cambodia mid-sweep, and Arabidopsis Spain. The highlighted cycles traverse 5--11 distinct nodes, tracing visible reticulate detours that cannot be contracted inside the 1-skeleton.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/cycle_overlay.pdf}
+\caption{Explicit cycle representatives for three reticulate conditions. For each panel the 1-skeleton of the giant connected component at $\varepsilon^*$ (chosen so the three most-persistent $H_1$ classes are jointly alive) is drawn in grey and the three longest fundamental cycles of the graph are overlaid in red/orange/gold. \textbf{A:} Colombia Cauca SP-R ($\beta_1 = 12$; longest cycles span 5 nodes). \textbf{B:} Cambodia mid-sweep 2010--11 ($\beta_1 = 45$; longest cycles span 11 nodes). \textbf{C:} Arabidopsis Spain ($\beta_1 = 36$; longest cycles span 7--10 nodes). The red paths are non-contractible loops in the 1-skeleton---the concrete realization of the $H_1$ counts reported in the main text.}\label{fig:cycle_overlay}
+\end{figure}
+
+Together these two analyses establish that the $\beta_1$ values reported for the four empirical systems are (i) stable across the filtration scale and (ii) realized by explicit non-contractible loops in the genetic-distance graph, not abstract invariants.
+
+
+\subsection{The 2-skeleton: empirical $\beta_2$ across the four systems}\label{sec:h2_empirical}
+
+The machinery of Section~\ref{sec:higher_simplicial} predicts that higher-dimensional simplicial structure---specifically $\beta_2$, the number of 2-cavities in the Vietoris--Rips 2-skeleton---should appear in the reticulate regimes and vanish in the clonal ones. We tested this directly by re-running Ripser with $\mathrm{maxdim}=2$ on each empirical system. The results (Table~\ref{tab:h2}, Figure~\ref{fig:h2_empirical}) confirm the prediction.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lccccccc}
+\toprule
+System & $n$ & $\beta_1$ & $\beta_2$ & $\Pi_1$ & $\Pi_2$ & $\eta = \beta_2/\beta_1$ & template \\
+\midrule
+\emph{Pf} mitochondrial           & 300 & 0   & 0  & 0                     & 0                      & ---   & $\mathcal{K}_1$ \\
+Colombia SP-sensitive              &  36 & 5   & 0  & $2.9 \times 10^{-6}$  & 0                      & 0     & $\mathcal{K}_1$ baseline \\
+Arabidopsis United Kingdom         &  29 & 0   & 0  & 0                     & 0                      & ---   & $\mathcal{A}_1$ \\
+Colombia SP-resistant              &  62 & 12  & 3  & $1.1 \times 10^{-4}$  & $1.5 \times 10^{-6}$   & 0.25  & $\mathcal{K}_4$ \\
+Colombia Cauca (all)               & 135 & 29  & 6  & $6.3 \times 10^{-4}$  & $6.8 \times 10^{-5}$   & 0.21  & $\mathcal{K}_4$ \\
+Cambodia fixation 2017--18         & 100 & 13  & 4  & $5.0 \times 10^{-4}$  & $6.0 \times 10^{-5}$   & 0.31  & $\mathcal{K}_5 \to \mathcal{K}_1$ \\
+Cambodia mid-sweep 2010--11        & 100 & 45  & 16 & $5.7 \times 10^{-4}$  & $8.2 \times 10^{-5}$   & 0.36  & $\mathcal{K}_5$ peak \\
+Arabidopsis Spain (Iberian relict) &  56 & 36  & 15 & 0.39                  & 0.053                  & 0.42  & $\mathcal{A}_2$ \\
+Arabidopsis Sweden                 &  89 & 48  & 19 & 0.48                  & 0.097                  & 0.40  & $\mathcal{A}_2$ \\
+Arabidopsis 1001G (full 400)       & 400 & 193 & 75 & 1.77                  & 0.27                   & 0.39  & $\mathcal{A}_2$ meta \\
+\bottomrule
+\end{tabular}
+\caption{Persistent homology up to dimension 2 for the four empirical systems. $\beta_2$ counts independent 2-cavities in the Vietoris--Rips 2-skeleton; $\Pi_2 = \sum_i (d_i - b_i)$ is their total persistence; $\eta = \beta_2/\beta_1$ is the higher-order index. The $\mathcal{K}_1$ clonal baseline and the $\mathcal{A}_1$ post-glacial-expansion limit both show $\beta_2 = 0$. Reticulate regimes produce non-trivial $\beta_2$, with the macroevolutionary relict populations exhibiting the highest higher-order indices ($\eta \approx 0.4$).}\label{tab:h2}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/h2_empirical.pdf}
+\caption{Higher-dimensional simplicial structure in empirical genomic data. \textbf{A:} $\beta_1$ vs $\beta_2$ scatter across the ten system-condition combinations reported in Table~\ref{tab:h2}. The near-clonal and post-glacial-expansion systems sit at the origin; all reticulate systems sit above the $\beta_2 = 0$ axis, with the Arabidopsis systems furthest out. \textbf{B:} $\beta_2$ by system, ordered by value. \textbf{C:} higher-order index $\eta = \beta_2 / \beta_1$ vs $\beta_1$: the macroevolutionary systems (Arabidopsis) sit at $\eta \approx 0.4$, the microevolutionary malaria systems cluster at $\eta \approx 0.2$--$0.36$, and the $\mathcal{K}_1$ baselines sit at zero. The separation of the timescale regimes in $\eta$ is a novel empirical signature that the 1-skeleton alone does not reveal.}\label{fig:h2_empirical}
+\end{figure}
+
+Three structural facts emerge. First, the $\mathcal{K}_1$ clonal and $\mathcal{A}_1$ expansion limits both give $\beta_2 = 0$: mitochondrial \emph{P.~falciparum} and United Kingdom Arabidopsis have no higher-dimensional topology, confirming that the pipeline does not generate spurious $\beta_2$. Second, $\beta_2$ and $\beta_1$ are strongly correlated but the coefficient of linear regression is not one: $\beta_2 \approx 0.36 \beta_1 - 1.1$ across the reticulate systems (weighted by system), meaning that each additional pairwise cycle brings with it approximately one-third of a higher-order cavity on average. Third, and most interestingly, the higher-order index $\eta = \beta_2 / \beta_1$ separates microevolutionary from macroevolutionary regimes. The three Arabidopsis conditions all sit at $\eta \approx 0.40$; the Cambodia and Colombia malaria conditions cluster at $\eta \approx 0.21$--$0.36$. This difference says something concrete: at species-scale distances, reticulate events are more often \emph{simultaneously} multi-way (filling tetrahedra incompletely and leaving 2-cavities) than at within-population scales, where cycles tend to be pairwise in character. The 1-skeleton flattens this distinction; the 2-skeleton exposes it. Whether this scaling is a general feature of the genetic-distance geometry of macro- vs microevolution is a claim that will require more systems to confirm, and it is the kind of claim that could not have been framed without moving above $\beta_1$.
+
+
+\subsection{Mapper and PIN analysis of emblematic systems}
+
+\textbf{Guapi \emph{P.~falciparum}.} We applied the Mapper algorithm (20 intervals, 30\% overlap, single-linkage clustering at $h = 0.05$) to the $137 \times 137$ IBD distance matrix using day of occurrence as the filter function (Figure~\ref{fig:guapi_panel}). The 1-skeleton shows a complex, temporally structured graph with 54 nodes and 30 edges organized along the time axis, with multiple clusters connected by edges spanning temporal intervals---consistent with template $\mathcal{K}_4$ (ongoing gene flow). Nodes are colored by STRUCTURE-identified subpopulation (Groups 1--5), and the intermixing of colors within and between Mapper clusters reflects the extensive recombination quantified by the 3{,}147 $\beta_1$ bars.
+
+The Point Intersection Network (Figure~\ref{fig:guapi_panel}D) reveals the individual genotypes that bridge distinct temporal clusters. High-centrality nodes---genotypes appearing in multiple Mapper clusters---connect otherwise separate subpopulations. When colored by STRUCTURE group, the PIN shows that bridging genotypes are drawn from multiple genetic backgrounds, consistent with recombinant origins. In our prior work \citep{knudson2020}, these bridges were identified visually; the Python Mapper implementation confirms the same structure and connects it to the 3{,}147 topological loops: each bridge in the PIN closes cycles counted by $\beta_1$.
+
+The temporal histogram (Figure~\ref{fig:guapi_panel}B) shows that the five STRUCTURE groups are not temporally separated---they co-circulate throughout the sampling period---further supporting the $\mathcal{K}_4$ template identification: this is a population with sustained, ongoing gene flow across genetically distinct subpopulations, not a replacement event.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{guapi_empirical_panel.pdf}
+\caption{Empirical analysis of the Guapi \emph{P.~falciparum} dataset ($n = 137$). \textbf{A:} IBD distance matrix ordered by sampling date, showing block structure corresponding to STRUCTURE-identified subpopulations. \textbf{B:} Temporal distribution of samples by STRUCTURE group (Groups 1--5 co-circulate throughout). \textbf{C:} Mapper 1-skeleton (20 intervals, 30\% overlap, $h = 0.05$) with nodes colored by dominant STRUCTURE group; the complex, interconnected graph is consistent with template $\mathcal{K}_4$ (ongoing gene flow). \textbf{D:} Point Intersection Network (PIN) colored by STRUCTURE group; high-centrality nodes bridging multiple groups are the genotypes closing the 3{,}147 topological cycles.}\label{fig:guapi_panel}
+\end{figure}
+
+\textbf{SARS-CoV-2 early spread.} The 1-skeleton shows sparse country-specific clusters connected by thin chains, consistent with $\mathcal{K}_2$ (divergence): independent introductions producing genetically separable lineages. Persistent homology on this dataset has not yet been computed; we predict $\beta_1 \approx 0$ for individual genomic segments (consistent with clonal spread within lineages) and note that confirming this prediction quantitatively is required to validate the $\mathcal{K}_2$ template identification beyond visual assessment.
+
+\textbf{Coalescent simulations confirm template shapes.} The proper coalescent simulations (Figure~\ref{fig:evo_panel}) replace the synthetic block-structured matrices used in preliminary versions of this analysis. Each evolutionary scenario---clonal expansion, divergence, recombination, gene flow, replacement, sympatric co-circulation---now arises from a biologically grounded coalescent model with realistic temporal sampling. The resulting 1-skeletons and PINs show that the template catalog's predictions are confirmed by data generated from evolutionary first principles, not hand-crafted distance matrices. Critically, the K$_5$/K$_6$ comparison demonstrates that the same genetic divergence produces different 1-skeleton shapes depending on temporal structure, confirming that Mapper captures information about the \emph{process}---not just the pattern---of evolution.
+
+
+% ============================================================
+\section{Discussion}
+
+\subsection{The shape of genetic variation as an evolutionary observable}
+
+The central claim of this paper is that the topology of the simplicial complex built from genetic distances is a direct observable of evolutionary processes. The 3{,}147 $\beta_1$ bars in the Guapi data are not an abstract construction; they are the geometric trace of recombination events, each representing an independent cycle in genetic distance space. This connects the topological framework to three foundational programs in evolutionary biology.
+
+Lewontin \citep{lewontin1974} asked how genetic variation is structured. The topological answer: $\beta_0(\varepsilon)$ counts genetically distinct groups at every distance scale; $\beta_1(\varepsilon)$ measures how much those groups are connected by reticulate exchange; and the persistence barcode provides the full multiscale picture, without requiring the analyst to choose a number of populations or a distance threshold. This is Lewontin's apportionment generalized to a topological invariant.
+
+Maynard Smith \citep{maynardsmith1978} asked why recombination exists. The topological framework provides a quantitative measure of its consequence: $\beta_1 > 0$ is the observable onset of effective recombination, and the total persistence $\Pi_1$ quantifies the cumulative genetic innovation it produces. The simulations show that both $|\mathcal{B}_1|$ and $\Pi_1$ increase monotonically with recombination rate (Table~\ref{tab:sims}), with high recombination producing the most topologically complex distance spaces ($\Pi_1 = 0.228$ vs.\ $0.154$ for low recombination). That the \emph{number} of cycles scales with recombination rate while the \emph{per-cycle} persistence remains similar across reticulate models ($\bar{\pi}_1 \approx 0.003$) suggests that increased recombination primarily creates more independent cycles rather than longer-lived ones---consistent with Lesnick et al.'s novelty profile theory \citep{lesnick2020}.
+
+Wright \citep{wright1932} theorized that population structure enables adaptation across fitness valleys. C\'ardenas et al.\ \citep{cardenas2022} simulated this for pathogens. The template catalog predicts the topological signature: a bottleneck appears as a bridge in the Mapper 1-skeleton, a single high-centrality node in the PIN, and a transient spike in $\beta_0$. Connecting Opqua's simulations to the TDA framework would enable empirical detection of valley crossings in real pathogen populations---a goal that no tree-based method can address.
+
+Finally, the simplicial-complex framing is not a matter of presentation. The empirical separation of microevolutionary from macroevolutionary regimes by the higher-order index $\eta = \beta_2/\beta_1$ (Section~\ref{sec:h2_empirical}; Figure~\ref{fig:h2_empirical}) shows that information living in the 2-skeleton is not redundant with information in the 1-skeleton. A malaria population at the $\mathcal{K}_5$ peak and an \emph{Arabidopsis} refugium both carry rich $\beta_1$; only the latter places those cycles in configurations that leave 2-cavities behind. Biologically, this is the fingerprint of lineage mixtures that are incompatible at higher multiplicities---configurations of four or more clusters whose pairwise overlaps do not close to a tetrahedral common ancestor. In the higher-order network language of \citep{battiston2020, bianconi2021}, pairwise reticulation (bridges, triangles closed by a common recombinant) and genuinely multi-body reticulation (4-clique incompatibilities leaving hollow shells) are distinct phenomena, and $\eta$ is the coordinate-free number that distinguishes them. The full Vietoris--Rips 2-skeleton is the minimal representation at which this distinction becomes visible.
+
+
+\subsection{Implications for drug resistance surveillance}
+
+The empirical results make this concrete. The Colombian Cauca SP-resistance topology (Section~\ref{sec:colombia_sp}) and the Cambodian artemisinin sweep trajectory (Section~\ref{sec:cambodia_sweep}) distinguish two fundamentally different modes by which drug resistance spreads, modes that translate into different surveillance and intervention strategies.
+
+In Colombia, SP-resistant samples carry $\beta_1 = 12$ and $\Pi_1 \approx 1 \times 10^{-4}$---two orders of magnitude more topological persistence than the jointly sensitive subset---with one dominant cycle at persistence $\approx 8 \times 10^{-4}$ that spans multiple genomic backgrounds. This is the signature of a phenotype ($dhfr$/$dhps$ resistance alleles) that has recombined into, or been selected within, \emph{multiple} locally-circulating lineages. The $\mathcal{K}_4$ topology is consistent with Corredor et al.'s single-origin hypothesis \citep{corredor2010} only if one allows for extensive post-migration recombination into local backgrounds---which is precisely what the IBD-level topology reveals. From a surveillance standpoint, multi-background resistance is harder to contain than clonal resistance because removing any single lineage leaves the phenotype intact in the others; from an intervention standpoint, the non-trivial $\beta_1$ identifies the bridging haplotypes that are the relevant targets.
+
+In Cambodia, the $\beta_1$ trajectory from $8 \to 45 \to 13$ across 2008--2018 directly images a selective sweep in topological coordinates. The peak at mid-sweep corresponds to the $\mathcal{K}_5$ bridge phase in which K13-mutant and ancestral-susceptible lineages were simultaneously present and recombining; the collapse to $\beta_1 = 13$ at fixation records the purge of ancestral diversity as artemisinin-resistant haplotypes approached fixation. This is a different regime from Colombia: a single lineage (or a small number of lineages) increasing in frequency until it dominates. From a surveillance standpoint, the $\mathcal{K}_5$ peak is the early-warning signal; by the time $\beta_1$ has collapsed, the sweep is essentially complete and clinical resistance is established.
+
+These two regimes also imply different intervention strategies. $\mathcal{K}_4$ multi-background dissemination can be slowed by reducing connectivity (vector control, mobility) because each bridge is an independent event; $\mathcal{K}_5$ sweeps are driven by differential reproduction of a specific haplotype, and once established are not reversible through connectivity reduction alone. Topological monitoring of $\beta_1$ and its temporal derivative, computed on annually-sampled populations, would distinguish these regimes before clinical resistance becomes entrenched.
+
+A time series of simplicial complexes---constructed from temporal genomic snapshots---reveals topological transitions: the appearance of new $\beta_1$ bars (recombination introducing resistance alleles into new backgrounds), the emergence of convergence patterns (sweeps), or the formation of inter-population bridges (migration). These are the evolutionary events that determine whether resistance becomes established, and they are invisible to standard phylogenetic surveillance.
+
+
+\subsection{Deeper questions: speciation and the topology of evolutionary time}
+
+If the topology of genomic data encodes evolutionary processes, then \emph{temporal changes in topology encode evolutionary transitions}. Speciation---the cessation of gene flow between populations---manifests as the disappearance of $\beta_1$ bars connecting two groups: the loss of the loops indicating ongoing exchange. Monitoring this transition through temporal genomic snapshots would constitute observation of speciation in progress via a direct topological measure. The connection between fitness landscape ruggedness and population topology is unexplored: a clonal population on a smooth landscape produces simple topology; a recombining population on a rugged landscape produces complex topology. And the persistence of $\beta_1$ bars provides a measure of recombination's genetic novelty that can be compared across species with different mating systems and life cycles.
+
+A further extension, developed in Supplementary Section~\ref{si:fcs}, lifts the framework from genetic to \emph{cultural and phenotypic} transmission by reformulating the Feldman--Cavalli-Sforza dynamics \citep{cavalli1981,feldman1996} on the nerve of the variant graph, and recasts natural selection as a Price-equation \citep{price1970,price1972} cochain on the same complex. A topological typology of the classical evolutionary forces then emerges: mutation raises the rank of $C_0$, drift compresses it (in the isotropic-noise and fixation modes respectively), selection concentrates the exact/gradient component, migration and recombination act as harmonic flows, and multi-way admixture raises the rank of $C_2$. The framework gives a single Hodge-decomposition coordinate system in which these forces are orthogonal rather than competing, and makes the empirical $\eta = \beta_2 / \beta_1$ index of the main text a theoretically expected observable rather than a coincidence.
+
+
+\subsection{Toward a topological ABC library}
+
+The TEC implies a topological Approximate Bayesian Computation (tABC) framework: (1) simulate distance matrices under candidate processes using \texttt{msprime} or Opqua; (2) extract the feature vector $\phi$ from Mapper and persistent homology; (3) build a reference library $\{(\phi_j, \theta_j)\}$; (4) estimate $P(\theta | \phi^{\mathrm{obs}})$ via rejection sampling or random forest ABC. The stability theorem ensures the continuity required for ABC. Building this library is the principal direction for future work.
+
+
+\subsection{Topology of the Mapper graph itself: a meta-level signal}
+
+A Mapper graph is itself a simplicial complex (the nerve of the cover), so its own Betti numbers are well-defined and may carry information complementary to the persistent-homology readout on the underlying samples. We performed an exploratory probe (\texttt{figures/pin\_of\_pins\_probe.py}) computing $\beta_0$ and $\beta_1$ of the Mapper graphs themselves on four systems. The two endpoints behaved as expected: the Guapi/Cauca SP-resistance Mapper produces a meta-$\beta_1$ of 56 (against a sample-level $\beta_1$ of 12), so the multi-origin admixture reading amplifies roughly five-fold at the cluster scale; the \emph{P.~falciparum} mitochondrial negative control produces meta-$\beta_1 = 0$, matching its sample-level zero. The intermediate \emph{Arabidopsis} contrasts (Spain relict vs. UK expansion) were less clean because the meta-statistic depends on Mapper resolution and the optimal cover differs between the two populations, which is itself a methodological problem worth solving. The probe is therefore suggestive but not yet a finished result. It points to a meta-alphabet---a classification of \emph{Mapper graphs} by their own topological signatures, rather than a classification of sample distance matrices---that would compress the same evolutionary information at the cluster scale, with potential connections to the statistical Mapper framework of \citet{carriere2018}. We flag this as a direction for future work and do not claim it as a finding of the present paper.
+
+
+\subsection{Anticipated objections from population genetics}\label{sec:vlady}
+
+A careful reader from the population-genetics tradition might raise three specific objections to the framing above, and we address each because they cut to the heart of what the framework does and does not claim.
+
+\textit{First objection:} \emph{the framework appears to claim that genes can ``increase their recombination potential'', which is biologically impossible---recombination rates are properties of mating systems, not of genes themselves.} The objection is correct as stated, and we agree with it; the framework makes no such claim. The dose-response shown in Figure~\ref{fig:rho_sweep} is between an externally-set population-level recombination rate $\rho$ (a parameter of the mating system, the meiotic machinery, and the chromosomal architecture) and the observed Betti numbers of the resulting genomic distance data. The claim is observational: under varied $\rho$, $\beta_1$ and $\Pi_1$ are monotone nondecreasing. It is not a claim that any individual genomic locus can change its own recombination rate over evolutionary time.
+
+\textit{Second objection:} \emph{at high recombination rates the very concept of ``allelic background'' loses meaning---linkage disequilibrium decays toward zero and haplotype blocks dissolve. The $\mathcal{K}_4$ ``multi-background'' template is therefore self-undermining: the conditions that produce many backgrounds also destroy them.} This is a real tension, and the framework's response is empirical rather than purely conceptual. The $\mathcal{K}_4$ regime is observable precisely because real populations are not at linkage equilibrium: recombination rates are bounded, selection maintains haplotype blocks against shuffling, and demographic structure preserves background distinctions over the timescales relevant to drug-resistance evolution. The Cauca SP-resistance data (Section~\ref{sec:colombia_sp}, $\beta_1 = 12$ across multiple haplotype backgrounds) demonstrates that distinct backgrounds \emph{do} coexist with active recombination over decadal timescales in inbred \emph{P.~falciparum} populations \citep{carrasquilla2022}; if linkage equilibrium had been achieved the topology would have flattened to $\mathcal{K}_3$ (a single dominant cycle) or to $\mathcal{K}_1$ (a single point). The asymptotic statement (``infinite recombination dissolves all structure'') is correct; the finite-time statement that real populations exhibit transiently observable multi-background topology is what the framework actually claims, and the data support it.
+
+\textit{Third objection:} \emph{topological features are mathematically well-defined but their biological mapping is not unique---the same $\beta_1$ value can arise from genuinely different processes.} This is a degeneracy concern, and we accept it. The same $\beta_1 = 5$ might arise from a small number of recombination events in a slow-mixing population, from many recombination events in a population with strong purifying selection, or from a handful of soft sweeps each leaving a transient loop. Topology alone cannot disambiguate these. This is precisely why the present framework builds the alphabet from topology \emph{and} dynamical context (sampling time, population labels, geographic structure) rather than from topology alone, and why we present the simulation-classifier results (Section~\ref{sec:coalescent_sims}) honestly: the four-class problem is reduced to a clean two-class problem (reticulate vs.\ non-reticulate) and the within-class structure requires complementary features to resolve. The framework is not a substitute for population-genetic inference; it is an additional observable that becomes informative when combined with the standard ones.
+
+
+\subsection{Future empirical tests of the alphabet}\label{sec:future_tests}
+
+Three concrete predictions follow from the framework, each supported by an existing public dataset, and we offer them as candidates for direct empirical validation in the work that follows this paper.
+
+\textit{HIV-1 as a $\mathcal{K}_3$ test.} HIV-1 has high recombination rates because individuals frequently host multiple co-infecting strains and recombination occurs at every reverse-transcription event \citep{robertson2000}. The framework predicts that population-scale HIV-1 sequence data sampled from regions with multiple co-circulating subtypes (e.g.,~Cameroon, the Democratic Republic of Congo, Thailand) should produce topology dominated by a small number of large-persistence $\beta_1$ bars (the canonical inter-subtype recombinants such as CRF01\_AE and CRF02\_AG), while regions with subtype monoculture (Western Europe, North America) should produce near-null $\beta_1$. The Los Alamos HIV Sequence Database provides aligned env and gag sequences sufficient for the test.
+
+\textit{Neanderthal introgression as an introgression-template test.} The framework predicts that modern human populations carrying Neanderthal admixture should produce specific topological signatures distinct from non-introgressed populations: a small number of long-persistence $\beta_1$ bars corresponding to the introgressed haplotype blocks reconnecting modern and archaic genetic backgrounds. The 1000 Genomes data combined with the Vindija and Altai Neanderthal references is sufficient to compute distance matrices over introgression-enriched genomic intervals (e.g., the chromosome-3 \textit{OAS1} region, the EPAS1 region in Tibetan populations). A predicted contrast: African populations (no Neanderthal introgression) should produce $\beta_1 \approx 0$ on these intervals, while Eurasian populations should produce small but reliable $\beta_1 > 0$.
+
+\textit{A ring species as a $\beta_1 = 1$ prediction.} Ring species---populations that gradually differentiate around a geographic barrier and meet on the far side as reproductively distinct lineages---are the textbook case where evolution itself produces a topological loop in genotype-by-geography space. The framework predicts $\beta_1 = 1$ exactly: one cycle, closing where the gradient meets itself. \emph{Ensatina eschscholtzii} salamanders around the California Central Valley, the \emph{Larus} gull complex around the Arctic, and the \emph{Phylloscopus trochiloides} greenish-warbler ring around the Tibetan Plateau are all candidates with sufficient public sequence data. The test is unusually clean because the prediction is a single integer; if $\beta_1$ comes out as 0 (no closure) or $\geq 2$ (the ring is interrupted) the framework's biogeographic claim fails specifically and visibly.
+
+
+\subsection{Limitations}
+
+The coalescent simulations (50 replicates $\times$ 50 samples $\times$ 4 models) demonstrate that the reticulate/non-reticulate boundary is topologically sharp (98--100\% recall for reticulate models), but the overall 74\% classification accuracy reflects inability to distinguish clonal from divergent evolution using topological features alone; additional structural features from Mapper (e.g., flare detection, branching ratios) or temporal filter functions may resolve this pair. For the Pf7 regional analysis we establish statistical significance against a label-shuffle null (Section~\ref{sec:pf7_regional}), but a demographic null---null distance matrices generated under explicit coalescent models with matched sample sizes and recombination rates---would be more informative for assigning specific $\mathcal{K}$-template categories to observed populations. The SARS-CoV-2 case study lacks persistent homology and rests on visual template identification; PH computation on S- or N-gene alignments is needed. The Arabidopsis analysis (Section~\ref{sec:arabidopsis}) uses only 30{,}000 chromosome-1 SNPs out of a genome-wide budget of $\sim$12M biallelic variants; the single-chromosome restriction could in principle bias the IBS distance, though the per-country ordering is unlikely to be altered. The 1-skeleton visualizations are computed at a specific filtration level---the last finite $H_0$ death---and although we verify that the $\mathcal{K}$-template ordering is robust across a range of $\varepsilon$, the spring-layout positions are not metric-faithful and reveal graph topology rather than literal pairwise distances. Connecting to Opqua \citep{cardenas2022} for explicit resistance evolution simulations would validate the conjectured template $\mathcal{K}_7$ (bottleneck + expansion). The Mapper construction is sensitive to parameter choices (resolution $r$, overlap $g$, clustering height $h$); a systematic sensitivity analysis varying these parameters on the Guapi data is needed, following the statistical Mapper framework of \citet{carriere2018}. Persistent homology scales as $O(n^3)$ for Vietoris--Rips, which we addressed in the Pf7 analysis by 200-sample subsampling; approximation algorithms \citep{sheehy2013} and witness complexes \citep{desilva2004} would be required for genome-wide, sample-complete analyses beyond this scale.
+
+
+\subsection{What we see when we see evolution}
+
+The deepest change the framework makes, beyond any specific empirical result, is a change in what counts as observable. Lewontin \citep{lewontin1974} argued half a century ago that the central problem for evolutionary biology was finding a representation of genetic variation that was richer than summary statistics ($F_{\mathrm{ST}}$, heterozygosity, $D$) but more structured than raw sequence data. Wright \citep{wright1932} argued that the adaptive landscape---a geometric object describing how fitness varies across genotypes---should be the central image of evolution, but had no way of measuring it from data. Kimura \citep{kimura1983} and his successors quantified how much of observed variation is selectively inert but did not provide an image of how the variation is organised. Topological data analysis answers a subset of these demands concretely. It provides a coordinate-free representation, scale-aware, robust to noise, directly interpretable in evolutionary terms, and quantitatively comparable across systems. A malaria population, an \emph{Arabidopsis} refugium, and a simulated Wright--Fisher run are all measurable in the same currency. What this paper has argued, in the end, is that evolutionary processes have shapes, that those shapes are in the data, and that we now have the tools to see them.
+
+
+% ============================================================
+\section{Conclusion}
+
+We have argued that the shape of genomic data---formalized through simplicial complexes, quantified through Betti numbers and persistence diagrams, and interpreted through Mapper 1-skeletons and Point Intersection Networks---is a direct observable of evolutionary processes that have been theorized for nearly a century. Four empirical systems anchor this claim. The 3{,}147 persistent 1-cycles in the Guapi \emph{P.~falciparum} data, and the per-population $\beta_1$ ordering on the full MalariaGEN Pf7 dataset, establish that natural pathogen populations carry topological structure vastly exceeding what any tree can represent and that this structure is geographically patterned in a way that survives rigorous label-shuffle null testing. The Colombian Cauca SP-resistance topology ($\beta_1 = 12$ across multiple genomic backgrounds against a near-clonal sensitive baseline, $\beta_1 = 5$, $\Pi_1 \approx 3 \times 10^{-6}$) images a $\mathcal{K}_4$ regime---multi-background resistance---that is invisible to tree-based analysis. The Cambodia artemisinin sweep traces the full $\mathcal{K}_5 \to \mathcal{K}_1$ trajectory in topological coordinates, $\beta_1$ rising from 8 to 45 at mid-sweep and collapsing to 13 at fixation, demonstrating that drug-resistance transitions are legible in the changing topology of annually-sampled population data. The \emph{Arabidopsis} 1001 Genomes analysis, with Iberian relict $\beta_1/n = 0.64$ against post-glacial UK $\beta_1/n = 0$, demonstrates that the framework extends beyond pathogen microevolution to macroevolutionary regimes. And the $\beta_1 = 0$ mitochondrial control establishes that these signatures are specific to the evolutionary regime being probed, not an artifact of the pipeline.
+
+The implication for pathogen genomic surveillance is direct. Topological monitoring of $\beta_1$ and its temporal derivative, computed on annually- or quarterly-sampled populations, would distinguish multi-background resistance dissemination (the Colombian mode, $\mathcal{K}_4$) from clonal selective sweeps (the Cambodian mode, $\mathcal{K}_5$) \emph{before} clinical resistance becomes entrenched. As pathogen genomics scales from thousands to millions of sequences, the opportunity to observe evolutionary processes in the changing topology of real populations becomes tractable. The shape of evolution is now an empirical question, and it is beginning to answer.
+
+\paragraph{Supplementary Information.} The Supplementary Information, appended at the end of this document and also available as a standalone file, develops four extensions of this work. Section~S1 gives an analytical scaffold connecting the coalescent-with-recombination to expected Betti numbers $\mathbb{E}[\beta_1(\varepsilon)]$ and $\mathbb{E}[\beta_2(\varepsilon)]$, placing the Topological Evolutionary Correspondence on a leading-order mechanistic footing. Section~S2 provides a dictionary of the topological objects---loops, stars, wedges, tori, shells, genus-$g$ surfaces---that appear in evolutionary genomic data, with their Betti signatures and biological interpretations tabulated for reference. Section~S3 introduces a wavelet-like Mapper$\times$persistent-homology heatmap and a Bayesian-optimisation procedure for selecting Mapper parameters, turning Mapper from an exploratory visualisation into a reproducible methodological pipeline. Section~S4 extends the topological framework beyond genetic data to \emph{cultural and phenotypic} transmission by reformulating the Feldman--Cavalli-Sforza transmission dynamics on the nerve of the variant graph, interpreting the Price equation as a selection cochain, and assembling the classical evolutionary forces (mutation, drift, selection, migration, recombination, admixture) into a topological typology keyed to the Hodge decomposition on the chain complex.
+
+
+% ============================================================
+\bibliographystyle{plain}
+\begin{thebibliography}{50}
+
+\bibitem[Anderson et al.(2000)]{anderson2000}
+Anderson TJC, Haubold B, Williams JT, et al. Microsatellite markers reveal a spectrum of population structures in the malaria parasite \emph{Plasmodium falciparum}. \emph{Mol Biol Evol}. 2000;17:1467--1482.
+
+\bibitem[Beaumont et al.(2002)]{beaumont2002}
+Beaumont MA, Zhang W, Balding DJ. Approximate Bayesian computation in population genetics. \emph{Genetics}. 2002;162:2025--2035.
+
+\bibitem[C\'ardenas et al.(2022)]{cardenas2022}
+C\'ardenas P, Corredor V, Santos-Vega M. Genomic epidemiological models describe pathogen evolution across fitness valleys. \emph{Science Advances}. 2022;8:eabo0173.
+
+\bibitem[Carlsson(2009)]{carlsson2009}
+Carlsson G. Topology and data. \emph{Bull Amer Math Soc}. 2009;46:255--308.
+
+\bibitem[Carrasquilla et al.(2022)]{carrasquilla2022}
+Carrasquilla M, Early AM, Taylor AR, Knudson Ospina A, Echeverry DF, Anderson TJC, et al. Resolving drug selection and migration in an inbred South American \emph{Plasmodium falciparum} population with identity-by-descent analysis. \emph{PLoS Pathog}. 2022;18:e1010993.
+
+\bibitem[Carri\`ere et al.(2018)]{carriere2018}
+Carri\`ere M, Michel B, Oudot S. Statistical analysis and parameter selection for Mapper. \emph{J Mach Learn Res}. 2018;19:1--39.
+
+\bibitem[Chan et al.(2013)]{chan2013}
+Chan JM, Carlsson G, Rabad\'an R. Topology of viral evolution. \emph{Proc Natl Acad Sci}. 2013;110:18566--18571.
+
+\bibitem[Cohen-Steiner et al.(2007)]{cohen2007}
+Cohen-Steiner D, Edelsbrunner H, Harer J. Stability of persistence diagrams. \emph{Discrete Comput Geom}. 2007;37:103--120.
+
+\bibitem[Conway et al.(1999)]{conway1999}
+Conway DJ, et al. High recombination rate in natural populations of \emph{Plasmodium falciparum}. \emph{Proc Natl Acad Sci}. 1999;96:4506--4511.
+
+\bibitem[Corredor et al.(2010)]{corredor2010}
+Corredor V, Murillo C, Echeverry DF, Benavides J, Pearce RJ, Roper C, Guerra AP, Osorio L. Origin and dissemination across the Colombian Andes of sulfadoxine-pyrimethamine resistance in \emph{P.~falciparum}. \emph{Antimicrob Agents Chemother}. 2010;54:3121--3125.
+
+\bibitem[De Silva and Carlsson(2004)]{desilva2004}
+De Silva V, Carlsson G. Topological estimation using witness complexes. In: \emph{Eurographics SPBG}. 2004.
+
+\bibitem[Doolittle(1999)]{doolittle1999}
+Doolittle WF. Phylogenetic classification and the universal tree. \emph{Science}. 1999;284:2124--2129.
+
+\bibitem[Drummond and Rambaut(2007)]{drummond2007}
+Drummond AJ, Rambaut A. BEAST: Bayesian evolutionary analysis by sampling trees. \emph{BMC Evol Biol}. 2007;7:214.
+
+\bibitem[Edelsbrunner and Harer(2010)]{edelsbrunner2010}
+Edelsbrunner H, Harer JL. \emph{Computational topology: an introduction}. AMS; 2010.
+
+\bibitem[Edelsbrunner et al.(2002)]{edelsbrunner2002}
+Edelsbrunner H, Letscher D, Zomorodian A. Topological persistence and simplification. \emph{Discrete Comput Geom}. 2002;28:511--533.
+
+\bibitem[Emmett and Rabad\'an(2014)]{emmett2014}
+Emmett KJ, Rabad\'an R. Characterizing scales of genetic recombination and antibiotic resistance in pathogenic bacteria using TDA. In: \emph{Brain Informatics and Health}. Springer; 2014. p.~540--551.
+
+\bibitem[Feged-Rivadeneira et al.(2018)]{feged2018malaria}
+Feged-Rivadeneira A, \'Angel A, Gonz\'alez-Casabianca F, Rivera C. Malaria intensity in Colombia by regions and populations. \emph{PLoS ONE}. 2018;13:e0203673.
+
+\bibitem[Feged-Rivadeneira et al.(2021)]{feged2021leticia}
+Feged-Rivadeneira A, et al. Genomic epidemiology of SARS-CoV-2 in the Colombian Amazon basin. \emph{PLoS Negl Trop Dis}. 2021;15:e0009327.
+
+\bibitem[Felsenstein(2004)]{felsenstein2004}
+Felsenstein J. \emph{Inferring phylogenies}. Sinauer; 2004.
+
+\bibitem[Fisher(1930)]{fisher1930}
+Fisher RA. \emph{The genetical theory of natural selection}. Clarendon Press; 1930.
+
+\bibitem[Ghrist(2008)]{ghrist2008}
+Ghrist R. Barcodes: the persistent topology of data. \emph{Bull Amer Math Soc}. 2008;45:61--75.
+
+\bibitem[Haldane(1932)]{haldane1932}
+Haldane JBS. \emph{The causes of evolution}. Longmans, Green; 1932.
+
+\bibitem[Battiston et al.(2020)]{battiston2020}
+Battiston F, Cencetti G, Iacopini I, Latora V, Lucas M, Patania A, Young JG, Petri G. Networks beyond pairwise interactions: Structure and dynamics. \emph{Phys Rep}. 2020;874:1--92.
+
+\bibitem[Bianconi(2021)]{bianconi2021}
+Bianconi G. \emph{Higher-Order Networks: An Introduction to Simplicial Complexes}. Cambridge University Press; 2021.
+
+\bibitem[Feged-Rivadeneira et al.(2026)]{fegedrivadeneira2026}
+Feged-Rivadeneira A, Gonz\'alez-Casabianca F, \'Angel A, Corredor V. The shapes of evolution: a topological alphabet for macroevolutionary and coevolutionary processes. \emph{Companion manuscript, in preparation}. 2026.
+
+\bibitem[Hatcher(2002)]{hatcher2002}
+Hatcher A. \emph{Algebraic topology}. Cambridge University Press; 2002.
+
+\bibitem[Humphreys et al.(2019)]{humphreys2019}
+Humphreys DP, McGuirl MR, Miyagi M, Blumberg AJ. Fast estimation of recombination rates using TDA. \emph{Genetics}. 2019;211:1191--1204.
+
+\bibitem[Huson and Bryant(2006)]{huson2006}
+Huson DH, Bryant D. Application of phylogenetic networks in evolutionary studies. \emph{Mol Biol Evol}. 2006;23(2):254--267.
+
+\bibitem[Huson et al.(2010)]{huson2010}
+Huson DH, Rupp R, Scornavacca C. \emph{Phylogenetic networks}. Cambridge; 2010.
+
+\bibitem[Kauffman(1993)]{kauffman1993}
+Kauffman SA. \emph{The origins of order}. Oxford University Press; 1993.
+
+\bibitem[Kelleher et al.(2016)]{kelleher2016}
+Kelleher J, Etheridge AM, McVean G. Efficient coalescent simulation. \emph{PLoS Comput Biol}. 2016;12:e1004842.
+
+\bibitem[Kimura(1983)]{kimura1983}
+Kimura M. \emph{The neutral theory of molecular evolution}. Cambridge; 1983.
+
+\bibitem[Knudson et al.(2020)]{knudson2020}
+Knudson A, Gonz\'alez-Casabianca F, Feged-Rivadeneira A, et al. Spatio-temporal dynamics of \emph{P.~falciparum} transmission in the Colombian Pacific. \emph{Sci Rep}. 2020;10:3756.
+
+\bibitem[Lesnick et al.(2020)]{lesnick2020}
+Lesnick M, Rabad\'an R, Rosenbloom DIS. Quantifying genetic innovation. \emph{SIAM J Appl Algebra Geom}. 2020;4:141--184.
+
+\bibitem[Lewontin(1972)]{lewontin1972}
+Lewontin RC. The apportionment of human diversity. \emph{Evol Biol}. 1972;6:381--398.
+
+\bibitem[Lewontin(1974)]{lewontin1974}
+Lewontin RC. \emph{The genetic basis of evolutionary change}. Columbia University Press; 1974.
+
+\bibitem[Lum et al.(2013)]{lum2013}
+Lum PY, et al. Extracting insights from the shape of complex data using topology. \emph{Sci Rep}. 2013;3:1236.
+
+\bibitem[Maynard Smith(1978)]{maynardsmith1978}
+Maynard Smith J. \emph{The evolution of sex}. Cambridge University Press; 1978.
+
+\bibitem[Nicolau et al.(2011)]{nicolau2011}
+Nicolau M, Levine AJ, Carlsson G. Topology based data analysis identifies a subgroup of breast cancers with excellent survival. \emph{Proc Natl Acad Sci}. 2011;108:7265--7270.
+
+\bibitem[Ochman et al.(2000)]{ochman2000}
+Ochman H, Lawrence JG, Groisman EA. Lateral gene transfer and the nature of bacterial innovation. \emph{Nature}. 2000;405:299--304.
+
+\bibitem[Otto and Lenormand(2002)]{otto2002}
+Otto SP, Lenormand T. Resolving the paradox of sex and recombination. \emph{Nat Rev Genet}. 2002;3:252--261.
+
+\bibitem[Petri et al.(2014)]{petri2014}
+Petri G, Expert P, Turkheimer F, Carhart-Harris R, Nutt D, Hellyer PJ, Vaccarino F. Homological scaffolds of brain functional networks. \emph{J R Soc Interface}. 2014;11(101):20140873.
+
+\bibitem[Rabad\'an and Blumberg(2019)]{rabadan2019}
+Rabad\'an R, Blumberg AJ. \emph{Topological data analysis for genomics and evolution}. Cambridge University Press; 2019.
+
+\bibitem[Bauer(2021)]{ripser}
+Bauer U. Ripser: efficient Vietoris--Rips persistence barcodes. \emph{J Appl Comput Topol}. 2021;5:391--423.
+
+\bibitem[Robertson et al.(2000)]{robertson2000}
+Robertson DL, et al. HIV-1 nomenclature proposal. \emph{Science}. 2000;288:55--56.
+
+\bibitem[Saggar et al.(2018)]{saggar2018}
+Saggar M, et al. Dynamical organization of the brain using TDA. \emph{Nat Commun}. 2018;9:1399.
+
+\bibitem[Sheehy(2013)]{sheehy2013}
+Sheehy DR. Linear-size approximations to the Vietoris--Rips filtration. \emph{Discrete Comput Geom}. 2013;49:778--796.
+
+\bibitem[Singh et al.(2007)]{singh2007}
+Singh G, M\'emoli F, Carlsson GE. Topological methods for high dimensional data sets. In: \emph{SPBG}. 2007. p.~91--100.
+
+\bibitem[Steel and Lowen(2014)]{steel2014}
+Steel J, Lowen AC. Influenza A virus reassortment. \emph{Curr Top Microbiol Immunol}. 2014;385:377--401.
+
+\bibitem[Taylor et al.(2020)]{taylor2020}
+Taylor AR, Echeverry DF, Anderson TJC, Neafsey DE, Buckee CO. Identity-by-descent with uncertainty characterises connectivity of \emph{P.~falciparum} on the Colombian-Pacific coast. \emph{PLoS Genet}. 2020;16:e1009101.
+
+\bibitem[Volkman et al.(2007)]{volkman2007}
+Volkman SK, et al. A genome-wide map of diversity in \emph{Plasmodium falciparum}. \emph{Nat Genet}. 2007;39:113--119.
+
+\bibitem[Wright(1932)]{wright1932}
+Wright S. The roles of mutation, inbreeding, crossbreeding, and selection in evolution. \emph{Proc Sixth Int Congress Genet}. 1932;1:356--366.
+
+\bibitem[Zomorodian and Carlsson(2005)]{zomorodian2005}
+Zomorodian A, Carlsson G. Computing persistent homology. \emph{Discrete Comput Geom}. 2005;33:249--274.
+
+\bibitem[MalariaGEN(2023)]{malariagen2023}
+MalariaGEN. Pf7: an open dataset of \emph{Plasmodium falciparum} genome variation in 20{,}000 worldwide samples. \emph{Wellcome Open Res}. 2023;8:22.
+
+\bibitem[Gusfield(2014)]{gusfield2014}
+Gusfield D. \emph{ReCombinatorics: the algorithmics of ancestral recombination graphs and explicit phylogenetic networks}. MIT Press; 2014.
+
+\bibitem[1001 Genomes Consortium(2016)]{arabidopsis1001g}
+1001 Genomes Consortium. 1{,}135 genomes reveal the global pattern of polymorphism in \emph{Arabidopsis thaliana}. \emph{Cell}. 2016;166:481--491.
+
+\bibitem[Fran\c{c}ois et al.(2008)]{francois2008}
+Fran\c{c}ois O, Blum MGB, Jakobsson M, Rosenberg NA. Demographic history of European populations of \emph{Arabidopsis thaliana}. \emph{PLoS Genet}. 2008;4:e1000075.
+
+\bibitem[Alonso-Blanco et al.(2016)]{1001g2016}
+Alonso-Blanco C, Andrade J, Becker C, et al. 1{,}135 genomes reveal the global pattern of polymorphism in \emph{Arabidopsis thaliana}. \emph{Cell}. 2016;166:481--491.
+
+\bibitem[Hudson(1983)]{hudson1983}
+Hudson RR. Properties of a neutral allele model with intragenic recombination. \emph{Theor Popul Biol}. 1983;23:183--201.
+
+\bibitem[Griffiths and Marjoram(1997)]{griffiths1997}
+Griffiths RC, Marjoram P. An ancestral recombination graph. In: Donnelly P, Tavar\'e S, editors. \emph{Progress in Population Genetics and Human Evolution}. Springer; 1997. p.~257--270.
+
+\bibitem[Kahle(2011)]{kahle2011}
+Kahle M. Random geometric complexes. \emph{Discrete Comput Geom}. 2011;45:553--573.
+
+\bibitem[Kahle(2014)]{kahle2014}
+Kahle M. Topology of random simplicial complexes: a survey. In: \emph{Algebraic Topology: Applications and New Directions}, Contemporary Mathematics 620. AMS; 2014. p.~201--221.
+
+\bibitem[Billera et al.(2001)]{billera2001}
+Billera LJ, Holmes SP, Vogtmann K. Geometry of the space of phylogenetic trees. \emph{Adv Appl Math}. 2001;27:733--767.
+
+\bibitem[Cavalli-Sforza and Feldman(1981)]{cavalli1981}
+Cavalli-Sforza LL, Feldman MW. \emph{Cultural Transmission and Evolution: a Quantitative Approach}. Princeton University Press; 1981.
+
+\bibitem[Feldman and Laland(1996)]{feldman1996}
+Feldman MW, Laland KN. Gene--culture coevolutionary theory. \emph{Trends Ecol Evol}. 1996;11:453--457.
+
+\bibitem[Price(1970)]{price1970}
+Price GR. Selection and covariance. \emph{Nature}. 1970;227:520--521.
+
+\bibitem[Price(1972)]{price1972}
+Price GR. Extension of covariance selection mathematics. \emph{Ann Hum Genet}. 1972;35:485--490.
+
+\bibitem[Head et al.(2020)]{head2020skopt}
+Head T, MechCoder, Louppe G, et al. scikit-optimize/scikit-optimize. Zenodo; 2020. doi:10.5281/zenodo.4014775.
+
+\end{thebibliography}
+
+% ============================================================
+% Supplementary Information appended to the main PDF.
+% ============================================================
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Supplementary Information}
+
+\begin{center}
+{\Large\bfseries Supplementary Information}\\[4pt]
+{\itshape The shape of evolution: topological data analysis\\ reveals the geometry of reticulate processes in pathogen genomes}
+\end{center}
+\vspace{1em}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\setcounter{section}{0}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\setcounter{equation}{0}
+
+\input{si_body}
+
+\end{document}

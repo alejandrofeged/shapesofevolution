@@ -1,0 +1,383 @@
+% =====================================================================
+% si_body.tex
+% Shared body of the Supplementary Information, \input'd both by
+% the_shape_of_evolution_v6.tex (appearing at the end of the main PDF)
+% and by the_shape_of_evolution_v6_SI.tex (standalone SI document).
+%
+% This file contains no preamble, no \begin{document}, and no
+% bibliography. The enclosing file is responsible for those.
+% =====================================================================
+
+% ============================================================
+\section{Analytical scaffold for the Topological Evolutionary Correspondence}\label{si:analytical}
+
+The main text frames the Topological Evolutionary Correspondence (TEC) as a working hypothesis with asymmetric support across templates, and supports it with coalescent simulations and four empirical systems. Here we sketch an analytical path connecting the hypothesis to the standard machinery of population genetics. The goal is not to prove TEC but to derive the leading-order scaling of $\beta_1$ and $\beta_2$ from first principles, so that the empirical pattern of Betti numbers reported in the main text has a mechanistic underpinning.
+
+\subsection{Setup: the coalescent with recombination}\label{si:setup}
+
+Consider a sample of $n$ chromosomes drawn from a population of effective size $N_e$, with per-site per-generation mutation rate $\mu$ and recombination rate $r$ over a locus of length $L$. Let $\theta = 4 N_e \mu L$ (scaled mutation rate) and $\rho = 4 N_e r L$ (scaled recombination rate). Under Hudson's coalescent with recombination \citep{hudson1983,griffiths1997}, the genealogical history of the sample is an \emph{ancestral recombination graph} (ARG). Going backwards in time with $k$ lineages remaining, two competing event types occur:
+
+\begin{itemize}
+\item coalescence of a lineage pair, at rate $\binom{k}{2}$ per unit of coalescent time;
+\item recombination of a single lineage, at rate $k \rho / 2$.
+\end{itemize}
+
+The ARG has exactly one cycle per recombination event \citep{griffiths1997,gusfield2014}; let $R$ denote the total number of recombination events in the history of the sample. The classical result is
+\begin{equation}
+\mathbb{E}[R] \;=\; \frac{\rho}{2} \sum_{i=1}^{n-1} \frac{1}{i} \;=\; \frac{\rho}{2} H_{n-1} \;\sim\; \frac{\rho}{2} \ln n.
+\label{eq:expR}
+\end{equation}
+
+\subsection{Claim 1: pairwise reticulation contributes to $\beta_1$}
+
+For each recombination event $r_\alpha$ with coalescent height $t_\alpha$, the induced ARG cycle involves some subset $S_\alpha \subseteq \{1,\ldots,n\}$ of descendant lineages. Project the ARG onto the pairwise genetic-distance metric $d(i,j)$, where $d(i,j)$ is the expected number of substitutions per site separating lineages $i$ and $j$. Under the infinite-sites model,
+\begin{equation}
+\mathbb{E}[d(i,j) \mid t_{ij}] \;=\; 2 \mu \, t_{ij},
+\end{equation}
+where $t_{ij}$ is the pairwise coalescent time. The Vietoris--Rips complex $\mathrm{VR}_\varepsilon$ includes an edge between $i$ and $j$ whenever $d(i,j) \leq \varepsilon$.
+
+\begin{proposition}[{Upper bound on $\mathbb{E}[\beta_1]$}]\label{prop:upper}
+Under the coalescent with recombination and infinite-sites mutation, the expected first Betti number of $\mathrm{VR}_\varepsilon$ satisfies, for $\varepsilon$ within the coalescent distance range,
+\begin{equation}
+\mathbb{E}[\beta_1(\varepsilon)] \;\leq\; \mathbb{E}[R(\varepsilon)] \;=\; \frac{\rho}{2} \int_0^{\varepsilon/2\mu} \mathbb{E}[k(t)] \, dt \;\approx\; \frac{\rho}{2} \ln\!\left(\frac{n \varepsilon}{2\mu}\right)
+\label{eq:upper}
+\end{equation}
+to leading order, where $k(t)$ is the number of lineages alive at coalescent time $t$ and $R(\varepsilon) = |\{r_\alpha : t_\alpha \leq \varepsilon/2\mu\}|$ is the number of recombination events visible at scale $\varepsilon$.
+\end{proposition}
+
+\emph{Argument.} Each recombination event contributes at most one independent cycle to the flag complex on the metric space. The event becomes Rips-visible when the pairs in $S_\alpha$ are all within $\varepsilon$; since $d(i,j)$ is bounded above by the maximum coalescent time in the cycle, this occurs once $\varepsilon \geq 2 \mu t_\alpha^{\max}$. The number of such events at scale $\varepsilon$ is $R(\varepsilon)$, whose expectation follows by integrating the recombination rate against the conditional distribution of the number of lineages remaining.
+
+The bound \eqref{eq:upper} is asymptotically tight when the ARG cycles are not destroyed by filling: if the diameter of each $S_\alpha$ is bounded below $\varepsilon$ and the cycle has length $\geq 4$, the Rips complex does not collapse the cycle into a filled simplex. The sufficient condition is explicit in terms of the pairwise coalescent-time ratios of lineages in $S_\alpha$.
+
+\begin{remark}[{Agreement with empirical totals}]
+Equation~\eqref{eq:expR} with empirically estimated $\rho$ for \emph{P.~falciparum} Cauca ($\rho \approx 10^2$ per kb, sample $n = 62$) predicts $\mathbb{E}[R] \approx 200$, comfortably above the $\beta_1 = 12$ observed at the single scale $\varepsilon = \varepsilon^*$ reported in the main text. The gap is expected: most ARG cycles involve lineages whose pairwise distances exceed $\varepsilon^*$, so they have not yet been born in the filtration. The cumulative count $\int \beta_1 \, d\varepsilon$ would give a tighter correspondence.
+\end{remark}
+
+\subsection{Claim 2: multi-way admixture contributes to $\beta_2$}
+
+A 2-dimensional homological feature requires a configuration of at least four vertices whose pairwise distances trace the skeleton of a tetrahedron or hollow sphere but whose triple-wise distances do not all close (otherwise the 2-simplices fill in and $\beta_2 = 0$). In an island model with $K$ demes, symmetric migration rate $M = 4 N_e m$, and within-deme effective size $N_e$, a \emph{three-way admixture event} at coalescent height $t$ occurs when three lineages converge to three distinct demes with mutual coalescences at comparable heights. The rate of such events scales as
+\begin{equation}
+\mathcal{R}_3(t) \;\sim\; \binom{K}{3} M^3 \, \psi(t),
+\end{equation}
+with $\psi(t)$ a deme-specific kernel encoding the probability that all three ancestral chains are simultaneously present.
+
+\begin{proposition}[{Leading-order scaling of $\mathbb{E}[\beta_2]$}]\label{prop:beta2}
+Under the symmetric-island coalescent with migration,
+\begin{equation}
+\mathbb{E}[\beta_2(\varepsilon)] \;\sim\; c_2 \binom{K}{3} M^3 \, g(\varepsilon),
+\label{eq:beta2}
+\end{equation}
+where $c_2$ is a geometric constant determined by the likelihood that a three-way admixture configuration has non-convex geometry in the distance metric, and $g(\varepsilon)$ is a smooth, monotonically increasing kernel on the coalescent range.
+\end{proposition}
+
+\emph{Sketch.} By analogy with Proposition~\ref{prop:upper}, each three-way admixture event contributes at most one $H_2$ feature, born when the three pairwise edges appear and dying when the tetrahedral closure fills. Summing over the event-height distribution and applying the coarea formula on the resulting point-process density yields \eqref{eq:beta2}.
+
+\subsection{Claim 3: the higher-order index $\eta$ reads effective dimensionality}
+
+Dividing \eqref{eq:beta2} by \eqref{eq:upper} at matched scale gives the order-of-magnitude estimate
+\begin{equation}
+\eta \;=\; \frac{\mathbb{E}[\beta_2]}{\mathbb{E}[\beta_1]} \;\sim\; \frac{c_2 \binom{K}{3} M^3 \, g(\varepsilon)}{(\rho/2)\ln(n\varepsilon/2\mu)}.
+\label{eq:eta}
+\end{equation}
+The key qualitative feature: $\eta$ is controlled by $M^3 K^2 / \rho$, i.e.\ by the \emph{dimensionality} of the admixture graph relative to the intensity of single-axis recombination. Microevolutionary settings with one or two dominant reticulation axes (K$_3$ recombination, K$_5$ sweep) have small $\eta$; macroevolutionary settings with several independent admixture channels (A$_2$ radiation, A$_3$ hybridization, A$_7$ ILS) have $\eta$ of order $M^2 K^2 / 1$ times a constant. This is consistent with the empirical separation reported in the main text: microevolutionary malaria $\eta \in [0.21, 0.36]$; macroevolutionary \emph{Arabidopsis} $\eta \approx 0.40$.
+
+\subsection{What the scaffold leaves open}
+
+Three gaps separate this scaffold from a formal proof of TEC.
+
+First, Proposition~\ref{prop:upper} is an upper bound; a matching \emph{lower} bound on $\mathbb{E}[\beta_1(\varepsilon)]$ requires showing that an explicit fraction of ARG cycles resist simplicial filling. This is a random-geometric-complexes question in the style of \citet{kahle2011,kahle2014}.
+
+Second, the TEC claims that the Betti-coordinate signature of each K/A template is distinguishable from the others. The analytical scaffold gives only leading-order scalings; local identifiability of the map $(\rho, M, K, N_e) \mapsto (\beta_1, \beta_2, \eta)$ on each template's parameter region requires a separate argument, and some degenerate cases (e.g., fixation after a sweep) collapse onto the clonal limit as expected.
+
+Third, the statistical estimator $\widehat{\beta_k}$ from a finite sample has a bias and variance that depend on $n$, $L$, and the mutation/recombination rates in ways we have not characterized rigorously. The subsampling bootstrap used in the main text provides an empirical handle; a concentration-of-measure argument would be needed to control the estimator in closed form.
+
+The main text treats TEC as a working hypothesis supported by simulation and four empirical systems. The scaffold above fixes its mathematical status as a \emph{leading-order prediction} under the coalescent with recombination plus migration; a sharper formal statement remains open.
+
+% ============================================================
+\section{A dictionary of topological objects and their evolutionary interpretations}\label{si:dictionary}
+
+The Vietoris--Rips complex of a finite metric space can, in principle, exhibit any simplicial-complex topology. In practice the shapes that arise from real genomic data are a small subset of the possibilities. This section collects the most common ones, listed in order of increasing topological complexity, and describes the evolutionary configuration that produces each.
+
+\subsection{Zero-dimensional: points and point clouds}
+
+\emph{Isolated point.} A single genotype. Trivial.
+
+\emph{Finite set of isolated points.} $\beta_0 = n$, all other $\beta_k = 0$. This is the resolution at which every sampled genotype is distinguishable from every other---each its own component. As $\varepsilon$ increases, points begin to merge and $\beta_0$ decreases.
+
+\subsection{One-dimensional: paths, stars, trees, wedges, and cycles}
+
+\emph{Path $P_n$.} $\beta_0 = 1$, $\beta_1 = 0$. Linear chain of genotypes, each near-identical to the next. The signature of $\mathcal{K}_1$ clonal descent in the main text.
+
+\emph{Star graph} (one central vertex connected to $k$ outer vertices). $\beta_0 = 1$, $\beta_1 = 0$. One hub genotype sitting at the centre of many sister genotypes, each near-identical to the hub but divergent from each other. This is the topological signature of a star-like coalescent (post-bottleneck, post-sweep, post-glacial re-expansion). It is \emph{not} a cross in the sense of an $\times$ with a filled interior; it is a tree. The Arabidopsis UK panel in the main text is a near-star.
+
+\emph{Tree} (connected acyclic graph). $\beta_0 = 1$, $\beta_1 = 0$. Any non-reticulate lineage history. A phylogenetic tree is a tree in this sense. Extensive topology literature exists on tree spaces \citep{billera2001}.
+
+\emph{Triangle (3-cycle, unfilled).} $\beta_0 = 1$, $\beta_1 = 1$. Three genotypes pairwise near-identical but not tree-reducible---the minimal reticulation signature. This is the atomic K$_3$ recombination object.
+
+\emph{Triangle (2-simplex, filled).} $\beta_0 = 1$, $\beta_1 = 0$. Three genotypes so mutually similar at scale $\varepsilon$ that they cluster into a single coherent 2-simplex. A signature of a three-way clonal clump.
+
+\emph{Square (4-cycle, unfilled).} $\beta_0 = 1$, $\beta_1 = 1$. Four genotypes arranged pairwise in a ring, typical of two pairs of recombinant partners (or two admixed lineages whose recombinants connect head-to-tail).
+
+\emph{$n$-gon (unfilled $n$-cycle).} $\beta_0 = 1$, $\beta_1 = 1$. A single long reticulation chain. The Cambodia mid-sweep panels in the main text contain 11-node cycles of this kind.
+
+\emph{Wedge of $k$ circles} $\bigvee_{i=1}^{k} S^1$. $\beta_0 = 1$, $\beta_1 = k$, $\beta_2 = 0$. A bouquet of loops sharing a common anchor. Biologically: a population with $k$ independent pairwise-reticulation events, each connecting the ``hub'' region of the complex back to itself. The Colombia Cauca SP-R object in the main text is a wedge of roughly a dozen such circles.
+
+\subsection{Two-dimensional: surfaces, shells, tori}
+
+\emph{Disc} $D^2$. Contractible: $\beta_0 = 1$, all other $\beta_k = 0$. A filled triangle or any simplicial complex homotopy-equivalent to a point.
+
+\emph{Hollow 2-sphere} $S^2$. $\beta_0 = 1$, $\beta_1 = 0$, $\beta_2 = 1$. Pure multi-way incompatibility without any pairwise loop: a closed shell whose interior is empty. In principle this would be the signature of a configuration of $\geq 4$ lineages that pairwise align (filling all 1-simplices) and triple-wise align in a way that still fails to close into a tetrahedron. It is rare in empirical data because realistic multi-way admixture usually leaves pairwise loops alongside the cavity.
+
+\emph{Wedge of 2-spheres} $\bigvee_{i=1}^{k} S^2$. $\beta_2 = k$. Several independent multi-way incompatibilities sharing a common vertex. Observed in the main text in \emph{Arabidopsis} Spain (n=56, $\beta_2 = 15$) and full 1001G (n=400, $\beta_2 = 75$).
+
+\emph{Torus} $T^2 = S^1 \times S^1$. $\beta_0 = 1$, $\beta_1 = 2$, $\beta_2 = 1$. The torus is the product of two circles; equivalently, a donut. Its topology encodes \emph{two independent reticulation axes} running orthogonally. Biologically, a torus-like signature arises in a population where recombination (K$_3$) and gene flow between demes (K$_4$) both operate, and the two axes are uncorrelated. A $\beta_2/\beta_1$ ratio near $1/2$ on a single connected component is the diagnostic.
+
+\emph{Genus-$g$ orientable surface} $\Sigma_g$. $\beta_0 = 1$, $\beta_1 = 2g$, $\beta_2 = 1$. Generalization of the torus to $g$ independent reticulation axes, still enclosing a single cavity. Macroevolutionary populations with multiple admixture channels approach this regime; the Arabidopsis 1001G full sample ($\beta_1 = 189$, $\beta_2 = 75$) is consistent with a mixture of high-genus surfaces and $S^2$-wedges.
+
+\emph{Cylinder / annulus.} $\beta_0 = 1$, $\beta_1 = 1$, $\beta_2 = 0$. One reticulation axis plus one ``height'' direction. A sweep in progress has this geometry: the height axis is time and the loop is the contemporary recombination/co-circulation. Cambodia mid-sweep 2010--2011 has a cylindrical component.
+
+\emph{M\"obius band / Klein bottle / projective plane} $\mathbb{R}P^2$. Non-orientable surfaces. With $\mathbb{Z}/2$ coefficients these have $\beta_1 > 0$; with $\mathbb{Z}$ coefficients they do not. The evolutionary realisation would be an asymmetric hybridisation configuration in which the direction of introgression matters; we flag these as potentially present in nature but have not observed an unambiguous instance in the four empirical systems of the main text. Their main methodological interest is that their appearance signals that the \emph{choice of coefficient field} in the homology computation is not cosmetic.
+
+\subsection{Three-dimensional and higher}
+
+\emph{3-torus} $T^3$ = $S^1 \times S^1 \times S^1$. $\beta_0 = 1$, $\beta_1 = 3$, $\beta_2 = 3$, $\beta_3 = 1$. Three independent reticulation axes. The Arabidopsis full-1001G panel very likely contains one or more of these; their detection requires $\mathrm{maxdim} = 3$ in the persistent homology computation, which is currently prohibitive at $n \geq 400$.
+
+\emph{General $n$-torus} $T^n$. $\beta_k = \binom{n}{k}$. Maximally-reticulate populations in the limit of many uncorrelated admixture axes. The ``f-vector equals binomial'' signature can in principle be detected by Euler-characteristic arguments without computing full higher-dimensional homology.
+
+\subsection{Terminological translation table}
+
+Table~\ref{tab:dictionary} gives a translation between colloquial descriptors that often appear in informal discussion of topological data and the precise topological names plus their Betti numbers.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Informal name $\leftrightarrow$ topological object $\leftrightarrow$ Betti signature $\leftrightarrow$ evolutionary reading.}
+\label{tab:dictionary}
+\begin{tabular}{p{2.6cm} p{3.2cm} p{3.0cm} p{5.0cm}}
+\toprule
+\textbf{Colloquial} & \textbf{Topological name} & \textbf{$(\beta_0,\beta_1,\beta_2)$} & \textbf{Evolutionary reading} \\
+\midrule
+Dots & Isolated points & $(n,0,0)$ & No shared ancestry at this $\varepsilon$ \\
+Chain & Path graph $P_n$ & $(1,0,0)$ & Clonal/linear descent ($\mathcal{K}_1$) \\
+Cross, star, $\times$ & Star graph $K_{1,k}$ & $(1,0,0)$ & Hub genotype with sisters (post-sweep, post-bottleneck, $\mathcal{K}_7$) \\
+Branch & Tree & $(1,0,0)$ & Non-reticulate history \\
+Triad (open) & 3-cycle / triangle & $(1,1,0)$ & Minimal pairwise reticulation ($\mathcal{K}_3$) \\
+Triad (solid) & 2-simplex & $(1,0,0)$ & Three-way clonal clump \\
+Square (open) & 4-cycle & $(1,1,0)$ & Two paired recombinants ($\mathcal{K}_3$/$\mathcal{K}_4$) \\
+Ring, loop & $n$-cycle & $(1,1,0)$ & Long reticulation chain \\
+Bouquet, pompom & Wedge $\bigvee_k S^1$ & $(1,k,0)$ & $k$ independent pairwise reticulations ($\mathcal{K}_4$) \\
+Shell, balloon & 2-sphere $S^2$ & $(1,0,1)$ & Pure multi-way incompatibility \\
+Donut, tire & Torus $T^2$ & $(1,2,1)$ & Two independent reticulation axes \\
+Pretzel & Genus-$g$ surface $\Sigma_g$ & $(1,2g,1)$ & $g$ independent reticulation axes ($\mathcal{A}_2$, $\mathcal{A}_3$) \\
+Tube, cylinder & Annulus $S^1 \times [0,1]$ & $(1,1,0)$ & One reticulation axis plus a time axis (sweep in progress, $\mathcal{K}_5$) \\
+Many-balloon & Wedge $\bigvee_k S^2$ & $(1,0,k)$ & $k$ independent multi-way incompatibilities \\
+3-torus & $T^3$ & $(1,3,3)$ & Three independent reticulation axes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{How the dictionary is used in practice}
+
+Given an empirical Betti triple $(\beta_0, \beta_1, \beta_2)$ and the higher-order index $\eta = \beta_2/\beta_1$, the dictionary constrains the candidate topologies but does not uniquely identify the space. For example $(1, 2, 1)$ is consistent with a torus $T^2$, with $S^1 \vee S^1 \vee S^2$, and with various other spaces. Distinguishing among these requires either (i) the persistence barcode, which tells us at what scales the features are born and die, and in what combinations; (ii) explicit cycle representatives, as in the cycle-overlay figure of the main text (Section on robustness, Figure showing Colombia SP-R, Cambodia mid-sweep, and Arabidopsis Spain top-3 longest fundamental cycles); or (iii) additional invariants such as the fundamental group or cohomology ring, which TDA can compute but which we have not used in this work. The torus-versus-wedge-versus-genus question is the natural next methodological step for evolutionary TDA and we flag it as an open research direction.
+
+% ============================================================
+\section{Wavelet-like heatmaps and Bayesian optimisation of Mapper parameters}\label{si:mapper_bo}
+
+The Mapper algorithm produces an abstract simplicial complex from a point cloud, a continuous filter function, and a cover of the filter's image. It is widely used in applied TDA because its output is a graph---and therefore directly interpretable---whereas the persistence diagram of a Vietoris--Rips filtration is a scatterplot without geography. However, Mapper's output depends on three discretionary parameters: the number of intervals in the cover (resolution), the fraction of overlap between adjacent intervals, and the clustering scale (here, the DBSCAN $\varepsilon$ expressed as a percentile of the pairwise-distance distribution). In evolutionary genomics, where we read $\beta_1$ as a signature of reticulation, these parameters determine whether reticulation is detected at all.
+
+This section develops two methods that together make Mapper more reliable on genomic data. Section~\ref{si:heatmap} introduces a \emph{Mapper$\times$persistent-homology wavelet heatmap}: rather than picking a single Mapper scale, we compute persistent homology inside every filter preimage and display accumulated $H_1$ persistence as a two-dimensional (filter position, Rips scale) energy map. Section~\ref{si:bo} describes a Bayesian-optimisation scheme over the three Mapper parameters, using a fitness that combines recovery of the full-data persistent-homology $\beta_1$ with robustness under small parameter perturbations. Section~\ref{si:mapper_bo_validation} validates both on three empirical systems from the main text.
+
+\subsection{The Mapper$\times$persistent-homology wavelet heatmap}\label{si:heatmap}
+
+Let $(X,d)$ be a finite metric space with $n$ points, $f\colon X \to \mathbb{R}$ a filter, $\{B_k\}_{k=1}^{K}$ a partition of $f(X)$ into $K$ bins, and $\mathcal{E} = \{\varepsilon_j\}_{j=1}^{M}$ a grid of Rips scales. Define the filtered preimages $P_k = f^{-1}(B_k) \subseteq X$ and, for each, the Vietoris--Rips persistence diagram $\mathrm{Dgm}_1(P_k, d|_{P_k})$. The heatmap entry is
+\begin{equation}
+H_{jk} \;=\; \Pi_1^{(k)}(\varepsilon_j) \;=\; \sum_{(b,\delta) \in \mathrm{Dgm}_1(P_k)} \max\bigl(0,\; \min(\delta, \varepsilon_j) - b\bigr),
+\label{si:eq:accum}
+\end{equation}
+the accumulated one-dimensional persistence up to scale $\varepsilon_j$, restricted to the $k$-th filter slice. Bars born and dying inside the window $[0, \varepsilon_j]$ contribute their full length; bars still alive at $\varepsilon_j$ contribute $\varepsilon_j - b$.
+
+Three features make $\Pi_1$ the right summary to plot. (i)~Unlike the instantaneous Betti count $\beta_1(\varepsilon)$, $\Pi_1$ does not discard features the moment they die; short-lived noise accumulates little energy, whereas a long-lived loop dominates $\Pi_1$ for all $\varepsilon$ beyond its birth. (ii)~$\Pi_1$ is a $1$-Lipschitz function of bottleneck distance, so the heatmap inherits persistence-landscape stability. (iii)~It has the same additive, non-negative grammar as wavelet power, which is why we refer to the resulting (filter, scale) plot as a wavelet heatmap by analogy.
+
+Our reference implementation offers two alternative modes: alive Betti $H_{jk}^{\beta} = \beta_1^{(k)}(\varepsilon_j)$ and first persistence-landscape level $H_{jk}^{\lambda} = \lambda_1^{(k)}(\varepsilon_j)$. Empirical tests (Section~\ref{si:mapper_bo_validation}) indicate that accumulated persistence gives the cleanest separation between structured and null data; we use it as default.
+
+The default filter is \emph{eccentricity}, $f_\mathrm{ecc}(x) = \max_{y \in X} d(x,y)$, which requires no embedding and captures how far each point is from the rest of the data. This matters in ring-like metric spaces where projection filters (MDS-1) collapse loops onto a tree axis. Alternative filters (MDS-1, Gaussian kernel density) are provided for comparison.
+
+\subsection{Bayesian optimisation of Mapper parameters}\label{si:bo}
+
+Let $\theta = (R, O, \varepsilon_q) \in \Theta$ be Mapper parameters (resolution, overlap fraction, distance percentile for $\varepsilon$). Write $G(D, \theta)$ for the resulting 1-skeleton and $\beta_1^{\mathrm{Map}}(D, \theta) = |E(G)| - |V(G)| + c(G)$, where $c(G)$ is the number of connected components. Let $\beta_1^{\mathrm{PH}}(D)$ be the first Betti number of the Vietoris--Rips complex at the $\varepsilon$ maximising alive $\beta_1$ (computed once per dataset, ahead of the optimisation). The fitness is
+\begin{equation}
+\Phi(\theta) \;=\; -\bigl|\beta_1^{\mathrm{Map}}(D, \theta) - \beta_1^{\mathrm{PH}}(D)\bigr| \;-\; \lambda \, \mathrm{stab}(\theta),
+\label{si:eq:fitness}
+\end{equation}
+where $\mathrm{stab}(\theta) = \mathbb{E}_{\theta' \sim N(\theta)} |\beta_1^{\mathrm{Map}}(D, \theta') - \beta_1^{\mathrm{Map}}(D, \theta)|$ is the mean change in $\beta_1$ over a neighbourhood $N(\theta)$ consisting of $\pm 1$ step in resolution, $\pm 3$ percentage points in overlap, and $\pm 3$ percentage points in $\varepsilon_q$. We fix $\lambda = 1/2$.
+
+The first term rewards recovery of the PH ground truth, preventing the optimiser from inflating the Mapper graph into a degenerate high-$\beta_1$ corner. The second penalises brittle parameter settings where a small change in $\varepsilon_q$ halves $\beta_1$. The two terms together implement a Pareto trade-off; \eqref{si:eq:fitness} is the scalarisation.
+
+We use \texttt{scikit-optimize}'s \texttt{gp\_minimize} \citep{head2020skopt} with a Mat\'ern-5/2 Gaussian-process surrogate, Expected-Improvement acquisition, and ten random initial points followed by thirty GP-driven iterations ($n_\mathrm{calls} = 40$ per dataset). The search space is $R \in \{4,\ldots,20\}$ (integer), $O \in [20, 70]\%$, $\varepsilon_q \in [15, 60]\%$. Each fitness evaluation runs Mapper seven times (one base + six perturbations) plus one full-data PH reference computation at initialisation.
+
+\medskip
+\noindent\textbf{Algorithm S1: Bayesian-optimised Mapper with PH anchor.}
+\begin{enumerate}\itemsep0.1em
+\item \emph{Input:} distance matrix $D$; filter $f$; budget $n_\mathrm{calls}$; weight $\lambda$.
+\item Compute the full-data Vietoris--Rips diagram $\mathrm{Dgm}_1(D)$.
+\item Set $\beta_1^{\mathrm{PH}} \leftarrow$ alive $\beta_1$ at $\varepsilon^\star = \arg\max_\varepsilon \beta_1(\varepsilon)$.
+\item Initialise a GP surrogate over $\Theta$; sample ten random $\theta$; evaluate fitness~\eqref{si:eq:fitness}.
+\item For $i = 1, \ldots, n_\mathrm{calls} - 10$: propose $\theta_i$ by maximising Expected Improvement; evaluate $\Phi(\theta_i)$; update GP posterior.
+\item Return $\arg\max_\theta \Phi(\theta)$ and the full trajectory.
+\end{enumerate}
+\medskip
+
+\subsection{Empirical validation}\label{si:mapper_bo_validation}
+
+We benchmark both methods on three empirical systems from the main text, each with independently computed full-data persistent homology:
+\emph{Colombia Cauca SP-R} (\emph{Pf} sulfadoxine--pyrimethamine-resistant isolates, $n=62$, template $\mathcal{K}_4$);
+\emph{Arabidopsis Spain} (1001 Genomes, $n=56$, template $\mathcal{A}_2$); and
+\emph{Pf mitochondrial null} ($n=300$, template $\mathcal{K}_1$ null). For each system we compute (i)~$\beta_1^{\mathrm{PH}}$ as the reference, (ii)~the Mapper$\times$PH heatmap with eccentricity filter, 20 filter bins, 60 Rips scales up to the 95th percentile of pairwise distances, and (iii)~Bayesian-optimised Mapper with $n_\mathrm{calls}=40$, recovery weight $1$, stability weight $\lambda=1/2$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/mapper_heatmap_panel.pdf}
+\caption{\textbf{Mapper methodology on three empirical systems.} \textbf{(Top)} Mapper$\times$persistent-homology wavelet heatmaps: accumulated $H_1$ persistence $\Pi_1(\leq\varepsilon)$ localised in (filter position, Rips scale). Eccentricity filter, 20 filter bins, 60 Rips scales. Colour log-scaled. Preimage sizes annotated below the horizontal axis. The reticulate systems (left: $\mathcal{K}_4$ Cauca SP-R; centre: $\mathcal{A}_2$ Arabidopsis Spain) concentrate persistence in a band of filter positions; the $\mathcal{K}_1$ null (right: \emph{Pf} mitochondrial) is identically zero. \textbf{(Bottom)} Bayesian-optimisation trajectories in the (Mapper $\beta_1$, stability penalty) plane, coloured by iteration. Red star: best final parameter set. Dotted vertical line: reference $\beta_1^{\mathrm{PH}}$ from full-data persistent homology. The optimiser concentrates on near-reference $\beta_1$ values and rejects high-$\beta_1$ corner solutions.}
+\label{si:fig:heatmap_panel}
+\end{figure}
+
+Figure~\ref{si:fig:heatmap_panel} (top) shows the heatmaps. The two reticulate systems concentrate accumulated $H_1$ persistence in a clear band of filter positions and Rips scales (total energy $6.4 \times 10^{-4}$ for SPR and $1.37$ for Spain). The $\mathcal{K}_1$ null is identically zero across all filter positions and scales---a flat floor. The gradient spans more than three orders of magnitude on a log scale, giving a visual-first diagnostic for reticulation.
+
+Figure~\ref{si:fig:heatmap_panel} (bottom) shows the BO trajectories. For Colombia SP-R ($\beta_1^{\mathrm{PH}} = 12$), the optimiser converges to $\theta = (R=18, O=64.7\%, \varepsilon_q=43.2\%)$ with $\beta_1^{\mathrm{Map}} = 12$, stability penalty $0.83$, fitness $-0.42$---an exact recovery. For Arabidopsis Spain ($\beta_1^{\mathrm{PH}} = 36$), the best trajectory is $(R=20, O=70\%, \varepsilon_q=60\%)$, $\beta_1^{\mathrm{Map}} = 35$, stability $3.67$, fitness $-2.83$. For the \emph{Pf} mitochondrial null ($\beta_1^{\mathrm{PH}} = 0$), the optimiser finds $(R=8, O=35.9\%, \varepsilon_q=59.0\%)$ with $\beta_1^{\mathrm{Map}} = 0$, stability $0$, fitness $0$. On every system the BO-selected parameters give Mapper $\beta_1$ within $1.2$ of the PH ground truth, and stability penalty far below the grid-search corner values (which routinely gave $\beta_1 > 32$ with stability $> 8$).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/mapper_bo_convergence.pdf}
+\caption{Bayesian-optimisation convergence: best fitness so far versus iteration, for each empirical system. Higher is better. The $\mathcal{K}_1$ null settles at fitness $0$ immediately; the reticulate systems need a handful of GP-driven iterations to locate the recovery basin.}
+\label{si:fig:bo_convergence}
+\end{figure}
+
+\subsection{Remarks and extensions}
+
+The two methods address the two fragile axes of Mapper output. The heatmap addresses the scale axis by showing persistence across all (filter, $\varepsilon$) pairs; the Bayesian optimiser searches the parameter axis under recovery plus stability regularisation. Three caveats are appropriate. First, the fitness \eqref{si:eq:fitness} anchors optimisation to a PH reference whose $\varepsilon$ choice is itself discretionary---we use the $\varepsilon$ maximising alive $\beta_1$, but alternatives (total persistence argmax) are defensible. Second, the eccentricity filter performs well on the three systems reported but is not universal; systems with a dominant linear mode may prefer MDS-1, and systems with well-separated clusters may prefer density. We recommend running the heatmap under two or three filter choices when the geometry is unknown. Third, the stability penalty uses a fixed neighbourhood ($\pm 1, \pm 3\%, \pm 3\%$); for very small datasets the parameter scale must shrink or the perturbations become one-sample changes.
+
+Extensions: the heatmap generalises directly to higher Betti numbers, with $\Pi_2(\leq\varepsilon)$ localising two-dimensional features in (filter, scale). The Bayesian optimiser can be extended to treat filter-function choice as a categorical variable, and to multi-objective optimisation over $(\beta_1^{\mathrm{Map}}, \mathrm{stab})$ with an explicit Pareto front rather than a scalarised fitness. A reference Python implementation is distributed with this paper.
+
+% ============================================================
+\section{From Feldman--Cavalli-Sforza dynamics to simplicial complexes}\label{si:fcs}
+
+The main paper argues that reticulation---the process that gives genome populations nontrivial Betti numbers---is a genuinely higher-order phenomenon: loops are 1-skeleton features of a simplicial complex, not just a graph, and voids ($\beta_2$) can live only in a simplicial universe. A natural follow-up question is whether this is specific to biological genome populations with recombination, or whether it is forced by the mathematical structure of the transmission dynamics themselves. This section answers: it is forced. We show that Feldman and Cavalli-Sforza's formal framework for cultural transmission \citep{cavalli1981,feldman1996}, Price's covariance identity \citep{price1970,price1972}, and the classical evolutionary forces each have a canonical cochain-level representation on a simplicial complex whose Betti numbers recover the main paper's topological readings.
+
+\subsection{The FCS transmission nerve}\label{si:fcs_nerve}
+
+A population carries a cultural trait from a finite set $\mathcal{C} = \{c_1, \ldots, c_m\}$. Let $p_i(t)$ be the frequency of variant $c_i$ at generation $t$. Cavalli-Sforza and Feldman partition transmission into three modes:
+\begin{itemize}
+\item \emph{Vertical} (parent $\to$ child): for a dichotomous trait, $p'_i$ is a quadratic form in parental frequencies with coefficients $b_{jk}^i = \mathbb{P}(\mathrm{child} = i \mid \mathrm{parents} = (j,k))$. For $m > 2$ variants, $B_{ijk} = \mathbb{P}(\mathrm{child} = k \mid \mathrm{parents} = (i, j))$ is a 3-tensor with $\sum_k B_{ijk} = 1$.
+\item \emph{Horizontal} (peer $\to$ peer): on a contact graph $G = (V, E)$ with adjacency $A$, trait states evolve by graph-Laplacian diffusion $dx_a/dt = \gamma \sum_b A_{ab}(x_b - x_a)$.
+\item \emph{Oblique} (non-parent adult $\to$ child): a column-stochastic $T$ with $p'_k = \sum_j T_{kj} p_j$.
+\end{itemize}
+Horizontal and oblique transmission live naturally on graphs, but vertical transmission is \emph{three-body by construction}: the child trait depends jointly on the pair of parental traits, and rewriting mating as two dyadic edges (mother $\to$ child plus father $\to$ child) loses the interaction information in $B_{ijk}$. The natural home for vertical transmission is a 2-simplex.
+
+\begin{definition}[{FCS transmission nerve}]\label{def:fcs_nerve}
+Fix $\tau \in (0, 1)$. The FCS transmission nerve at threshold $\tau$ is the simplicial complex $\mathcal{K}_\tau$ with:
+\begin{itemize}
+\item \emph{Vertices}: $V = \mathcal{C} = \{c_1, \ldots, c_m\}$.
+\item \emph{1-simplices}: $\{i, j\} \in \mathcal{K}_\tau$ iff $\max_k B_{ijk} \geq \tau$ (vertical), or $A_{ij} > 0$ above a population-frequency weight (horizontal), or $\max(T_{ji}, T_{ij}) \geq \tau$ (oblique).
+\item \emph{2-simplices}: $\{i, j, k\} \in \mathcal{K}_\tau$ iff $B_{ijk} \geq \tau$, or a triadic group transmission event carries weight $\geq \tau$.
+\item \emph{Higher simplices}: analogously, a $k$-simplex is present iff a $k$-body interaction of weight $\geq \tau$ exists.
+\end{itemize}
+\end{definition}
+
+The family $\{\mathcal{K}_\tau\}_{\tau \in (0,1)}$ is a filtered simplicial complex. As $\tau$ decreases, simplices are added; its persistent homology is well-defined in the sense of the main paper. Its Betti numbers have direct interpretations: $\beta_0(\mathcal{K}_\tau)$ counts transmission-disconnected trait subsets; $\beta_1(\mathcal{K}_\tau)$ counts independent cyclic transmission pathways not reducible to a single-parent tree; $\beta_2(\mathcal{K}_\tau)$ counts three-way interaction voids---triadic events whose triple is not filled into a 2-simplex.
+
+\paragraph{Hodge decomposition and harmonic flows.} Let $\partial_k: C_k(\mathcal{K}_\tau) \to C_{k-1}(\mathcal{K}_\tau)$ be the simplicial boundary operator and $L_k = \partial_{k+1} \partial_{k+1}^T + \partial_k^T \partial_k$ the $k$-th Hodge Laplacian. The Hodge decomposition gives $C_k = \mathrm{im}\,\partial_{k+1} \oplus \ker L_k \oplus \mathrm{im}\,\partial_k^T$, with $\dim \ker L_k = \beta_k(\mathcal{K}_\tau)$. For $k = 1$, the harmonic component consists of 1-cochains that are neither gradient (derivable from a vertex potential) nor curl (expressible as the boundary of a 2-chain); these are persistent cultural cycles that cannot be reduced to a source/sink architecture. Under pure-horizontal-transmission flow $d\omega/dt = -L_1 \omega$, the long-time attractor is exactly the harmonic subspace---so reticulate cultural transmission is mathematically equivalent to $\beta_1(\mathcal{K}_\tau) > 0$.
+
+\paragraph{Worked example.} Take $\mathcal{C} = \{A, B, C\}$ with a symmetric mating rule giving $B_{AAA} = B_{BBB} = B_{CCC} = 0.9$ and $B_{ijk} = 1/3$ for each of the three off-diagonal triples. At $\tau = 0.3$, every pair $\{i, j\}$ satisfies $\max_k B_{ijk} = 1/3 \geq \tau$ and the triple $\{A, B, C\}$ is a 2-simplex: $\mathcal{K}_{0.3}$ is the filled triangle with $(\beta_0, \beta_1, \beta_2) = (1, 0, 0)$. Raising $\tau$ to $0.35$ removes the 2-simplex but keeps the three edges, giving the hollow triangle with $(\beta_0, \beta_1, \beta_2) = (1, 1, 0)$. The birth of the $\beta_1 = 1$ feature at $\tau \in (0.33, 0.35)$ is the persistent-homology signature of a \emph{purely triadic} transmission event: every pair passes on traits dyadically, but the triple does so only at a lower intensity. The 1-skeleton alone cannot tell the two regimes apart; the simplicial filtration does.
+
+\subsection{The Price equation as a cochain identity}\label{si:price}
+
+The FCS framework encodes transmission but not selection. The Price equation \citep{price1970,price1972}
+\begin{equation}
+\Delta \bar{z} \;=\; \frac{\mathrm{Cov}(w_i, z_i)}{\bar{w}} + \frac{\mathbb{E}(w_i \Delta z_i)}{\bar{w}}
+\label{si:eq:price}
+\end{equation}
+is the missing piece and, when read on the FCS transmission nerve, is a cochain-level identity.
+
+Identify the frequencies $p$, fitness $w$, and trait values $z$ with 0-cochains on $\mathcal{K}_\tau$, i.e.\ elements of $C_0(\mathcal{K}_\tau; \mathbb{R})$ indexed by the $m$ variants. Equip $C_0$ with the frequency-weighted inner product $\langle f, g \rangle_p = \sum_i p_i f_i g_i$, so that $\bar{w} = \langle w, 1 \rangle_p$ and $\mathrm{Cov}(w, z) = \langle w, z \rangle_p - \langle w, 1 \rangle_p \langle z, 1 \rangle_p$. Define the selection operator $S: C_0 \to C_0$ by $(Sz)_i = (w_i / \bar{w}) z_i$; $S$ is on-diagonal---it acts purely on vertices. The transmission bias comes from the 2-simplices: a type-$i$ parent contributes to offspring $k$ through $B_{ijk}$, giving
+\begin{equation}
+(Tz)_i \;=\; \sum_{j,k} \sigma_{ij}\, B_{ijk}\, z_k \;-\; z_i,
+\label{si:eq:T}
+\end{equation}
+where $\sigma_{ij}$ is the mating kernel ($= p_j$ for random mating). Equation~\eqref{si:eq:T} is a contraction of the 3-tensor $B$---which lives on the 2-simplices of $\mathcal{K}_\tau$---against a pair of 0-cochains. In cochain language, $T$ is the pullback of the 2-dimensional transmission structure to $C_0$. The Price equation becomes
+\begin{equation}
+\Delta \bar{z} \;=\; \langle Sz - z, 1 \rangle_p \;+\; \langle Tz, 1 \rangle_p / \bar{w}.
+\label{si:eq:price_cochain}
+\end{equation}
+Selection lives on vertices; transmission lives on 2-simplices; evolutionary change is their sum. Collapsing $B$ to its marginals (two dyadic parent$\to$child edges) loses the covariance between parental types that drives evolution at admixture boundaries; the simplicial picture retains it.
+
+\paragraph{Hodge decomposition of the evolutionary flow.} Take the coboundary of the evolutionary cochain $dz/dt = (S - I) z + (T - I) z$ and project onto the Hodge components of $C_1(\mathcal{K}_\tau; \mathbb{R})$. Three components result:
+\begin{itemize}
+\item \emph{Gradient} ($\mathrm{im}\,\partial_1^T$): flows derivable from a fitness potential $\varphi$. These are the adaptationist flows of the Modern Synthesis, each trait moving monotonically toward a population-wide fitness optimum.
+\item \emph{Curl} ($\mathrm{im}\,\partial_2$): flows around \emph{filled} mating triads---transmission events whose triadic intensity places the 2-simplex in $\mathcal{K}_\tau$. These are reducible admixtures, locally integrated out by the filling.
+\item \emph{Harmonic} ($\ker L_1$): flows that are neither gradient (no fitness potential explains them) nor curl (no filled 2-simplex integrates them out). Dimension $= \beta_1(\mathcal{K}_\tau)$.
+\end{itemize}
+The harmonic subspace is invariant under the linearised Price--FCS flow: selection dissipates only the gradient component, transmission-on-filled-simplices dissipates only the curl. The harmonic residue---persistent evolutionary reticulation---is $\beta_1$-dimensional regardless of the fitness landscape. This is the cochain-level statement of the main paper's claim that $\beta_1$ is the natural topological observable for reticulate evolution. (Extension to the full nonlinear flow is conjectural; see Section~\ref{si:caveats} below.)
+
+\paragraph{Numerical verification.} Table~\ref{si:tab:price_check} reports a self-contained numerical check of (\ref{si:eq:price_cochain}) and of the Hodge identity $\dim \ker L_1 = \beta_1$ on a randomly generated $m=6$ FCS system. The linearised identity is satisfied to machine precision ($1.4 \times 10^{-17}$); the full discrete-generation dynamics agrees with the cochain sum up to the expected quadratic selection--transmission cross-term; and the 1-Laplacian of the FCS transmission nerve has kernel dimension equal to $\beta_1$ exactly, as required by the Hodge decomposition.
+
+\input{si_price_check_table}
+
+\paragraph{Multilevel Price.} The hierarchical Price equation $\Delta \bar{z} = \mathrm{Cov}_\mathrm{between}(W_g, Z_g) / \bar{W} + \sum_g (p_g / \bar{W}) \mathrm{Cov}_\mathrm{within\,g}(w_i, z_i) + \mathbb{E}[\Delta z]$ decomposes change into between-group, within-group, and transmission components. On a coarsening map $\pi: \mathcal{K}_\tau \to \mathcal{K}_\tau^\mathrm{group}$ induced by a group structure, the decomposition matches the long exact sequence in homology of the induced chain morphism: between-group selection is the selection cochain on $\mathcal{K}_\tau^\mathrm{group}$; within-group selection is a relative-homology term on the kernel of $\pi$; transmission is the higher-simplex contribution. Running this recursively over nested groups (individuals $\to$ families $\to$ demes $\to$ species) gives a filtration of $\mathcal{K}_\tau$ whose persistent homology tracks the emergence of each new level of reticulation---the Darwin--Lewontin hierarchy of selection in cochain form.
+
+\subsection{A topology of evolutionary forces}\label{si:forces}
+
+The cochain framework reorganises the classical evolutionary forces by \emph{the part of the chain complex each acts on}. Table~\ref{si:tab:forces} summarises; subsections below give the reading of each.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Topological typology of evolutionary forces. Each force has a distinct chain-level action, Hodge projection, and Betti-number signature.}
+\label{si:tab:forces}
+\begin{tabular}{p{2.6cm} p{3.6cm} p{2.6cm} p{2.8cm} p{2.8cm}}
+\toprule
+\textbf{Force} & \textbf{Chain-level action} & \textbf{Hodge comp.} & \textbf{Signature} & \textbf{Shape} \\
+\midrule
+Mutation & adds vertices to $C_0$ & (grows rank) & $\beta_0 \uparrow$ & growing tree \\
+Drift (noise) & Brownian on $C_0$ & isotropic & --- & diffusing cochain \\
+Drift (fixation) & removes vertices from $C_0$ & (shrinks rank) & $\beta_0 \downarrow, \beta_1 \downarrow$ & eroding complex \\
+Selection & diagonal on $C_0$ & gradient & $\beta_0 \downarrow$ at peak & star graph \\
+Migration & adds edges to $C_1$ & harmonic if cycle closes & $\beta_0 \downarrow, \beta_1 \uparrow$ & bridge / cycle \\
+Recombination & adds ARG cycle to $C_1$ & harmonic & $\beta_1 \uparrow$ & hollow loop \\
+Assortative mating & reweights $C_2$ & reduces curl & $\beta_0 \uparrow, \beta_1 \downarrow$ & diagonal cliques \\
+Multi-way admixture & adds to $C_2$ or $C_3$ & harmonic for $k \geq 2$ & $\beta_2 \uparrow$ & hollow tetrahedron \\
+Linkage / epistasis & adds inter-locus edges & harmonic & $\beta_1^\mathrm{locus} \uparrow$ & clique of loci \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Selection} is the diagonal operator $S$ on $C_0$, $(Sz)_i = w_i z_i / \bar{w}$. Its coboundary is curl-free and harmonic-free, so selection contributes only to the gradient Hodge component. The attractor of pure-selection dynamics is a single vertex of maximal fitness: a star graph pointed at the peak. Balancing selection produces a two-vertex complex; frequency-dependent selection, by making $S$ nonlinear, can produce cycles (harmonic component).
+
+\emph{Mutation} adds new generators to $C_0$: every infinite-sites substitution is a new vertex. The characteristic shape is a tree growing outward: $\beta_0$ jumps by $1$ per new variant, $\beta_1$ stays at $0$ until reticulate transmission draws an edge back to the existing subcomplex. Under pure mutation plus pure-drift balance, the equilibrium rank of $C_0$ is $\mu_\mathrm{eff}$/drift, i.e.\ the Ewens sampling formula rephrased as a cochain rank.
+
+\emph{Drift} has two distinct simplicial effects that the literature often conflates. (a) \emph{Noise on cochains}: finite-sample fluctuation $\mathrm{Var}(\Delta p_i) = p_i(1-p_i)/2N_e$ is a diagonal covariance operator on $C_0$ (Wright--Fisher). It does not add or remove simplices; in Hodge language it is isotropic and dissipates gradient, curl, and harmonic components equally on average. (b) \emph{Fixation} removes vertices whose frequency goes to zero, along with every incident simplex. Pure-drift long-time dynamics collapse the complex to a single vertex, $\beta_0 = 1$, $\beta_k = 0$ for $k \geq 1$.
+
+\emph{Migration} creates 1-simplices between previously separate subcomplexes. The first inter-deme edge reduces $\beta_0$ by one (merging components); subsequent edges between the same pair of demes create independent cycles (increasing $\beta_1$). This gives a sharp definition: \emph{admixture is migration above the $\beta_1$ threshold}---enough independent paths to close a cycle in the migration graph---which maps directly onto the $\mathcal{K}_3$ template of the main text.
+
+\emph{Recombination} populates 1-simplex cycles (ARG cycles) without filling them. Its Hodge signature is cleanly harmonic. The scaling $\mathbb{E}[\beta_1^\mathrm{recomb}] \approx (\rho/2) \ln(n\varepsilon/2\mu)$ of Proposition~\ref{prop:upper} is the quantitative statement; recombination is the prototypical $\beta_1$-generator.
+
+\emph{Assortative mating} biases $B_{ijk}$ toward diagonal dominance, suppressing off-diagonal 2-simplices. It increases $\beta_0$ (partitions the complex into same-type cliques), decreases $\beta_1$ (cycles through mixed triads break), and sharply decreases $\beta_2$. Strong inbreeding is the limiting case: $B_{ijk} \to \delta_{ij}\delta_{jk}$, the complex degenerates to isolated vertices, all reticulation is lost.
+
+\emph{Multi-way admixture} adds 2-simplices or higher that span demes; a hollow tetrahedron in $\mathcal{K}_\tau$ is a $\beta_2$ generator (Proposition~\ref{prop:beta2}). By construction, no sequence of two-way events can produce a hollow tetrahedron whose triangular faces remain unfilled---so $\beta_2 > 0$ is the topological certificate of three-way gene flow.
+
+\emph{Linkage and epistasis} create edges between loci in a product complex. Strong linkage disequilibrium is a distinguished 1-simplex in the locus-level graph; multi-locus epistasis creates 2-simplices; genome-wide epistatic networks can have $\beta_1 > 0$ in the locus-level complex. Epistasis and admixture share a topological vocabulary even though classical population genetics treats them separately.
+
+\paragraph{The evolutionary-force decomposition.} Putting selection, transmission, and the remaining forces together, the full cochain flow on $\mathcal{K}_\tau$ admits the schematic decomposition
+\begin{equation}
+\frac{dz}{dt} = Sz + Tz + Dz + Mz + Rz + Uz,
+\label{si:eq:forcedecomp}
+\end{equation}
+with each operator acting on its distinct chain-level slot and projecting to its characteristic Hodge component. The harmonic ($\beta_1$-dimensional) subspace is \emph{sourced} by $\{M, R\}$, \emph{dissipated} by $\{D_\mathrm{fixation},\ \text{assortative mating}\}$, and \emph{invariant} under $\{S, T|_\mathrm{filled}\}$. This is the single-equation account of how the classical forces generate or dissipate topological reticulation.
+
+\paragraph{Force diagnostics from Betti trajectories.} The typology suggests qualitative diagnostics linking observed $(\beta_0, \beta_1, \beta_2)$ trajectories over time to force hypotheses. $\beta_0 \downarrow$ together with $\beta_1 \uparrow$ points to migration into a new deme; $\beta_0 \uparrow$ with $\beta_1 \downarrow$ to assortative mating or diversifying selection; $\beta_1 \uparrow$ with $\beta_0$ unchanged to recombination or frequency-dependent selection; any rise in $\beta_2$ to three-way admixture or epistasis; $\beta_0 \downarrow$ with higher $\beta_k$ unchanged to directional selection or a bottleneck. Turning these diagnostics into a quantitative inference pipeline (a likelihood model plus null distribution) is future work.
+
+\subsection{Caveats and analytical status}\label{si:caveats}
+
+The framework above mixes rigorous cochain identities with taxonomic organisation, and we flag the boundary explicitly. \emph{Rigorous}: the FCS cochain reformulation of Section~\ref{si:fcs_nerve}; the Price equation as a cochain identity (\ref{si:eq:price_cochain}); the Hodge decomposition (Eckmann 1944) and the identification $\dim \ker L_1 = \beta_1$; the heat-equation attractor $\ker L_1$ under linearised flow. \emph{Taxonomic}: the typology of forces in Section~\ref{si:forces} is a classification scheme, not a theorem; the Betti-number signatures are qualitative predictions, not quantitative rate laws. \emph{Conjectural}: the harmonic-invariance claim for the full nonlinear Price--FCS flow (we prove it only for the linearised flow); the multilevel-Price long-exact-sequence correspondence (we give the construction but not the proof that the chain morphism is homotopy-consistent with the Price accounting); the force-decomposition equation \eqref{si:eq:forcedecomp} (each operator is named but only $S$, $T$, and $R$ are given explicit closed forms in this paper). A full analytical theory would include rate equations for $\mathbb{E}[\beta_k(t)]$ under each force, a Kolmogorov forward equation for the joint distribution of $(\beta_0, \beta_1, \beta_2)$ under the composite process, and the harmonic-invariance proof for the full flow. These are proposed future work.
+
+The honest claim of this section is: the main paper's correspondence between reticulate evolution and $\beta_k > 0$ extends structurally from genomes to Feldman--Cavalli-Sforza cultural dynamics to any evolutionary system satisfying Price's identity---which, by Price's theorem, is all of them. The Betti numbers are the right observables because selection, transmission, and the remaining forces act on distinct pieces of the same chain complex, and their harmonic residue is the invariant of the dynamics.
+

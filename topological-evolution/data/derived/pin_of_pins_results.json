@@ -1,0 +1,42 @@
+{
+  "Guapi": {
+    "n_samples": 137,
+    "mapper_V": 48,
+    "mapper_E": 101,
+    "meta_beta0": 3,
+    "meta_beta1": 56,
+    "sample_beta1_main": 12
+  },
+  "Arabidopsis": {
+    "n_samples": 400,
+    "mapper_V": 84,
+    "mapper_E": 65,
+    "meta_beta0": 36,
+    "meta_beta1": 17,
+    "sample_beta1_main": null
+  },
+  "Arabidopsis_Spain": {
+    "n_samples": 56,
+    "mapper_V": 7,
+    "mapper_E": 4,
+    "meta_beta0": 4,
+    "meta_beta1": 1,
+    "sample_beta1_main": 15
+  },
+  "Arabidopsis_UK": {
+    "n_samples": 29,
+    "mapper_V": 43,
+    "mapper_E": 27,
+    "meta_beta0": 20,
+    "meta_beta1": 4,
+    "sample_beta1_main": 0
+  },
+  "Pf_mito": {
+    "n_samples": 300,
+    "mapper_V": 11,
+    "mapper_E": 9,
+    "meta_beta0": 2,
+    "meta_beta1": 0,
+    "sample_beta1_main": 0
+  }
+}

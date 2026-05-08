@@ -1,0 +1,46 @@
+\begin{table}[h]
+\centering
+\small
+\caption{Numerical check of the Price cochain identity
+(\ref{si:eq:price_cochain}) and the Hodge dimension identity
+$\dim \ker L_1 = \beta_1$ on a randomly generated $m=6$-variant
+FCS system (seed 20260422; code in
+\texttt{figures/price\_cochain\_check.py}). Two regimes are tested:
+(I) the linearised continuous-time flow, for which the SI identity
+holds to machine precision; (II) one full discrete generation under
+the operator-sequential dynamics (selection then random-mating FCS
+transmission), where the SI sum matches observed change up to the
+expected quadratic selection--transmission cross-term and the
+sequential decomposition is exact. (III) On the FCS transmission nerve,
+the 1-Laplacian
+$L_1 = \partial_1^T \partial_1 + \partial_2 \partial_2^T$
+has kernel dimension equal to $\beta_1$, confirming the Hodge identity
+behind the SI claim that persistent evolutionary reticulation is a
+$\beta_1$-dimensional harmonic residue.}
+\label{si:tab:price_check}
+\begin{tabular}{lr}
+\toprule
+Quantity & Value \\
+\midrule
+\multicolumn{2}{l}{\textit{(I) Linearised flow, dt=$10^{-4}$, 1000 steps}} \\
+$\Delta \bar z$ observed                                         & $+0.00070170$ \\
+$\int_0^T \langle (S-I)z + Tz/\bar w, 1\rangle_p \, dt$          & $+0.00070170$ \\
+residual                                                        & $+1.43\times 10^{-17}$ \\
+\midrule
+\multicolumn{2}{l}{\textit{(II) Full nonlinear discrete generation (selection then transmission)}} \\
+$\Delta \bar z$ observed                                         & $+0.03080832$ \\
+selection step (exact)                                            & $-0.02406872$ \\
+SI selection term $\langle Sz-z,1\rangle_p$                       & $-0.02406872$ \\
+transmission step (exact, on $\tilde p$)                          & $+0.05487704$ \\
+SI transmission term $\langle Tz,1\rangle_p/\bar w$               & $+0.03181486$ \\
+SI sum = selection + transmission                                 & $+0.00774615$ \\
+residual (expected $O((w-\bar w)(B-\bar B))$)                     & $+2.31\times 10^{-2}$ \\
+\midrule
+\multicolumn{2}{l}{\textit{(III) Hodge dimension on FCS transmission nerve}} \\
+$|V|,\ |E|,\ |F|$                                                & $6,\ 10,\ 2$ \\
+$\beta_0,\ \beta_1$                                              & $2,\ 4$ \\
+$\dim \ker L_1$                                                  & $4$ \\
+$\beta_1 \stackrel{?}{=} \dim \ker L_1$                          & \checkmark \\
+\bottomrule
+\end{tabular}
+\end{table}

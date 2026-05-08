@@ -1,0 +1,17 @@
+{
+  "dataset": "Pf7 mitochondrial genome (M76611)",
+  "n_samples_total": 20864,
+  "n_variant_sites": 1341,
+  "n_samples_after_missingness_filter": 15569,
+  "subsample_n": 300,
+  "distance_min": 0.0,
+  "distance_max": 0.2222222238779068,
+  "distance_mean": 0.003912545274943113,
+  "distance_median": 0.0007479431806132197,
+  "H0_count": 2,
+  "H1_count": 0,
+  "Pi0_finite": 0.0008453085320070386,
+  "Pi1": 0.0,
+  "H1_max_persistence": 0.0,
+  "interpretation": "K1 (clonal)"
+}

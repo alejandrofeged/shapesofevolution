@@ -1,0 +1,178 @@
+{
+  "Allopatric speciation": {
+    "metrics": {
+      "nodes": 19,
+      "edges": "25",
+      "comp": 4,
+      "gamma": "10",
+      "cc": 0.6933333333333332,
+      "diam": "6"
+    },
+    "ph": {
+      "b1": 36,
+      "pi1": 0.08966672420501709
+    },
+    "n": 120
+  },
+  "Adaptive radiation": {
+    "metrics": {
+      "nodes": 23,
+      "edges": "34",
+      "comp": 3,
+      "gamma": "14",
+      "cc": 0.7108225108225108,
+      "diam": "7"
+    },
+    "ph": {
+      "b1": 50,
+      "pi1": 0.14066672325134277
+    },
+    "n": 125
+  },
+  "Hybridization": {
+    "metrics": {
+      "nodes": 29,
+      "edges": "36",
+      "comp": 6,
+      "gamma": "13",
+      "cc": 0.6807017543859648,
+      "diam": "7"
+    },
+    "ph": {
+      "b1": 38,
+      "pi1": 1.3786665052175522
+    },
+    "n": 120
+  },
+  "Ring species": {
+    "metrics": {
+      "nodes": 17,
+      "edges": "31",
+      "comp": 1,
+      "gamma": "15",
+      "cc": 0.5782738095238095,
+      "diam": "6"
+    },
+    "ph": {
+      "b1": 41,
+      "pi1": 0.13833342492580414
+    },
+    "n": 150
+  },
+  "Introgression": {
+    "metrics": {
+      "nodes": 29,
+      "edges": "35",
+      "comp": 5,
+      "gamma": "11",
+      "cc": 0.712121212121212,
+      "diam": "5"
+    },
+    "ph": {
+      "b1": 15,
+      "pi1": 0.11366666853427887
+    },
+    "n": 100
+  },
+  "Bottleneck + expansion": {
+    "metrics": {
+      "nodes": 41,
+      "edges": "41",
+      "comp": 13,
+      "gamma": "13",
+      "cc": 0.76256038647343,
+      "diam": "5"
+    },
+    "ph": {
+      "b1": 15,
+      "pi1": 0.06300002336502075
+    },
+    "n": 100
+  },
+  "Incomplete lineage sorting": {
+    "metrics": {
+      "nodes": 21,
+      "edges": "25",
+      "comp": 4,
+      "gamma": "8",
+      "cc": 0.6326530612244898,
+      "diam": "5"
+    },
+    "ph": {
+      "b1": 21,
+      "pi1": 0.039333269000053406
+    },
+    "n": 120
+  },
+  "Isolation by distance": {
+    "metrics": {
+      "nodes": 20,
+      "edges": "29",
+      "comp": 3,
+      "gamma": "12",
+      "cc": 0.5230769230769231,
+      "diam": "6"
+    },
+    "ph": {
+      "b1": 34,
+      "pi1": 0.07399997115135193
+    },
+    "n": 120
+  },
+  "Host (cospeciation)": {
+    "metrics": {
+      "nodes": 18,
+      "edges": "31",
+      "comp": 1,
+      "gamma": "14",
+      "cc": 0.6053221288515406,
+      "diam": "7"
+    },
+    "ph": {
+      "b1": 34,
+      "pi1": 0.09033339470624924
+    }
+  },
+  "Parasite (cospeciation)": {
+    "metrics": {
+      "nodes": 20,
+      "edges": "30",
+      "comp": 2,
+      "gamma": "12",
+      "cc": 0.6450980392156863,
+      "diam": "6"
+    },
+    "ph": {
+      "b1": 52,
+      "pi1": 0.19266679883003235
+    }
+  },
+  "Host (host-switching)": {
+    "metrics": {
+      "nodes": 20,
+      "edges": "32",
+      "comp": 2,
+      "gamma": "14",
+      "cc": 0.6833333333333333,
+      "diam": "6"
+    },
+    "ph": {
+      "b1": 23,
+      "pi1": 0.06900011003017426
+    }
+  },
+  "Parasite (host-switching)": {
+    "metrics": {
+      "nodes": 15,
+      "edges": "23",
+      "comp": 2,
+      "gamma": "10",
+      "cc": 0.6547619047619048,
+      "diam": "5"
+    },
+    "ph": {
+      "b1": 49,
+      "pi1": 0.18433326482772827
+    }
+  }
+}

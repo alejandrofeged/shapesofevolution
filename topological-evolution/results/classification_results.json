@@ -1,0 +1,226 @@
+{
+  "n_reps": 50,
+  "n_samples": 50,
+  "seq_length": 5000,
+  "mutation_rate": 0.001,
+  "all_features_cv": 0.74,
+  "all_features_cv_std": 0.041,
+  "ph_only_cv": 0.745,
+  "ph_only_cv_std": 0.037,
+  "graph_only_cv": 0.72,
+  "graph_only_cv_std": 0.029,
+  "confusion_matrix": [
+    [
+      28,
+      22,
+      0,
+      0
+    ],
+    [
+      29,
+      21,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      49,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      50
+    ]
+  ],
+  "confusion_labels": [
+    "clonal",
+    "divergence",
+    "low_recomb",
+    "high_recomb"
+  ],
+  "feature_importances": {
+    "clustering_coeff": 0.26,
+    "n_H1_bars": 0.233,
+    "total_H1": 0.163,
+    "n_components": 0.101,
+    "mean_H1": 0.05,
+    "max_H1": 0.048,
+    "diameter": 0.048,
+    "max_degree": 0.04,
+    "cycle_rank": 0.032,
+    "mean_degree": 0.023
+  },
+  "summary_by_model": {
+    "clonal": {
+      "n_components": {
+        "mean": 9.38,
+        "std": 1.989
+      },
+      "cycle_rank": {
+        "mean": 143.72,
+        "std": 2.204
+      },
+      "mean_degree": {
+        "mean": 7.374,
+        "std": 0.024
+      },
+      "max_degree": {
+        "mean": 14.38,
+        "std": 2.303
+      },
+      "clustering_coeff": {
+        "mean": 0.962,
+        "std": 0.025
+      },
+      "diameter": {
+        "mean": 1.84,
+        "std": 0.766
+      },
+      "n_H1_bars": {
+        "mean": 13.4,
+        "std": 3.387
+      },
+      "total_H1": {
+        "mean": 0.034,
+        "std": 0.012
+      },
+      "max_H1": {
+        "mean": 0.007,
+        "std": 0.002
+      },
+      "mean_H1": {
+        "mean": 0.003,
+        "std": 0.001
+      }
+    },
+    "divergence": {
+      "n_components": {
+        "mean": 8.8,
+        "std": 2.213
+      },
+      "cycle_rank": {
+        "mean": 143.12,
+        "std": 2.173
+      },
+      "mean_degree": {
+        "mean": 7.373,
+        "std": 0.025
+      },
+      "max_degree": {
+        "mean": 13.66,
+        "std": 1.955
+      },
+      "clustering_coeff": {
+        "mean": 0.949,
+        "std": 0.037
+      },
+      "diameter": {
+        "mean": 2.2,
+        "std": 1.212
+      },
+      "n_H1_bars": {
+        "mean": 14.72,
+        "std": 4.155
+      },
+      "total_H1": {
+        "mean": 0.037,
+        "std": 0.014
+      },
+      "max_H1": {
+        "mean": 0.007,
+        "std": 0.002
+      },
+      "mean_H1": {
+        "mean": 0.002,
+        "std": 0.001
+      }
+    },
+    "low_recomb": {
+      "n_components": {
+        "mean": 2.18,
+        "std": 0.523
+      },
+      "cycle_rank": {
+        "mean": 139.28,
+        "std": 2.374
+      },
+      "mean_degree": {
+        "mean": 7.484,
+        "std": 0.098
+      },
+      "max_degree": {
+        "mean": 16.18,
+        "std": 1.561
+      },
+      "clustering_coeff": {
+        "mean": 0.412,
+        "std": 0.036
+      },
+      "diameter": {
+        "mean": 3.18,
+        "std": 0.388
+      },
+      "n_H1_bars": {
+        "mean": 55.04,
+        "std": 6.081
+      },
+      "total_H1": {
+        "mean": 0.154,
+        "std": 0.026
+      },
+      "max_H1": {
+        "mean": 0.008,
+        "std": 0.001
+      },
+      "mean_H1": {
+        "mean": 0.003,
+        "std": 0.0
+      }
+    },
+    "high_recomb": {
+      "n_components": {
+        "mean": 1.32,
+        "std": 0.513
+      },
+      "cycle_rank": {
+        "mean": 139.16,
+        "std": 2.598
+      },
+      "mean_degree": {
+        "mean": 7.514,
+        "std": 0.101
+      },
+      "max_degree": {
+        "mean": 17.52,
+        "std": 1.764
+      },
+      "clustering_coeff": {
+        "mean": 0.258,
+        "std": 0.034
+      },
+      "diameter": {
+        "mean": 4.06,
+        "std": 0.55
+      },
+      "n_H1_bars": {
+        "mean": 78.26,
+        "std": 6.35
+      },
+      "total_H1": {
+        "mean": 0.228,
+        "std": 0.028
+      },
+      "max_H1": {
+        "mean": 0.009,
+        "std": 0.001
+      },
+      "mean_H1": {
+        "mean": 0.003,
+        "std": 0.0
+      }
+    }
+  }
+}

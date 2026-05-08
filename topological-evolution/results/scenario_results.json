@@ -1,0 +1,86 @@
+{
+  "K\u2081: Clonal expansion": {
+    "metrics": {
+      "nodes": 46,
+      "edges": "35",
+      "components": 11,
+      "cycle_rank": "0"
+    },
+    "ph": {
+      "n_H1": 27,
+      "total_H1": 0.053333282470703125,
+      "max_H1": 0.006666660308837891,
+      "mean_H1": 0.0019753067581741897
+    }
+  },
+  "K\u2082: Divergence": {
+    "metrics": {
+      "nodes": 40,
+      "edges": "31",
+      "components": 11,
+      "cycle_rank": "2"
+    },
+    "ph": {
+      "n_H1": 37,
+      "total_H1": 0.10566681623458862,
+      "max_H1": 0.008000016212463379,
+      "mean_H1": 0.002855859898232125
+    }
+  },
+  "K\u2083: Recombination": {
+    "metrics": {
+      "nodes": 31,
+      "edges": "22",
+      "components": 10,
+      "cycle_rank": "1"
+    },
+    "ph": {
+      "n_H1": 212,
+      "total_H1": 0.7616671323776245,
+      "max_H1": 0.011000007390975952,
+      "mean_H1": 0.0035927694923472853
+    }
+  },
+  "K\u2084: Ongoing gene flow": {
+    "metrics": {
+      "nodes": 33,
+      "edges": "23",
+      "components": 10,
+      "cycle_rank": "0"
+    },
+    "ph": {
+      "n_H1": 253,
+      "total_H1": 0.8936660885810852,
+      "max_H1": 0.011666685342788696,
+      "mean_H1": 0.0035322770299647636
+    }
+  },
+  "K\u2085: Replacement": {
+    "metrics": {
+      "nodes": 62,
+      "edges": "42",
+      "components": 20,
+      "cycle_rank": "0"
+    },
+    "ph": {
+      "n_H1": 21,
+      "total_H1": 0.05566668510437012,
+      "max_H1": 0.007333338260650635,
+      "mean_H1": 0.0026507945287795294
+    }
+  },
+  "K\u2086: Sympatric co-circulation": {
+    "metrics": {
+      "nodes": 34,
+      "edges": "26",
+      "components": 9,
+      "cycle_rank": "1"
+    },
+    "ph": {
+      "n_H1": 27,
+      "total_H1": 0.10099993646144867,
+      "max_H1": 0.010999977588653564,
+      "mean_H1": 0.003740738387461062
+    }
+  }
+}

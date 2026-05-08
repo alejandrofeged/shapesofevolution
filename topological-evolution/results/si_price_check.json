@@ -1,0 +1,25 @@
+{
+  "m": 6,
+  "seed": 20260422,
+  "wbar": 0.9355402542663345,
+  "delta_lin_observed": 0.0007017028354413812,
+  "delta_lin_predicted": 0.0007017028354413669,
+  "lin_residual": 1.431146867680866e-17,
+  "delta_full_observed": 0.030808322415656564,
+  "delta_full_SI": 0.007746147379279741,
+  "SI_residual": 0.023062175036376822,
+  "sel_exact": -0.024068716929468076,
+  "trans_exact": 0.05487703934512464,
+  "delta_full_exact_sum": 0.030808322415656564,
+  "exact_residual": 0.0,
+  "nerve": {
+    "V": 6,
+    "E": 10,
+    "F": 2,
+    "beta0": 2,
+    "beta1": 4,
+    "harmonic_dim": 4,
+    "tau_E": 0.02266969670900171,
+    "tau_F": 0.004466991987599896
+  }
+}

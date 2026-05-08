@@ -1,0 +1,253 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage[numbers,round]{natbib}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black!70, urlcolor=black!70}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+
+\title{\vspace{-2em}\Large The shape of evolution\\[0.3em]\normalsize a plain-language companion to the main paper}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\vspace{-2.5em}
+\begin{quote}
+\small\itshape
+This document accompanies the main paper \textit{Toward a Topological Theory of Evolution} as a standalone narrative in plain language. It introduces the framework, walks through the empirical findings, and discusses their implications. Every claim that rests on a specific result, method, or dataset is cited to the main-paper bibliography so a curious reader can follow the thread back to the original sources. No mathematics is assumed; the main paper and Supplementary Information carry the formal definitions and proofs.
+\end{quote}
+
+\section{The problem of seeing evolution}
+
+The textbook picture of evolution is a tree. A single ancestral lineage divides, each branch divides again, and the whole of life is a nested hierarchy of splits. It is an image that is at least as old as Darwin's notebooks, and it is extraordinarily useful. It is also, for a large fraction of evolution's most important moments, wrong in a specific and consequential way.
+
+The sexual phase of a malaria parasite's life cycle takes place in the gut of a mosquito, where two parental genomes recombine to produce mosaic offspring \citep{conway1999}. Two strains of influenza can meet inside a pig and trade whole genomic segments, occasionally producing a pandemic \citep{steel2014}. Bacteria pass resistance genes sideways across species boundaries at rates that make the concept of ``species'' itself a topological question \citep{doolittle1999, ochman2000}. A plant population driven into a Mediterranean refuge during the last Ice Age can survive, preserve its distinctive variation, and later meet the populations that recolonized Northern Europe from elsewhere \citep{francois2008, 1001g2016}. In each of these cases, the evolutionary history is not a tree. It is something with loops, bridges, and three-way entanglements: a graph at best, a higher-dimensional object more honestly.
+
+This is not a philosophical nicety. It is a measurement problem. The questions that matter in public health and conservation biology are questions about exactly these non-tree-like events. Did this drug-resistant strain emerge once and spread, or did it emerge multiple times and combine? Has this endangered plant population retained the deep genetic reservoir that would allow it to adapt, or has the bottleneck erased it? When we try to see evolution through a tree, we throw away precisely the information that answers these questions. The tree is not neutral: it is a representation that forces a specific assumption (no recombination, no horizontal transfer, no multi-parental admixture) onto data that routinely violate it \citep{doolittle1999, huson2006}.
+
+\section{Shape, not tree}
+
+The approach developed in the main paper begins with a different question. Instead of asking ``what tree best explains these genomes?'' it asks ``what \textit{shape} does this collection of genomes trace out in genetic-distance space?''
+
+Imagine every genome in a dataset as a point, with the distance between two points given by how many differences separate the two sequences. The raw cloud of points is not informative on its own. But if you draw a line between every pair of points that are close enough (below some threshold $\varepsilon$), and fill in a triangle between every three points that are pairwise close enough, and fill in a tetrahedron between every four points that are mutually close, you get a shape called a \textit{simplicial complex} \citep{hatcher2002}. As you raise $\varepsilon$, more connections appear, and the shape grows. This growing shape is what the data actually look like, before any tree is imposed.
+
+The shape of this complex can be described by three numbers called the Betti numbers: $\beta_0$ counts the number of connected pieces, $\beta_1$ counts the number of independent loops, and $\beta_2$ counts the number of independent hollow shells (three-dimensional bubbles). Each of these has a direct biological meaning. $\beta_0$ measures population structure---how many distinct lineages the sample contains. $\beta_1$ measures reticulation---how many events like recombination or admixture have left their signature. $\beta_2$ measures higher-order reticulation---how many configurations of three or more lineages have entangled in ways that pairwise reticulation cannot explain. A tree has $\beta_0 = 1$ and $\beta_1 = \beta_2 = 0$. Anything else has something that a tree cannot represent.
+
+The key observation, first made by Chan, Carlsson, and Rabad\'an in 2013 \citep{chan2013} and subsequently formalized by Lesnick and Rabad\'an \citep{lesnick2020}, is that $\beta_1$ is not merely a property of the analysis---it is a property of the evolutionary history. A clonally descended lineage produces no loops; a lineage with recombination does. The transition from $\beta_1 = 0$ to $\beta_1 > 0$ is the \textit{observable onset of effective recombination}. There is no classical population-genetic statistic that captures this directly. $F_{\mathrm{ST}}$ describes how differentiated subpopulations are. Heterozygosity describes how variable they are. But the question of whether two lineages have actually \textit{reconnected}---whether the history has a loop in it---is a topological question, and Betti numbers are the right answer to it.
+
+The dual framework described in the main paper combines two tools. \textit{Persistent homology}, building on Chan et al.\ \citep{chan2013} and implemented through the Ripser library \citep{ripser}, computes the Betti numbers and tracks how long each topological feature persists as $\varepsilon$ grows---giving a measure of how robust (biologically meaningful) each loop is. \textit{Mapper}, introduced by Singh, M\'emoli, and Carlsson \citep{singh2007} and popularized in applications by Lum and colleagues \citep{lum2013}, produces a low-dimensional cartoon of the shape that is easier to look at and to annotate with sample metadata. Our own prior work \citep{knudson2020, feged2018malaria, feged2021leticia} developed the Point Intersection Network as a way of identifying the specific genotypes that bridge otherwise separate subpopulations---the recombinants, migrants, or transmission links that hold a reticulate population together.
+
+\section{An alphabet of shapes}
+
+When you apply these methods to real evolutionary data---simulated or empirical---the same handful of shapes recur. The paper names them as an \textit{alphabet} of template simplicial complexes, $\mathcal{K}_1$ through $\mathcal{K}_7$, each corresponding to a specific evolutionary regime.
+
+$\mathcal{K}_1$ is clonal expansion: a single lineage producing descendants through vertical descent. The shape is essentially a line. $\beta_1 = 0$. This is the topological null hypothesis, and any meaningful finding must exceed it.
+
+$\mathcal{K}_2$ is lineage divergence: one lineage splitting into two, without subsequent recombination. The shape is a branching tree with flares at the tips, exactly the shape that classical phylogenetics anticipates, and Lum et al.\ catalogued in their seminal Mapper paper \citep{lum2013}. $\beta_1$ is still zero, but $\beta_0$ rises as the populations separate.
+
+$\mathcal{K}_3$ is recombination. The shape is a cycle. Two lineages diverge and meet again through a hybrid genotype, and the round-trip closes a topological loop. Maynard Smith \citep{maynardsmith1978} saw this shape qualitatively when he asked why sex persists; Chan, Carlsson, and Rabad\'an \citep{chan2013} formalized it; $\beta_1$ counts exactly these events.
+
+$\mathcal{K}_4$ is multi-origin resistance or multi-background admixture: several independent lineages acquiring the same adaptation and then combining through recombination. The shape has multiple independent loops. This is what Corredor et al.\ documented in Colombian malaria \citep{corredor2010}: sulfadoxine-pyrimethamine resistance arose multiple times and spread. $\beta_1$ is substantially above the clonal baseline, and no single loop dominates.
+
+$\mathcal{K}_5$ through $\mathcal{K}_7$ describe selective sweeps, sympatric co-circulation, and bottlenecks. These are less empirically supported than the first four and the paper explicitly flags them as conjectures needing validation.
+
+Two further templates, called $\mathcal{A}_1$ and $\mathcal{A}_2$ in the paper, appear at the species-macroevolutionary scale. $\mathcal{A}_1$ is population range expansion from a single source---the pattern that accompanies post-glacial recolonization, visible as a near-tree-like shape with serial founder effects. $\mathcal{A}_2$ is the refugium-relict pattern---a population that survived a climatic bottleneck and retained its deep structure, visible as topologically dense regions sitting beside the near-null expansion populations.
+
+The point of the alphabet is not that it is complete; it is that when evolutionary processes leave signatures in genomic data, those signatures are \textit{structured}, not arbitrary. Each process leaves a recognizable shape. The shape of your data tells you what kind of process has been operating.
+
+\section{Four empirical discoveries}
+
+The main paper tests the framework on four biological systems. Each test was designed to answer a specific, previously open question that classical methods had struggled with.
+
+\subsection{A world map of malaria reticulation}
+
+The first system is the MalariaGEN Pf7 dataset \citep{malariagen2023}: 20{,}864 whole-genome sequences of \textit{Plasmodium falciparum}, the deadliest human malaria parasite, sampled across 33 countries. We computed $\beta_1$ for each country separately and compared each value to a label-shuffled null distribution that removes any geographic structure.
+
+The result is a map. Sub-Saharan African populations, where malaria transmission is high and strains recombine freely in mosquito guts, produce dense topological loops: $\beta_1$ values typically around 20--30. Southeast Asian populations, shaped by a long history of partial transmission interruption and drug-driven sweeps, produce more variable values, some higher and some lower than Africa. Papua New Guinea sits at the top of the distribution. South American populations---where malaria transmission is low, inbreeding rates are high, and strains propagate clonally through long stretches \citep{carrasquilla2022}---sit at the bottom. These differences are statistically reliable: for most countries, the observed $\beta_1$ falls outside what a random reassignment of country labels would produce.
+
+What this means, in biological terms, is that the topology of a population's genetic data is a summary of its reticulation history. It measures, in a single coordinate-free number, the cumulative effect of transmission intensity, multiplicity of infection, and outcrossing rate. Two measures of topological complexity ($\beta_1$ itself, and total persistence $\Pi_1$) both span two orders of magnitude across countries. This is the sort of quantitative range that classical statistics like $F_{\mathrm{ST}}$ do not naturally produce, because $F_{\mathrm{ST}}$ assumes a population model that the data violate in interesting ways.
+
+A key sanity check: we performed the same analysis on \textit{P.~falciparum} mitochondrial DNA, which is inherited clonally (maternally, without recombination) within a parasite lineage. All topological signal disappeared. $\beta_1 = 0$ across every population and every subsample size tested. The pipeline is not producing loops from noise; it is producing them from a specific biological process (nuclear recombination) whose absence it correctly reads as zero.
+
+\subsection{Colombia: resistance with multiple origins}
+
+The second system addresses a specific historical question. Sulfadoxine-pyrimethamine (SP) was deployed as a frontline antimalarial in Colombia for decades and resistance spread through the country. Corredor et al.\ \citep{corredor2010} showed that the resistance mutations in the \textit{dhfr} and \textit{dhps} loci have a single molecular origin, but the geographic dissemination across the Andes---which are a substantial barrier to parasite gene flow---is more complex than a single clonal expansion. Carrasquilla and colleagues \citep{carrasquilla2022}, working with identity-by-descent analysis on the inbred Pacific coast population of Cauca, demonstrated that small, isolated \textit{Plasmodium} populations remain evolutionarily labile and can adapt to multiple drug regimes through both hard and soft sweeps enabled by sufficient recombination.
+
+In topological coordinates, we find: SP-resistant samples from Cauca/Guapi carry $\beta_1 = 12$ with total persistence $\Pi_1 \approx 1 \times 10^{-4}$, while SP-sensitive samples from the same region carry $\beta_1 = 5$ with $\Pi_1 \approx 3 \times 10^{-6}$---roughly two orders of magnitude less topological complexity. The resistant population looks like $\mathcal{K}_4$ (multi-origin with mixing), the sensitive population looks like $\mathcal{K}_1$ (near-clonal). This is a topological confirmation of the IBD-based finding that resistance in Cauca is not a single clonal sweep but a multi-background pattern: several resistant genotypes are circulating and recombining, and the population as a whole is carrying more structure than a single-origin model would predict. The practical consequence is surveillance-relevant. Multi-origin resistance is harder to contain than single-origin resistance because suppression of one lineage does not eliminate the others.
+
+\subsection{Cambodia: watching a selective sweep unfold}
+
+The third system is, to our knowledge, the first direct empirical observation of a selective sweep as a topological transient. We analyzed \textit{P.~falciparum} samples from Cambodia \citep{malariagen2023} collected between 1993 and 2018, which brackets the emergence and continent-wide spread of artemisinin resistance mediated by mutations in the \textit{kelch13} gene \citep{cardenas2022}. For each time window, we computed the topological shape of the Cambodian population.
+
+The trajectory is striking. In 1993, before resistance had emerged, the population's topology resembled the other low-complexity populations in the region: $\beta_1$ around 8, few independent loops. As resistance began to appear and multiple variant genotypes competed for dominance, $\beta_1$ rose sharply, reaching approximately 45 around 2008--2010. This is the \textit{selective-sweep transient}: while the sweep is underway, before any single variant has fixed, the population briefly contains a large number of partially-related resistant backgrounds, and these register topologically as many coexisting loops. Then, as one variant won out and the others were eliminated, $\beta_1$ collapsed to around 13 by 2018.
+
+This is the shape that the $\mathcal{K}_5 \to \mathcal{K}_1$ trajectory predicts: reticulate during the sweep, clonal at fixation. What is new is that we can now see it happening. Classical allele-frequency analyses can detect that a sweep is underway (by a decline in diversity around the swept locus), but the number of competing backgrounds during the transient is not a standard readout. The topology provides that readout directly. In surveillance terms, the transient signature could serve as an early-warning biomarker: a sudden spike in $\beta_1$ in a monitored population might indicate that a selective sweep is in progress before any single resistance variant has become dominant.
+
+\subsection{Arabidopsis: Ice Age geography, written in shape}
+
+The fourth system moves outside pathogens and into the macroevolutionary scale. We applied the framework to the \textit{Arabidopsis thaliana} 1001 Genomes dataset \citep{arabidopsis1001g, 1001g2016}. This plant is a workhorse of plant genetics and has a well-characterized post-glacial biogeographic history: populations in the Iberian Peninsula survived the last glacial maximum as a refugium and retain deep, ancient structure, while populations in Northern Europe recolonized the region from other refugia after the ice retreated and are comparatively depauperate in variation \citep{francois2008}.
+
+Topologically, this shows up cleanly. Iberian relict populations (Spain) carry a cycle density of $\beta_1/n = 0.64$---dense reticulation, consistent with a deep and stable reservoir that has accumulated many long-persistence topological features over millennia of stable occupation. Swedish populations sit at 0.54, an intermediate value consistent with partial refugial structure. The United Kingdom, a post-glacial expansion zone, is at $\beta_1/n = 0$: the topology is a tree. The population's structure reflects serial founder effects from a single source, not a deep reservoir with independent history.
+
+This is the $\mathcal{A}_2$ signature made empirical: the refugium-versus-expansion pattern that biogeographers have inferred from classical genetic statistics is directly visible in the topology of the genomic distance data. It also generalizes the framework beyond pathogens. The topology of genetic data is a meaningful observable for a long-lived diploid plant on the timescale of Ice Ages, not just a fast-evolving parasite on the timescale of a drug rollout.
+
+\subsection{Higher-order structure: beyond the 1-skeleton}
+
+A final empirical strand concerns what lives above the level of loops. Most applications of persistent homology to genomics have stopped at $\beta_1$. We computed $\beta_2$---the number of independent hollow three-dimensional shells, which signals multi-way entanglements that pairwise reticulation cannot explain---for all four empirical systems. The result: $\beta_2 = 0$ in the clonal and expansion regimes, as expected, but $\beta_2$ between 3 and 75 in the reticulate systems. A derived quantity, the higher-order index $\eta = \beta_2/\beta_1$, empirically separates the microevolutionary malaria systems ($\eta \approx 0.21$--$0.36$) from the macroevolutionary \textit{Arabidopsis} ($\eta \approx 0.40$). This separation is invisible to the 1-skeleton alone. It suggests that $\eta$ carries genuine evolutionary-scale information---a lead worth following that the main paper treats as exploratory rather than definitive.
+
+\section{Why this matters}
+
+The purpose of this framework is not to replace trees. Trees are the right representation for a great many evolutionary questions, and they remain indispensable. The purpose is to have the right tool for the questions trees cannot answer. There are at least four distinct arenas where this changes what is possible.
+
+\subsection{Drug resistance surveillance}
+
+The most immediate practical consequence is in genomic surveillance of evolving pathogens. The question a surveillance program needs to answer is not just ``has resistance appeared?'' but ``how is it structured?''. A single-origin resistance event can be contained by suppressing one lineage; a multi-origin event requires a different strategy. A sweep that is underway---transiently reticulate before fixation---represents a different operational moment than one that has resolved. Classical allele-frequency analyses handle each of these with separate bespoke methods. The topology, as shown in the Colombia and Cambodia case studies, reads all three in a single coordinate-free measurement: $\beta_1$ for the number of independent backgrounds, $\Pi_1$ for their integrated impact, and the trajectory of $\beta_1$ in time for the sweep's stage. For public-health programs monitoring antimalarial or antiviral resistance at population scale, this is a concrete operational gain.
+
+\subsection{Conservation and the reservoir of evolutionary possibility}
+
+The Arabidopsis result is a reminder that the topology of genetic data carries history that is not summarized by variation counts alone. An expansion population can have substantial nucleotide diversity (through migration and new mutation) without having the deep structure of a refugium, and the difference between the two matters enormously for the population's future adaptive potential. A refugium carries a \textit{reservoir of evolutionary possibility}---distinct ancestral lineages, accumulated divergence, latent recombinational novelty---that an expansion population has lost. Because the reservoir is structural rather than quantitative, conventional summary statistics can miss it. Topology does not. For conservation genetics, this suggests a way of identifying populations whose loss would be evolutionarily irreversible, distinct from those that are merely small. It also generalizes beyond plants: any species with a refugium-and-expansion biogeographic history---and there are many---becomes a candidate for the same analysis.
+
+\subsection{Evolutionary theory: the Price equation in a topological key}
+
+The Supplementary Information develops a parallel theoretical contribution that has no direct precedent in the evolutionary-genetics literature. Feldman and Cavalli-Sforza's framework for cultural transmission \citep{cavalli1981, feldman1996}, built originally as a model of how human cultural traits evolve, encodes transmission as a three-way relation among parents and offspring. Price's covariance identity \citep{price1970, price1972}---the foundational accounting equation that governs how any mean trait changes under selection and transmission in any biological system---can be rewritten as an identity on the simplicial complex of Feldman--Cavalli-Sforza transmission relations. When rewritten this way, selection acts on vertices (0-dimensional objects, the variants themselves), transmission acts on 2-simplices (triangles, the three-way relationships), and the change in mean trait is the sum of their contributions.
+
+This reformulation carries a specific consequence. The \textit{harmonic residue}---the component of evolution that neither a fitness landscape (selection) nor a transmission map (reducible admixture) can account for---has dimension equal to $\beta_1$ of the transmission nerve. In other words, $\beta_1$ is not just a data descriptor. It is what is \textit{left over} after the classical forces of evolution have done their work. This is the formal statement behind the paper's claim that $\beta_1$ is the correct observable for reticulate evolution, and a numerical check in the SI verifies it to machine precision.
+
+This does not supersede the Price equation. It extends it. It says that Price's identity, which Price himself stated as an ungeometric algebraic relation, has a geometric structure we did not previously notice: the terms live on different-dimensional pieces of a simplicial complex, and the residue after classical accounting is topological. For theoretical population genetics, this is new territory. For empirical work, it means that the Betti numbers one measures in data have a principled status: they are not arbitrary features but the natural observables of the harmonic part of the evolutionary flow.
+
+\subsection{What we see when we see evolution}
+
+The deepest change, however, is a change in what counts as observable. Lewontin \citep{lewontin1972, lewontin1974} argued half a century ago that the key problem for evolutionary biology was finding a representation of genetic variation that was richer than summary statistics but more structured than raw sequence data. Wright \citep{wright1932} argued that the adaptive landscape---the geometric object describing how fitness varies across genotypes---should be the central image of evolution, but he had no way of measuring it from data. Kimura's neutral theory \citep{kimura1983} and its successors quantified how much of observed variation was selectively inert, but did not provide an image of how the variation was organized. Topological data analysis does not answer all of these demands at once, but it answers a subset of them concretely. It gives a coordinate-free representation, scale-aware, robust to noise, directly interpretable in evolutionary terms, and quantitatively comparable across systems. A malaria population, an Arabidopsis population, and a simulated Wright--Fisher population are all measurable in the same currency.
+
+What this paper is arguing, in the end, is that evolutionary processes have shapes, that those shapes are in the data, and that we now have the tools to see them.
+
+\section{What the framework does not claim}
+
+The paper is careful about the boundary between what is proved, what is empirically supported, and what is conjectured, and this companion should be too.
+
+What is empirically supported and replicable: the cross-population variation in $\beta_1$ in the Pf7 data; the topological distinction between SP-resistant and SP-sensitive Colombian samples; the trajectory of the Cambodia sweep; the refugium-vs-expansion contrast in Arabidopsis; the monotone dose-response of $\beta_1$ to recombination rate in Wright--Fisher simulations; the near-perfect separation of reticulate and non-reticulate processes by topological features in coalescent simulations.
+
+What is formally established: the cochain reformulation of the Price equation on the Feldman--Cavalli-Sforza transmission nerve, including the Hodge decomposition and the identification $\dim \ker L_1 = \beta_1$. The numerical check in the SI verifies this identity in a non-trivial example to machine precision.
+
+What is conjectured: the full correspondence between the alphabet templates and all evolutionary processes (the TECC of the main paper). Several templates are supported only by simulation and theoretical argument, not by empirical observation. The hominid/introgression, ring-species, and other predictions outlined in the Discussion are hypotheses for future datasets, not current results. The harmonic-invariance claim for the full nonlinear Price--FCS flow is proved only for the linearised flow; the nonlinear extension is a conjecture.
+
+What remains open: rate equations for how the Betti numbers evolve under each evolutionary force; a Kolmogorov forward equation for the joint distribution of $(\beta_0, \beta_1, \beta_2)$ under composite processes; a full accounting of the quantitative relationship between recombination rates and topological persistence. These are the natural next steps for theoretical population genetics to take up.
+
+\section{Further reading}
+
+The main paper develops these ideas formally and carries the full bibliography. A reader wanting to go deeper has a few natural starting points. For the foundational result that recombination creates loops in the Vietoris--Rips filtration, the original paper is Chan, Carlsson, and Rabad\'an \citep{chan2013}; the quantitative refinement is in Lesnick and Rabad\'an \citep{lesnick2020}. For the Mapper algorithm as a framework for biological-data topology, Singh et al.\ \citep{singh2007} is the original source and Lum et al.\ \citep{lum2013} is the paper that established its vocabulary across biology. For our own group's prior work on genomic-epidemiology Mapper and the Point Intersection Network, see Knudson et al.\ \citep{knudson2020}. For the Price equation in its original form, Price's two papers \citep{price1970, price1972} remain the clearest statements. For the Feldman--Cavalli-Sforza framework of cultural transmission, \citet{cavalli1981} is the book and \citet{feldman1996} the follow-up. For the Colombian and Cambodian malaria contexts, \citet{corredor2010}, \citet{carrasquilla2022}, and \citet{cardenas2022} are the key references. For the Arabidopsis 1001 Genomes project, the consortium paper \citep{1001g2016} is canonical.
+
+The computational tools used are freely available: Ripser for persistent-homology computation \citep{ripser}, the kmapper library for the Mapper algorithm, and the MalariaGEN Pf7 and Arabidopsis 1001 Genomes data are both open-access. All analysis code for this paper is distributed alongside it.
+
+\vspace{1em}
+\hrule
+\vspace{0.5em}
+\small\textit{This companion was prepared as a supplementary narrative to accompany the main manuscript. It is intended to be read by scientists outside topological data analysis who want the implications of the findings rather than the methods, and by students or generalists who want a way in to the full paper.}
+
+\begin{thebibliography}{50}
+
+\bibitem[1001 Genomes Consortium(2016)]{1001g2016}
+1001 Genomes Consortium. 1{,}135 genomes reveal the global pattern of polymorphism in \emph{Arabidopsis thaliana}. \emph{Cell}. 2016;166:481--491.
+
+\bibitem[Arabidopsis 1001 Genomes(2016)]{arabidopsis1001g}
+Alonso-Blanco C, Andrade J, Becker C, et al. 1{,}135 genomes reveal the global pattern of polymorphism in \emph{Arabidopsis thaliana}. \emph{Cell}. 2016;166:481--491.
+
+\bibitem[C\'ardenas et al.(2022)]{cardenas2022}
+C\'ardenas P, Corredor V, Santos-Vega M. Genomic epidemiological models describe pathogen evolution across fitness valleys. \emph{Science Advances}. 2022;8:eabo0173.
+
+\bibitem[Carrasquilla et al.(2022)]{carrasquilla2022}
+Carrasquilla M, Early AM, Taylor AR, et al. Resolving drug selection and migration in an inbred South American \emph{Plasmodium falciparum} population with identity-by-descent analysis. \emph{PLoS Pathog}. 2022;18:e1010993.
+
+\bibitem[Cavalli-Sforza and Feldman(1981)]{cavalli1981}
+Cavalli-Sforza LL, Feldman MW. \emph{Cultural transmission and evolution: a quantitative approach}. Princeton University Press; 1981.
+
+\bibitem[Chan et al.(2013)]{chan2013}
+Chan JM, Carlsson G, Rabad\'an R. Topology of viral evolution. \emph{Proc Natl Acad Sci}. 2013;110:18566--18571.
+
+\bibitem[Conway et al.(1999)]{conway1999}
+Conway DJ, et al. High recombination rate in natural populations of \emph{Plasmodium falciparum}. \emph{Proc Natl Acad Sci}. 1999;96:4506--4511.
+
+\bibitem[Corredor et al.(2010)]{corredor2010}
+Corredor V, Murillo C, Echeverry DF, et al. Origin and dissemination across the Colombian Andes of sulfadoxine-pyrimethamine resistance in \emph{P.~falciparum}. \emph{Antimicrob Agents Chemother}. 2010;54:3121--3125.
+
+\bibitem[Doolittle(1999)]{doolittle1999}
+Doolittle WF. Phylogenetic classification and the universal tree. \emph{Science}. 1999;284:2124--2129.
+
+\bibitem[Feged-Rivadeneira et al.(2018)]{feged2018malaria}
+Feged-Rivadeneira A, \'Angel A, Gonz\'alez-Casabianca F, Rivera C. Malaria intensity in Colombia by regions and populations. \emph{PLoS ONE}. 2018;13:e0203673.
+
+\bibitem[Feged-Rivadeneira et al.(2021)]{feged2021leticia}
+Feged-Rivadeneira A, et al. Genomic epidemiology of SARS-CoV-2 in the Colombian Amazon basin. \emph{PLoS Negl Trop Dis}. 2021;15:e0009327.
+
+\bibitem[Feldman and Laland(1996)]{feldman1996}
+Feldman MW, Laland KN. Gene-culture coevolutionary theory. \emph{Trends Ecol Evol}. 1996;11:453--457.
+
+\bibitem[Fran\c{c}ois et al.(2008)]{francois2008}
+Fran\c{c}ois O, Blum MGB, Jakobsson M, Rosenberg NA. Demographic history of European populations of \emph{Arabidopsis thaliana}. \emph{PLoS Genet}. 2008;4:e1000075.
+
+\bibitem[Hatcher(2002)]{hatcher2002}
+Hatcher A. \emph{Algebraic topology}. Cambridge University Press; 2002.
+
+\bibitem[Huson and Bryant(2006)]{huson2006}
+Huson DH, Bryant D. Application of phylogenetic networks in evolutionary studies. \emph{Mol Biol Evol}. 2006;23:254--267.
+
+\bibitem[Kimura(1983)]{kimura1983}
+Kimura M. \emph{The neutral theory of molecular evolution}. Cambridge; 1983.
+
+\bibitem[Knudson et al.(2020)]{knudson2020}
+Knudson A, Gonz\'alez-Casabianca F, Feged-Rivadeneira A, et al. Spatio-temporal dynamics of \emph{P.~falciparum} transmission in the Colombian Pacific. \emph{Sci Rep}. 2020;10:3756.
+
+\bibitem[Lesnick et al.(2020)]{lesnick2020}
+Lesnick M, Rabad\'an R, Rosenbloom DIS. Quantifying genetic innovation. \emph{SIAM J Appl Algebra Geom}. 2020;4:141--184.
+
+\bibitem[Lewontin(1972)]{lewontin1972}
+Lewontin RC. The apportionment of human diversity. \emph{Evol Biol}. 1972;6:381--398.
+
+\bibitem[Lewontin(1974)]{lewontin1974}
+Lewontin RC. \emph{The genetic basis of evolutionary change}. Columbia University Press; 1974.
+
+\bibitem[Lum et al.(2013)]{lum2013}
+Lum PY, et al. Extracting insights from the shape of complex data using topology. \emph{Sci Rep}. 2013;3:1236.
+
+\bibitem[MalariaGEN(2023)]{malariagen2023}
+MalariaGEN. Pf7: an open dataset of \emph{Plasmodium falciparum} genome variation in 20{,}000 worldwide samples. \emph{Wellcome Open Res}. 2023;8:22.
+
+\bibitem[Maynard Smith(1978)]{maynardsmith1978}
+Maynard Smith J. \emph{The evolution of sex}. Cambridge University Press; 1978.
+
+\bibitem[Ochman et al.(2000)]{ochman2000}
+Ochman H, Lawrence JG, Groisman EA. Lateral gene transfer and the nature of bacterial innovation. \emph{Nature}. 2000;405:299--304.
+
+\bibitem[Otto and Lenormand(2002)]{otto2002}
+Otto SP, Lenormand T. Resolving the paradox of sex and recombination. \emph{Nat Rev Genet}. 2002;3:252--261.
+
+\bibitem[Price(1970)]{price1970}
+Price GR. Selection and covariance. \emph{Nature}. 1970;227:520--521.
+
+\bibitem[Price(1972)]{price1972}
+Price GR. Extension of covariance selection mathematics. \emph{Ann Hum Genet}. 1972;35:485--490.
+
+\bibitem[Bauer(2021)]{ripser}
+Bauer U. Ripser: efficient Vietoris--Rips persistence barcodes. \emph{J Appl Comput Topol}. 2021;5:391--423.
+
+\bibitem[Singh et al.(2007)]{singh2007}
+Singh G, M\'emoli F, Carlsson GE. Topological methods for high dimensional data sets. In: \emph{SPBG}. 2007. p.~91--100.
+
+\bibitem[Steel and Lowen(2014)]{steel2014}
+Steel J, Lowen AC. Influenza A virus reassortment. \emph{Curr Top Microbiol Immunol}. 2014;385:377--401.
+
+\bibitem[Wright(1932)]{wright1932}
+Wright S. The roles of mutation, inbreeding, crossbreeding, and selection in evolution. \emph{Proc Sixth Int Congress Genet}. 1932;1:356--366.
+
+\end{thebibliography}
+
+\end{document}

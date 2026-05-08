@@ -1,0 +1,401 @@
+index,sample_id,name,country_code,country,continent,latitude,longitude,admixed_group,CS_number
+0,88,CYR,FRA,France,Europe,47.4,0.683333,Western Europe,CS76790
+1,108,LDV-18,FRA,France,Europe,48.5167,-4.06667,Western Europe,CS77013
+2,265,PYL-6,FRA,France,Europe,44.65,-1.16667,Admixed,CS77198
+3,470,BRR4,USA,United States,North America,40.8313,-87.735,Germany,CS78943
+4,484,BRR23,USA,United States,North America,40.8313,-87.735,Germany,CS78945
+5,546,LI-WP-041,USA,United States,North America,40.9076,-73.2089,Germany,CS78950
+6,630,LI-OF-065,USA,United States,North America,40.7777,-72.9069,Western Europe,CS77036
+7,681,LI-RR-097,USA,United States,North America,40.9447,-72.8615,Germany,CS78953
+8,728,LI-SET-019,USA,United States,North America,40.9352,-73.114,Germany,CS78956
+9,742,LI-SET-036,USA,United States,North America,40.9352,-73.114,Germany,CS78957
+10,763,Kar-1,KGZ,Kyrgyzstan,Asia,42.3,74.3667,Asia,CS76522
+11,765,Sus-1,KGZ,Kyrgyzstan,Asia,42.1833,73.4,Asia,CS76607
+12,997,Ale-Stenar-56-14,SWE,Sweden,Europe,55.3833,14.05,South Sweden,CS76653
+13,1061,Brösarp-11-135,SWE,Sweden,Europe,55.7167,14.1333,South Sweden,CS76727
+14,1254,Tos-82-387,SWE,Sweden,Europe,59.4333,17.0167,North Sweden,CS77379
+15,1313,Ängsö-59-422,SWE,Sweden,Europe,59.5667,16.8667,Admixed,CS77658
+16,1612,Brn-10,USA,United States,North America,41.9,-86.583,Germany,CS78962
+17,1676,Haz-2,USA,United States,North America,41.879,-86.607,Germany,CS78966
+18,1684,Haz-10,USA,United States,North America,41.879,-86.607,Germany,CS78967
+19,1793,L-R-5,USA,United States,North America,41.847,-86.67,Germany,CS78972
+20,1829,Mdn-1,USA,United States,North America,42.051,-86.509,Germany,CS77077
+21,1852,MNF-Pot-15,USA,United States,North America,43.595,-86.2657,Germany,CS78979
+22,1925,MNF-Che-2,USA,United States,North America,43.5251,-86.1843,Germany,CS77096
+23,1943,MNF-Che-49,USA,United States,North America,43.5251,-86.1843,Germany,CS78981
+24,2016,MNF-Pin-39,USA,United States,North America,43.5356,-86.1788,Admixed,CS77098
+25,2031,Map-8,USA,United States,North America,42.166,-86.412,Germany,CS78983
+26,2053,Map-35,USA,United States,North America,42.166,-86.412,Germany,CS78984
+27,2057,Map-42,USA,United States,North America,42.166,-86.412,Germany,CS77732
+28,2141,MSGA-61,USA,United States,North America,43.2749,-86.0891,Germany,CS78989
+29,2166,Paw-20,USA,United States,North America,42.148,-86.431,Germany,CS78991
+30,2202,Pent-23,USA,United States,North America,43.7623,-86.3929,Admixed,CS77168
+31,2239,Riv-25,USA,United States,North America,42.184,-86.382,Germany,CS78994
+32,2240,Riv-26,USA,United States,North America,42.184,-86.382,Germany,CS78995
+33,2278,SLSP-35,USA,United States,North America,43.665,-86.496,Germany,CS77255
+34,2285,SLSP-69,USA,United States,North America,43.665,-86.496,Germany,CS78996
+35,2286,SLSP-67,USA,United States,North America,43.665,-86.496,Germany,CS78997
+36,2317,Ste-40,USA,United States,North America,42.03,-86.514,Admixed,CS77278
+37,2412,Yng-53,USA,United States,North America,41.865,-86.646,Germany,CS78999
+38,4840,UKSW06-240,UK,United Kingdom,Europe,50.4,-4.9,Western Europe,CS79000
+39,5023,UKSE06-118,UK,United Kingdom,Europe,51.3,0.5,Western Europe,CS78799
+40,5151,UKSE06-325,UK,United Kingdom,Europe,52.2,-1.7,Admixed,CS78801
+41,5165,UKSE06-362,UK,United Kingdom,Europe,51.3,0.4,Admixed,CS78802
+42,5210,UKSE06-432,UK,United Kingdom,Europe,51.2,0.3,Western Europe,CS78803
+43,5236,UKSE06-470,UK,United Kingdom,Europe,51.2,0.4,Western Europe,CS78804
+44,5249,UKSE06-491,UK,United Kingdom,Europe,51.2,0.3,Western Europe,CS79003
+45,5253,UKSE06-500,UK,United Kingdom,Europe,51.1,0.6,Western Europe,CS78805
+46,5276,UKSE06-533,UK,United Kingdom,Europe,51.3,1.1,Western Europe,CS78806
+47,5349,UKSE06-639,UK,United Kingdom,Europe,51.1,0.4,Western Europe,CS78807
+48,5395,UKNW06-102,UK,United Kingdom,Europe,54.4,-3,Western Europe,CS79005
+49,5644,UKNW06-481,UK,United Kingdom,Europe,54.4,-2.9,Western Europe,CS78798
+50,5651,UKNW06-488,UK,United Kingdom,Europe,54.4,-2.9,Western Europe,CS79006
+51,5748,Kil-0,UK,United Kingdom,Europe,56,-4.4,Germany,CS78784
+52,5768,UKID63,UK,United Kingdom,Europe,54.1,-1.5,Admixed,CS78786
+53,5772,Set-1,UK,United Kingdom,Europe,54.1,-2.3,Admixed,CS78787
+54,5776,UKID71,UK,United Kingdom,Europe,52.9,-1.3,Western Europe,CS79009
+55,5798,UKID93,UK,United Kingdom,Europe,53.1,-3.3,Western Europe,CS79010
+56,5800,UKID96,UK,United Kingdom,Europe,57.4,-5.5,Germany,CS78791
+57,5811,UKID107,UK,United Kingdom,Europe,52.9,-3.1,Admixed,CS78778
+58,5822,UKID116,UK,United Kingdom,Europe,56.7333,-5.98333,Admixed,CS78780
+59,5831,App1-14,SWE,Sweden,Europe,56.3333,15.9667,South Sweden,CS76668
+60,5832,App1-16,SWE,Sweden,Europe,56.3333,15.9667,South Sweden,CS76669
+61,5836,Boo2-3,SWE,Sweden,Europe,55.86,13.51,South Sweden,CS77906
+62,5837,Bor-1,CZE,Czechia,Europe,49.4013,16.2326,Central Europe,CS76453
+63,5865,Dra1-4,SWE,Sweden,Europe,55.76,14.12,South Sweden,CS76809
+64,5867,Dra2-1,SWE,Sweden,Europe,55.76,14.12,South Sweden,CS76810
+65,5893,DraIV 1-11,CZE,Czechia,Europe,49.4112,16.2815,Central Europe,CS76816
+66,5950,DraIV 5-12,CZE,Czechia,Europe,49.4112,16.2815,Central Europe,CS76820
+67,5984,DraIV 6-13,CZE,Czechia,Europe,49.4112,16.2815,Central Europe,CS76822
+68,5993,DraIV 6-22,CZE,Czechia,Europe,49.4112,16.2815,Central Europe,CS76823
+69,6011,Eden-6,SWE,Sweden,Europe,62.877,18.177,North Sweden,CS76828
+70,6016,Eds-1,SWE,Sweden,Europe,62.9,18.4,North Sweden,CS76834
+71,6019,Fjä1-2,SWE,Sweden,Europe,56.06,14.29,South Sweden,CS76860
+72,6023,Fly2-1,SWE,Sweden,Europe,55.7509,13.3712,South Sweden,CS76863
+73,6025,Gro-3,SWE,Sweden,Europe,62.6437,17.7339,North Sweden,CS76889
+74,6035,Hov1-10,SWE,Sweden,Europe,56.1,13.74,South Sweden,CS76931
+75,6036,Hov3-2,SWE,Sweden,Europe,56.1,13.74,South Sweden,CS76934
+76,6038,Hov3-5,SWE,Sweden,Europe,56.1,13.74,South Sweden,CS76935
+77,6042,Lom1-1,SWE,Sweden,Europe,56.09,13.9,Admixed,CS77048
+78,6043,Löv-1,SWE,Sweden,Europe,62.801,18.079,North Sweden,CS77049
+79,6069,Nyl-7,SWE,Sweden,Europe,62.9513,18.2763,North Sweden,CS77137
+80,6073,ÖMö1-7,SWE,Sweden,Europe,56.1481,15.8155,South Sweden,CS77147
+81,6074,Ör-1,SWE,Sweden,Europe,56.4573,16.1308,South Sweden,CS77150
+82,6077,Rev-3,SWE,Sweden,Europe,55.6942,13.4504,South Sweden,CS78030
+83,6087,Stu-2,SWE,Sweden,Europe,56.4666,16.1284,South Sweden,CS78033
+84,6094,T1040,SWE,Sweden,Europe,55.6494,13.2147,South Sweden,CS77290
+85,6095,T1050,SWE,Sweden,Europe,55.6486,13.2161,South Sweden,CS78039
+86,6096,T1060,SWE,Sweden,Europe,55.6472,13.2225,South Sweden,CS78040
+87,6097,T1070,SWE,Sweden,Europe,55.6481,13.2264,South Sweden,CS77291
+88,6098,T1080,SWE,Sweden,Europe,55.6561,13.2178,South Sweden,CS77292
+89,6101,T1120,SWE,Sweden,Europe,55.6,13.2,South Sweden,CS78045
+90,6102,T1130,SWE,Sweden,Europe,55.6,13.2,South Sweden,CS77295
+91,6112,T540,SWE,Sweden,Europe,55.7967,13.1044,South Sweden,CS77303
+92,6115,T580,SWE,Sweden,Europe,55.8,13.1367,South Sweden,CS77306
+93,6123,T680,SWE,Sweden,Europe,55.8369,13.3033,South Sweden,CS78064
+94,6131,T780,SWE,Sweden,Europe,55.8369,13.3181,South Sweden,CS77315
+95,6132,T790,SWE,Sweden,Europe,55.8386,13.3186,South Sweden,CS77316
+96,6133,T800,SWE,Sweden,Europe,55.8364,13.2906,South Sweden,CS77317
+97,6136,T840,SWE,Sweden,Europe,55.9336,13.5519,South Sweden,CS77319
+98,6141,T890,SWE,Sweden,Europe,55.9414,13.5542,South Sweden,CS78079
+99,6142,T900,SWE,Sweden,Europe,55.9428,13.5558,South Sweden,CS77323
+100,6154,TAA 04,SWE,Sweden,Europe,62.6422,17.7406,North Sweden,CS77330
+101,6163,TAA 14,SWE,Sweden,Europe,62.6425,17.7356,North Sweden,CS77331
+102,6172,TÅD 04,SWE,Sweden,Europe,62.8717,18.3436,North Sweden,CS77335
+103,6173,TÅD 05,SWE,Sweden,Europe,62.8717,18.3419,North Sweden,CS77336
+104,6189,TDr-2,SWE,Sweden,Europe,55.7686,14.1383,South Sweden,CS77351
+105,6191,TDr-4,SWE,Sweden,Europe,55.7689,14.1375,South Sweden,CS77352
+106,6193,TDr-7,SWE,Sweden,Europe,55.7694,14.1347,South Sweden,CS77354
+107,6195,TDr-9,SWE,Sweden,Europe,55.7708,14.1342,South Sweden,CS77356
+108,6201,TDr-16,SWE,Sweden,Europe,55.7719,14.1211,South Sweden,CS77348
+109,6202,TDr-17,SWE,Sweden,Europe,55.7717,14.1206,South Sweden,CS77349
+110,6220,TGR 01,SWE,Sweden,Europe,62.806,18.1896,North Sweden,CS77365
+111,6235,TOM 01,SWE,Sweden,Europe,62.9611,18.3589,North Sweden,CS77372
+112,6240,TOM 06,SWE,Sweden,Europe,62.9622,18.35,North Sweden,CS77375
+113,6242,Tomegap-2,SWE,Sweden,Europe,55.7,13.2,South Sweden,CS77377
+114,6276,TV-30,SWE,Sweden,Europe,55.5796,14.3336,Germany,CS78769
+115,6396,UduI 4-9,CZE,Czechia,Europe,49.2771,16.6314,Central Europe,CS78776
+116,6739,CSHL-15,USA,United States,North America,40.8585,-73.4675,Germany,CS79011
+117,6749,FM-10,USA,United States,North America,42.4489,-76.5072,Germany,CS79013
+118,6806,HS-17,USA,United States,North America,42.373,-71.0627,Germany,CS79016
+119,6904,Br-0,CZE,Czechia,Europe,49.2,16.6166,Western Europe,CS76455
+120,6917,Fäb-2,SWE,Sweden,Europe,63.0165,18.3174,North Sweden,CS76850
+121,6926,Kin-0,USA,United States,North America,44.46,-85.37,Western Europe,CS76527
+122,6932,Ler-1,GER,Germany,Europe,47.984,10.8719,Admixed,CS77021
+123,6940,Mz-0,GER,Germany,Europe,50.3,8.3,Germany,CS76557
+124,6951,Pu2-23,CZE,Czechia,Europe,49.42,16.36,Central Europe,CS76579
+125,6956,Pu2-7,CZE,Czechia,Europe,49.42,16.36,Central Europe,CS76580
+126,6959,Rennes-1,FRA,France,Europe,48.5,-1.41,Western Europe,CS77210
+127,6961,Se-0,ESP,Spain,Europe,38.3333,-3.53333,Spain,CS76597
+128,6966,Sq-1,UK,United Kingdom,Europe,51.4083,-0.6383,Western Europe,CS77266
+129,6969,Tamm-27,FIN,Finland,Europe,60,23.5,North Sweden,CS77341
+130,6971,Ts-5,ESP,Spain,Europe,41.7194,2.93056,Spain,CS77388
+131,6973,Ull2-3,SWE,Sweden,Europe,56.0648,13.9707,Germany,CS78817
+132,6979,Wei-0,SUI,Switzerland,Europe,47.25,8.26,Central Europe,CS76628
+133,6982,Wt-5,GER,Germany,Europe,52.3,9.3,Germany,CS76632
+134,6989,Alst-1,UK,United Kingdom,Europe,54.8,-2.4333,Western Europe,CS76432
+135,6992,Ang-0,BEL,Belgium,Europe,50.3,5.3,Admixed,CS76436
+136,7000,Aa-0,GER,Germany,Europe,50.9167,9.57073,Germany,CS76428
+137,7002,Baa-1,NED,Netherlands,Europe,51.3333,6.1,Germany,CS76442
+138,7008,Benk-1,NED,Netherlands,Europe,52,5.675,Germany,CS76447
+139,7025,Bl-1,ITA,Italy,Europe,44.5041,11.3396,Central Europe,CS76450
+140,7058,Bur-0,IRL,Ireland,Europe,53.08,-9.07555556,Admixed,CS76734
+141,7061,Cal-0,UK,United Kingdom,Europe,53.2699,-1.64293,Admixed,CS76460
+142,7096,Di-G,FRA,France,Europe,47.3239,5.04278,Admixed,CS76472
+143,7107,Durh-1,UK,United Kingdom,Europe,54.7761,-1.5733,Western Europe,CS76477
+144,7111,Edi-0,UK,United Kingdom,Europe,55.9494,-3.16028,Admixed,CS76831
+145,7119,En-2,GER,Germany,Europe,50,8.5,Germany,CS76481
+146,7125,Er-0,GER,Germany,Europe,49.5955,11.0087,Germany,CS78898
+147,7126,Es-0,FIN,Finland,Europe,60.1997,24.5682,Admixed,CS76484
+148,7130,Et-0,FRA,France,Europe,44.6447,2.56481,Western Europe,CS76486
+149,7133,Fr-2,GER,Germany,Europe,50.1102,8.6822,Germany,CS76489
+150,7165,Hn-0,GER,Germany,Europe,51.3472,8.28844,Germany,CS76513
+151,7202,Kb-0,GER,Germany,Europe,50.1797,8.50861,Germany,CS76524
+152,7203,Krot-0,GER,Germany,Europe,49.631,11.5722,Central Europe,CS76534
+153,7236,Litva,LTU,Lithuania,Europe,,,Central Europe,CS76543
+154,7258,Nw-0,GER,Germany,Europe,50.5,8.5,Germany,CS76564
+155,7273,No-0,GER,Germany,Europe,51.0581,13.2995,Central Europe,CS77128
+156,7287,Ove-0,GER,Germany,Europe,53.3422,8.42255,Germany,CS76569
+157,7288,Oy-0,NOR,Norway,Europe,60.385543,6.193019,Admixed,CS77156
+158,7296,Petergof,RUS,Russian Federation,Europe,59,29,Central Europe,CS77170
+159,7314,Ragl-1,UK,United Kingdom,Europe,54.3512,-3.41697,Admixed,CS76583
+160,7337,Si-0,GER,Germany,Europe,50.8738,8.02341,Germany,CS76601
+161,7343,Sp-0,GER,Germany,Europe,52.5339,13.181,South Sweden,CS76603
+162,7347,Stw-0,RUS,Russian Federation,Europe,52,36,Central Europe,CS76605
+163,7350,Tac-0,USA,United States,North America,47.2413,-122.459,Central Europe,CS76609
+164,7354,Ting-1,SWE,Sweden,Europe,56.5,14.9,South Sweden,CS76612
+165,7356,Tol-0,USA,United States,North America,41.6639,-83.5553,Germany,CS76614
+166,7373,Tsu-0,JPN,Japan,Asia,34.43,136.31,Admixed,CS77389
+167,7378,Uk-1,GER,Germany,Europe,48.0333,7.7667,Admixed,CS76620
+168,7382,Utrecht,NED,Netherlands,Europe,52.0918,5.1145,Admixed,CS76622
+169,7383,Van-0,CAN,Canada,North America,49.2655,-123.206,Western Europe,CS76623
+170,7396,Ws-0.2,RUS,Russian Federation,Europe,52.3,30,Central Europe,CS78857
+171,7404,Wc-1,GER,Germany,Europe,52.6,10.0667,Admixed,CS76627
+172,7411,Wl-0,GER,Germany,Europe,47.9299,10.8134,Central Europe,CS76630
+173,7413,Wil-2,LTU,Lithuania,Europe,54.6833,25.3167,Central Europe,CS78856
+174,7415,Wu-0,GER,Germany,Europe,49.7878,9.9361,Germany,CS78858
+175,7416,Yo-0,USA,United States,North America,37.45,-119.35,Germany,CS76633
+176,7417,Zu-0,SUI,Switzerland,Europe,47.3667,8.55,Western Europe,CS78880
+177,7418,Zu-1,SUI,Switzerland,Europe,47.3667,8.55,Admixed,CS78881
+178,7427,Ko-2,DEN,Denmark,Europe,,,Central Europe,CS76531
+179,7475,KEN,USA,United States,North America,41.767,-72.677,Germany,CS79021
+180,7515,RRS-10,USA,United States,North America,41.5609,-86.4251,Germany,CS76592
+181,7516,Vår2-1,SWE,Sweden,Europe,55.58,14.334,Germany,CS78830
+182,7525,Rmx-A180,USA,United States,North America,42.036,-86.511,Germany,CS77218
+183,7529,627RMX-1MN4,USA,United States,North America,42.0333,-86.5128,Germany,CS79022
+184,7947,PNA3.40,USA,United States,North America,42.0945,-86.3253,Germany,CS77184
+185,8171,RMX4.118,USA,United States,North America,42.036,-86.511,Germany,CS79029
+186,8214,Gy-0,FRA,France,Europe,49,2,Western Europe,CS78901
+187,8222,Lis-2,SWE,Sweden,Europe,56.0328,14.775,South Sweden,CS77043
+188,8227,THÖ 03,SWE,Sweden,Europe,62.7989,17.9103,North Sweden,CS77367
+189,8236,HSm,CZE,Czechia,Europe,49.33,15.76,Central Europe,CS76941
+190,8239,PHW-3,GER,Germany,Europe,51,7,Germany,CS76976
+191,8240,Kulturen-1,SWE,Sweden,Europe,55.705,13.196,South Sweden,CS76987
+192,8243,PHW-2,ITA,Italy,Europe,43.7703,11.2547,Western Europe,CS77173
+193,8244,PHW-34,FRA,France,Europe,48.6103,2.3086,Western Europe,CS77174
+194,8246,NC-6,USA,United States,North America,35,-79.18,Germany,CS77124
+195,8249,Vimmerby,SWE,Sweden,Europe,57.7,15.8,South Sweden,CS78845
+196,8258,Bå4-1,SWE,Sweden,Europe,56.4,12.9,South Sweden,CS76677
+197,8283,Dra3-1,SWE,Sweden,Europe,55.76,14.12,South Sweden,CS76811
+198,8285,DraIII-1,CZE,Czechia,Europe,49.4112,16.2815,Central Europe,CS76815
+199,8297,Ge-0,SUI,Switzerland,Europe,46.5,6.08,Western Europe,CS76875
+200,8306,Hov4-1,SWE,Sweden,Europe,56.1,13.74,South Sweden,CS76936
+201,8326,Lis-1,SWE,Sweden,Europe,56.0328,14.775,South Sweden,CS77042
+202,8357,Pla-0,ESP,Spain,Europe,41.5,2.25,Spain,CS76573
+203,8365,Rak-2,CZE,Czechia,Europe,49,16,Central Europe,CS77201
+204,8366,Rd-0,GER,Germany,Europe,50.5,8.5,Admixed,CS76584
+205,8376,Sanna-2,SWE,Sweden,Europe,62.69,18,North Sweden,CS77234
+206,8386,Sr:5,SWE,Sweden,Europe,58.9,11.2,Central Europe,CS77268
+207,8426,Ull1-1,SWE,Sweden,Europe,56.06,13.97,South Sweden,CS78816
+208,8427,Ull2-13,SWE,Sweden,Europe,56.0648,13.9707,South Sweden,CS78552
+209,8483,LP3413.53,USA,United States,North America,41.6862,-86.8513,Germany,CS79031
+210,9067,Xan-3,AZE,Azerbaijan,Asia,38.6536,48.7992,"Italy, Balkan and Caucasus",CS78860
+211,9069,Xan-5,AZE,Azerbaijan,Asia,38.6536,48.7992,"Italy, Balkan and Caucasus",CS78861
+212,9079,Lerik2-1,AZE,Azerbaijan,Asia,38.7833,48.5517,"Italy, Balkan and Caucasus",CS77025
+213,9089,Nar-3,AZE,Azerbaijan,Asia,38.9522,48.925,"Italy, Balkan and Caucasus",CS77119
+214,9099,Istisu-9,AZE,Azerbaijan,Asia,38.9786,48.5594,"Italy, Balkan and Caucasus",CS76953
+215,9103,Lag1-5,GEO,Georgia,Asia,41.8296,46.2831,"Italy, Balkan and Caucasus",CS77000
+216,9104,Lag1-6,GEO,Georgia,Asia,41.8296,46.2831,"Italy, Balkan and Caucasus",CS77001
+217,9115,Lag2-10,GEO,Georgia,Asia,41.8296,46.2831,"Italy, Balkan and Caucasus",CS77004
+218,9128,Yeg-2,ARM,Armenia,Asia,39.8692,45.3622,Asia,CS78864
+219,9130,Yeg-4,ARM,Armenia,Asia,39.8692,45.3622,Asia,CS78865
+220,9131,Yeg-5,ARM,Armenia,Asia,39.8692,45.3622,Asia,CS78866
+221,9133,Yeg-7,ARM,Armenia,Asia,39.8692,45.3622,Asia,CS78867
+222,9312,Ullapool-8,UK,United Kingdom,Europe,57.9,-5.1525,Western Europe,CS78821
+223,9332,Bar 1,SWE,Sweden,Europe,62.8698,18.381,North Sweden,CS76688
+224,9336,Bön 1,SWE,Sweden,Europe,62.8794,18.4473,Admixed,CS76715
+225,9343,Dju-1,SWE,Sweden,Europe,57.3089,18.1512,Admixed,CS78896
+226,9352,Död 2,SWE,Sweden,Europe,57.2608,16.3675,South Sweden,CS76797
+227,9353,Död 3,SWE,Sweden,Europe,57.2608,16.3675,South Sweden,CS76798
+228,9370,EkS 3,SWE,Sweden,Europe,57.6781,14.9986,South Sweden,CS79035
+229,9371,FäL 1,SWE,Sweden,Europe,63.016,18.3175,North Sweden,CS76852
+230,9380,FlyA 3,SWE,Sweden,Europe,55.7488,13.3742,South Sweden,CS76865
+231,9381,Fri 1,SWE,Sweden,Europe,55.8106,14.2091,Admixed,CS76868
+232,9390,Hadd-1,SWE,Sweden,Europe,57.3263,15.8979,South Sweden,CS78659
+233,9394,Hag-2,SWE,Sweden,Europe,56.5804,16.4063,Admixed,CS76907
+234,9395,Hal-1,SWE,Sweden,Europe,57.5089,15.0105,South Sweden,CS76908
+235,9408,Kal 1,SWE,Sweden,Europe,56.047,13.9519,South Sweden,CS76959
+236,9412,Kor 3,SWE,Sweden,Europe,57.2746,16.1494,South Sweden,CS76981
+237,9437,Puk-2,SWE,Sweden,Europe,56.1633,14.6806,South Sweden,CS77195
+238,9453,Stenk-2,SWE,Sweden,Europe,57.8009,18.5162,South Sweden,CS77274
+239,9455,Stenk-4,SWE,Sweden,Europe,57.8009,18.5162,South Sweden,CS77276
+240,9476,VårA 1,SWE,Sweden,Europe,55.5796,14.3336,Germany,CS78832
+241,9503,11C1,UK,United Kingdom,Europe,55.8877,-3.21072,Western Europe,CS76640
+242,9506,IP-Alo-0,POR,Portugal,Europe,40.11,-7.47,Admixed,CS76662
+243,9508,IP-Mos-1,POR,Portugal,Europe,40.04,-7.11,Admixed,CS77108
+244,9509,IP-Reg-0,POR,Portugal,Europe,39.29,-7.4,Spain,CS77207
+245,9511,IP-Vav-0,POR,Portugal,Europe,38.53,-8.02,Spain,CS78835
+246,9513,IP-Adc-5,ESP,Spain,Europe,38.77,-4.07,Admixed,CS76646
+247,9528,IP-Cal-0,ESP,Spain,Europe,40.94,-1.37,Spain,CS78890
+248,9532,IP-Cdo-0,ESP,Spain,Europe,42.23,-4.64,Spain,CS76762
+249,9534,IP-Cmo-3,ESP,Spain,Europe,40.05,-4.65,Spain,CS76774
+250,9536,IP-Cor-0,ESP,Spain,Europe,40.83,-2,Admixed,CS76782
+251,9540,IP-Elb-0,ESP,Spain,Europe,41.81,2.34,Spain,CS76838
+252,9543,IP-Gra-0,ESP,Spain,Europe,36.77,-5.39,Relict,CS76886
+253,9544,IP-Gua-1,ESP,Spain,Europe,39.4,-5.33,Spain,CS76894
+254,9545,IP-Her-12,ESP,Spain,Europe,39.4,-5.78,Relict,CS76920
+255,9546,IP-Hom-4,ESP,Spain,Europe,40.82,-1.68,Spain,CS76929
+256,9547,IP-Hor-0,ESP,Spain,Europe,41.67,2.62,Spain,CS76930
+257,9549,IP-Hum-2,ESP,Spain,Europe,42.23,-3.69,Relict,CS76943
+258,9554,IP-Lso-0,ESP,Spain,Europe,38.86,-3.16,Relict,CS77055
+259,9565,IP-Orb-10,ESP,Spain,Europe,42.97,-1.23,Admixed,CS77152
+260,9567,IP-Pal-0,ESP,Spain,Europe,42.34,1.3,Spain,CS77159
+261,9576,IP-Rev-0,ESP,Spain,Europe,40.86,-4.11,Admixed,CS77213
+262,9582,IP-Ses-0,ESP,Spain,Europe,41.48,-1.63,Spain,CS77244
+263,9583,IP-Sne-0,ESP,Spain,Europe,37.09,-3.38,Relict,CS77258
+264,9585,IP-Svi-0,ESP,Spain,Europe,43.4,-7.39,Western Europe,CS77287
+265,9586,IP-Tam-0,ESP,Spain,Europe,41.03,-3.27,Spain,CS77340
+266,9591,IP-Vad-0,ESP,Spain,Europe,42.86,-3.59,Admixed,CS78826
+267,9600,IP-Vis-0,ESP,Spain,Europe,39.85,-6.04,Relict,CS78848
+268,9601,IP-Voz-0,ESP,Spain,Europe,41.85,-1.88,Spain,CS78849
+269,9607,Panik-1,RUS,Russian Federation,Europe,53.05,52.15,Asia,CS77161
+270,9608,Karag-2,RUS,Russian Federation,Europe,51.37,59.44,Asia,CS76961
+271,9613,Balan-1,RUS,Russian Federation,Europe,55.36,61.41,"Italy, Balkan and Caucasus",CS76687
+272,9615,Parti-1,RUS,Russian Federation,Europe,52.99,52.16,Asia,CS77163
+273,9625,Kolyv-2,RUS,Russian Federation,Europe,51.31,82.59,Asia,CS76977
+274,9628,Kolyv-6,RUS,Russian Federation,Europe,51.33,82.54,Asia,CS76980
+275,9630,K-oze-3,RUS,Russian Federation,Europe,51.34,82.16,Asia,CS76958
+276,9631,Lebja-1,RUS,Russian Federation,Europe,51.65,80.79,Asia,CS77015
+277,9634,Masl-1,RUS,Russian Federation,Europe,54.13,81.31,Asia,CS77073
+278,9639,Panke-1,RUS,Russian Federation,Europe,53.82,80.31,Asia,CS77162
+279,9646,Aiell-1,ITA,Italy,Europe,39.126899,16.170188,"Italy, Balkan and Caucasus",CS76648
+280,9647,Basen-1,ITA,Italy,Europe,40.37,16.77,"Italy, Balkan and Caucasus",CS76690
+281,9649,Bivio-1,ITA,Italy,Europe,39.13,16.17,"Italy, Balkan and Caucasus",CS76713
+282,9651,Filet-1,ITA,Italy,Europe,40.68,14.87,"Italy, Balkan and Caucasus",CS76858
+283,9655,Marce-1,ITA,Italy,Europe,38.92,16.47,"Italy, Balkan and Caucasus",CS77071
+284,9659,Pigna-1,ITA,Italy,Europe,41.18,14.18,"Italy, Balkan and Caucasus",CS77177
+285,9660,Sarno-1,ITA,Italy,Europe,40.84,14.57,"Italy, Balkan and Caucasus",CS77236
+286,9661,Cimin-1,ITA,Italy,Europe,39.58,16.21,"Italy, Balkan and Caucasus",CS76771
+287,9665,Mitterberg-1-180,ITA,Italy,Europe,46.366,11.2832,Central Europe,CS78908
+288,9667,Mitterberg-1-183,ITA,Italy,Europe,46.366,11.2832,Central Europe,CS78910
+289,9668,Mitterberg-2-184,ITA,Italy,Europe,46.3668,11.2837,Central Europe,CS77085
+290,9670,Mitterberg-2-186,ITA,Italy,Europe,46.3668,11.2837,Central Europe,CS77087
+291,9671,Mitterberg-3-187,ITA,Italy,Europe,46.3668,11.2837,Central Europe,CS77088
+292,9672,Mitterberg-3-188,ITA,Italy,Europe,46.3668,11.2837,Central Europe,CS77089
+293,9673,Mitterberg-3-189,ITA,Italy,Europe,46.3668,11.2837,Central Europe,CS77090
+294,9677,Mitterberg-4-193,ITA,Italy,Europe,46.3718,11.2866,Central Europe,CS77094
+295,9680,Castelfed-1-196,ITA,Italy,Europe,46.3378,11.2928,Central Europe,CS76745
+296,9682,Castelfed-1-198,ITA,Italy,Europe,46.3378,11.2928,Central Europe,CS76747
+297,9685,Castelfed-2-201,ITA,Italy,Europe,46.3378,11.2928,Central Europe,CS76750
+298,9686,Castelfed-2-202,ITA,Italy,Europe,46.3378,11.2928,Central Europe,CS76751
+299,9693,Castelfed-3-209,ITA,Italy,Europe,46.3378,11.2928,Central Europe,CS76758
+300,9697,Dolen-1,BUL,Bulgaria,Europe,41.62,23.94,"Italy, Balkan and Caucasus",CS76802
+301,9705,Choto-1,BUL,Bulgaria,Europe,41.5,23.33,"Italy, Balkan and Caucasus",CS76769
+302,9707,Podvi-1,BUL,Bulgaria,Europe,41.57,24.84,"Italy, Balkan and Caucasus",CS77187
+303,9708,Kardz-1,BUL,Bulgaria,Europe,41.62,25.35,"Italy, Balkan and Caucasus",CS76962
+304,9713,Stara-1,BUL,Bulgaria,Europe,42.49,25.61,"Italy, Balkan and Caucasus",CS77271
+305,9716,Leska-1-44,BUL,Bulgaria,Europe,41.54,24.98,"Italy, Balkan and Caucasus",CS77030
+306,9721,Schip-1,BUL,Bulgaria,Europe,42.72,25.33,"Italy, Balkan and Caucasus",CS77239
+307,9722,Groch-1,BUL,Bulgaria,Europe,41.71,24.41,"Italy, Balkan and Caucasus",CS76890
+308,9723,Slavi-2,BUL,Bulgaria,Europe,41.42,23.67,"Italy, Balkan and Caucasus",CS77252
+309,9727,Olympia-2,GRC,Greece,Europe,37.63,21.62,Central Europe,CS77144
+310,9728,Stiav-1,SVK,Slovakia,Europe,48.46,18.9,Central Europe,CS77279
+311,9731,Stiav-3,SVK,Slovakia,Europe,48.46,18.9,Central Europe,CS77281
+312,9732,Halca-1,SVK,Slovakia,Europe,48.47,18.96,Central Europe,CS76909
+313,9735,Bela-4,SVK,Slovakia,Europe,48.47,18.94,Central Europe,CS76699
+314,9737,Ulies-1,ROU,Romania,Europe,45.95,22.62,Asia,CS78815
+315,9738,Bran-1,ROU,Romania,Europe,45.57,25.42,Admixed,CS76722
+316,9739,Toc-1,ROU,Romania,Europe,46.01,22.33,Central Europe,CS77370
+317,9743,Furni-1,ROU,Romania,Europe,45.14,25,Admixed,CS76873
+318,9745,Sij 1/96,UZB,Uzbekistan,Asia,41.45,70.05,Asia,CS77249
+319,9747,Zabar-1,SRB,Serbia,Europe,44.38,21.22,Central Europe,CS78870
+320,9749,Knjas-1,SRB,Serbia,Europe,43.54,22.29,"Italy, Balkan and Caucasus",CS76971
+321,9755,Vajug-1,SRB,Serbia,Europe,44.56,22.56,"Italy, Balkan and Caucasus",CS78828
+322,9758,Altai-5,CHN,China,Asia,47.75,88.4,Asia,CS76433
+323,9761,Bik-1,LBN,Lebanon,Asia,33.92,35.7,Central Europe,CS76449
+324,9764,Qar-8a,LBN,Lebanon,Asia,34.1,35.84,Admixed,CS76581
+325,9770,KBG2-13,GER,Germany,Europe,48.53,9.01,Central Europe,CS76966
+326,9772,Hof-1,GER,Germany,Europe,48.41,8.85,Central Europe,CS76925
+327,9776,Fell3-7,GER,Germany,Europe,48.43,8.79,Central Europe,CS76857
+328,9782,Lu3-30,GER,Germany,Europe,48.53,9.09,Central Europe,CS77057
+329,9784,Erg2-6,GER,Germany,Europe,48.5,8.8,Central Europe,CS76845
+330,9785,Ha-HBT1-2,GER,Germany,Europe,48.54,9.02,Central Europe,CS76898
+331,9791,Haes-1,GER,Germany,Europe,48.6,9.2,Central Europe,CS76914
+332,9793,Ru-N2,GER,Germany,Europe,48.57,9.16,Central Europe,CS77224
+333,9798,Ha-P2-1,GER,Germany,Europe,48.54,9.01,Central Europe,CS76902
+334,9800,Ha-S-B,GER,Germany,Europe,48.54,9.01,Central Europe,CS76903
+335,9802,Kus3-1,GER,Germany,Europe,48.51,9.11,Central Europe,CS76991
+336,9803,Muh-2,GER,Germany,Europe,48.42,8.76,Central Europe,CS77113
+337,9806,Ru-2,GER,Germany,Europe,48.56,9.16,Central Europe,CS77223
+338,9814,Fell1-10,GER,Germany,Europe,48.42,8.79,Central Europe,CS76855
+339,9817,IP-Ace-0,ESP,Spain,Europe,39.84,-6.6,Spain,CS76642
+340,9826,IP-Bor-0,ESP,Spain,Europe,42.49,-6.71,Western Europe,CS76717
+341,9828,IP-Bra-0,ESP,Spain,Europe,42.5,-6.15,Western Europe,CS76721
+342,9830,IP-Bus-0,ESP,Spain,Europe,36.97,-3.28,Admixed,CS76736
+343,9833,IP-Cha-0,ESP,Spain,Europe,40.38,-4.21,Spain,CS76764
+344,9836,IP-Cod-0,ESP,Spain,Europe,41.25,-1.32,Spain,CS76777
+345,9845,IP-Evs-0,ESP,Spain,Europe,40.48,-3.96,Spain,CS76848
+346,9846,IP-Ezc-2,ESP,Spain,Europe,42.31,-3.02,Spain,CS76849
+347,9847,IP-Fel-2,ESP,Spain,Europe,43.31,-5.7,Western Europe,CS76854
+348,9848,IP-Glo-1,ESP,Spain,Europe,40.11,-5.77,Spain,CS76879
+349,9849,IP-Gud-3,ESP,Spain,Europe,40.65,-4.11,Admixed,CS76895
+350,9850,IP-Hec-0,ESP,Spain,Europe,42.86,-0.7,Spain,CS76917
+351,9859,IP-Lro-0,ESP,Spain,Europe,40.5,-3.88,Spain,CS77054
+352,9860,IP-Lum-0,ESP,Spain,Europe,42.24,-2.62,Spain,CS77059
+353,9868,IP-Moe-0,ESP,Spain,Europe,41.78,2.37,Spain,CS77104
+354,9873,IP-Ndc-0,ESP,Spain,Europe,37.94,-5.45,Spain,CS77125
+355,9875,IP-Ovi-1,ESP,Spain,Europe,43.38,-5.87,Western Europe,CS77155
+356,9879,IP-Per-0,ESP,Spain,Europe,37.6,-1.12,Relict,CS77169
+357,9881,IP-Pie-0,ESP,Spain,Europe,40.46,-5.32,Admixed,CS77176
+358,9885,IP-Prd-0,ESP,Spain,Europe,41.14,-3.68,Spain,CS77189
+359,9886,IP-Pru-0,ESP,Spain,Europe,42.38,1.73,Spain,CS77190
+360,9887,IP-Pun-0,ESP,Spain,Europe,40.4,-4.77,Relict,CS77196
+361,9891,IP-Sal-0,ESP,Spain,Europe,41.93,2.92,Spain,CS77230
+362,9894,IP-Sen-0,ESP,Spain,Europe,42.59,0.76,Admixed,CS77243
+363,9898,IP-Som-0,ESP,Spain,Europe,41.14,-3.58,Spain,CS77259
+364,9899,IP-Tau-0,ESP,Spain,Europe,42.54,0.84,Spain,CS77342
+365,9901,IP-Urd-1,ESP,Spain,Europe,42.27,-2.98,Spain,CS78824
+366,9904,IP-Vas-0,ESP,Spain,Europe,40.95,-3.31,Spain,CS78833
+367,9909,GEN-8,FRA,France,Europe,50.59,3.3,Western Europe,CS76877
+368,9911,ARGE-1-15,FRA,France,Europe,47.16,4.28,Western Europe,CS76672
+369,9914,IST-29,FRA,France,Europe,47.58,5.33,Central Europe,CS76948
+370,9915,MAR-4-16,FRA,France,Europe,47.45,3.94,Central Europe,CS77069
+371,9917,RAD-21,FRA,France,Europe,46.69,4.34,Western Europe,CS77200
+372,9918,SAUL-24,FRA,France,Europe,47.43,5.21,Western Europe,CS77237
+373,9920,DIR-9,FRA,France,Europe,48.54,4.32,Germany,CS76796
+374,9927,ARR-17,FRA,France,Europe,44.05,3.69,Western Europe,CS76673
+375,9939,Aitba-2,MAR,Morocco,Africa,31.48,-7.45,Relict,CS76347
+376,9942,Agu-1,ESP,Spain,Europe,41.32,-1.34,Spain,CS76409
+377,9947,Ped-0,ESP,Spain,Europe,40.74,-3.9,Relict,CS76415
+378,9956,Stepn-1,RUS,Russian Federation,Europe,54.06,60.48,Asia,CS76378
+379,9965,Mammo-2,ITA,Italy,Europe,38.38,16.22,"Italy, Balkan and Caucasus",CS76364
+380,9970,Altenb-2,ITA,Italy,Europe,46.3716,11.2376,Central Europe,CS76353
+381,9972,Bozen-1.2,ITA,Italy,Europe,46.5130,11.3310,Central Europe,CS76358
+382,9975,Castelfed-4-213,ITA,Italy,Europe,46.3378,11.2928,Central Europe,CS76356
+383,9979,Voeran-1,ITA,Italy,Europe,46.36,11.23,Central Europe,CS76352
+384,9983,Ciste-1,ITA,Italy,Europe,41.62,12.87,Admixed,CS76359
+385,9984,Ciste-2,ITA,Italy,Europe,41.62,12.87,Admixed,CS76360
+386,9990,Lag2-2,GEO,Georgia,Asia,41.8296,46.2831,"Italy, Balkan and Caucasus",CS76390
+387,9993,Nemrut-1,TUR,Turkey,Asia,38.6425,42.2394,Admixed,CS76398
+388,9995,HKT2.4,GER,Germany,Europe,48.14,9.4,Central Europe,CS76404
+389,9996,Nie1-2,GER,Germany,Europe,48.52,8.8,Central Europe,CS76402
+390,10001,TueV-13,GER,Germany,Europe,48.52,9.05,Western Europe,CS76407
+391,10004,Bolin-1,ROU,Romania,Europe,44.46,25.74,"Italy, Balkan and Caucasus",CS76373
+392,10015,Ara-1,AFG,Afghanistan,Asia,37.29,71.3,Asia,CS76382
+393,10020,Jl-2,CZE,Czechia,Europe,49.17,16.5,Central Europe,CS76956
+394,14312,Kos-1,RUS,Russian Federation,Europe,62.02,34.12,Asia,CS78923
+395,14314,Radk-1,RUS,Russian Federation,Europe,61.59,35.11,Asia,CS78927
+396,15560,Valm,RUS,Russian Federation,Europe,61.37,61.37,Asia,CS78932
+397,15591,OOE1-1,AUT,Austria,Europe,48.3315333,14.72665,Central Europe,CS78939
+398,15593,OOE3-2,AUT,Austria,Europe,48.3314667,14.7158667,Central Europe,CS78941
+399,19949,OOE2-1,AUT,Austria,Europe,48.3268333,14.7181667,Central Europe,CS79036
