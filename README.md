@@ -1,11 +1,11 @@
 <p align="center"><img src="assets/banner.svg" alt="The shape of evolution: what persistent homology can and cannot recover from genetic-distance data" width="100%"></p>
 
 <p align="center">
-<a href="https://www.biorxiv.org/content/10.1101/2026.06.18.733071v1"><img src="https://img.shields.io/badge/preprint-bioRxiv-4A6B3F?style=flat-square" alt="bioRxiv preprint"></a>
-<a href="https://doi.org/10.1101/2026.06.18.733071"><img src="https://img.shields.io/badge/DOI-10.1101%2F2026.06.18.733071-4A6B3F?style=flat-square" alt="DOI 10.1101/2026.06.18.733071"></a>
-<img src="https://img.shields.io/badge/status-in%20revision%20at%20PLOS%20ONE-4A6B3F?style=flat-square" alt="Status: in revision at PLOS ONE">
-<img src="https://img.shields.io/badge/code-Python%20%7C%20LaTeX-4A6B3F?style=flat-square" alt="Python and LaTeX">
-<a href="topological-evolution/LICENSE"><img src="https://img.shields.io/badge/license-MIT-4A6B3F?style=flat-square" alt="MIT license"></a>
+<a href="https://www.biorxiv.org/content/10.1101/2026.06.18.733071v1"><img src="https://img.shields.io/badge/preprint-bioRxiv-000000?style=flat-square" alt="bioRxiv preprint"></a>
+<a href="https://doi.org/10.1101/2026.06.18.733071"><img src="https://img.shields.io/badge/DOI-10.1101%2F2026.06.18.733071-000000?style=flat-square" alt="DOI 10.1101/2026.06.18.733071"></a>
+<img src="https://img.shields.io/badge/status-in%20revision%20at%20PLOS%20ONE-000000?style=flat-square" alt="Status: in revision at PLOS ONE">
+<img src="https://img.shields.io/badge/code-Python%20%7C%20LaTeX-000000?style=flat-square" alt="Python and LaTeX">
+<a href="topological-evolution/LICENSE"><img src="https://img.shields.io/badge/license-MIT-000000?style=flat-square" alt="MIT license"></a>
 </p>
 
 Persistent homology turns a genetic-distance matrix into counts of loops and cavities, and those loops are often read as evidence of recombination. This repository tests that reading where the answer is known (coalescent simulations, and a mitochondrial genome that cannot recombine) and then applies it to public genomes from MalariaGEN Pf7, the *Arabidopsis thaliana* 1001 Genomes and the Colombian Pacific coast. It archives the code, derived data and LaTeX source of the May 2026 manuscript (v6). The manuscript has since been revised and narrows several v6 claims, as set out under [Status and limitations](#status-and-limitations).
@@ -132,3 +132,6 @@ Code under the MIT License, see [`topological-evolution/LICENSE`](topological-ev
 ## Contact
 
 Alejandro Feged-Rivadeneira, Tecnológico de Monterrey, alejandrofeged@tec.mx
+
+<p><img src="https://raw.githubusercontent.com/alejandrofeged/alejandrofeged/main/assets/remolinos-banda.jpg" alt="" width="100%"></p>
+<p align="center">Part of <a href="https://github.com/alejandrofeged">github.com/alejandrofeged</a> · <a href="https://alejandrofeged.netlify.app/">alejandrofeged.netlify.app</a></p>
